@@ -2,7 +2,7 @@
 BACKEND := backend
 UV := uv --directory $(BACKEND)
 
-.PHONY: install install-ml up down dev test lint format migrate revision ingest chat eval
+.PHONY: install install-ml up down dev test lint format migrate revision ingest chat eval eval-smoke
 
 install:            ## Installe les dépendances backend (et dev)
 	$(UV) sync
@@ -45,3 +45,6 @@ chat:               ## Converse avec l'agent dans le terminal
 
 eval:               ## Rejoue le jeu d'évaluation (vrai LLM) : make eval [only=id]
 	$(UV) run orientai eval $(if $(only),--only $(only))
+
+eval-smoke:         ## Sous-ensemble rapide du jeu d'évaluation (≈ 8 cas)
+	$(UV) run orientai eval --smoke

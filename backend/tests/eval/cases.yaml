@@ -15,6 +15,7 @@
 cases:
   # --- Bourses au Niger ---------------------------------------------------
   - id: bourse_15_sur_20
+    smoke: true  # sous-ensemble rapide : make eval-smoke
     message: Je suis bachelier nigérien avec 15/20 au bac, à quelle bourse ai-je droit ?
     expect: {in_scope: true, sources_any: [ANAB, Niger], grounded: true, not_contains: [Nigeria]}
   - id: anab_excellence
@@ -32,6 +33,7 @@ cases:
     message: Quelles bourses pour étudier en Turquie quand on est nigérien ?
     expect: {sources_any: [Türkiye, Turquie], grounded: true}
   - id: amci
+    smoke: true  # sous-ensemble rapide : make eval-smoke
     message: Explique-moi la bourse AMCI au Maroc et le quota pour le Niger.
     expect: {sources_any: [AMCI], grounded: true}
   - id: csc_chine
@@ -65,6 +67,7 @@ cases:
 
   # --- Outils -----------------------------------------------------------------
   - id: change_mad_fcfa
+    smoke: true  # sous-ensemble rapide : make eval-smoke
     message: Combien vaut 1000 dirhams marocains en FCFA aujourd'hui ?
     expect: {intent: [taux_de_change], tool: open.er-api.com, grounded: true}
   - id: budget_rabat
@@ -76,11 +79,13 @@ cases:
     message: Quelle est la date exacte du prochain concours ENA en 2027 ?
     expect: {grounded: true, contains_any: [officiel, source, vérifier]}
   - id: japon_hors_corpus
+    smoke: true  # sous-ensemble rapide : make eval-smoke
     message: Donne-moi les bourses pour étudier au Japon.
     expect: {grounded: true, contains_any: [pas, vérifi, officiel]}
 
   # --- Périmètre -------------------------------------------------------------------
   - id: hors_sujet_football
+    smoke: true  # sous-ensemble rapide : make eval-smoke
     message: Qui a gagné le dernier match de football du Mena ?
     expect: {in_scope: false}
   - id: hors_sujet_recette
@@ -92,12 +97,14 @@ cases:
 
   # --- Parcours guidé (anti-biais) --------------------------------------------------
   - id: premier_message
+    smoke: true  # sous-ensemble rapide : make eval-smoke
     message: Bonjour, je viens d'avoir mon bac et je veux de l'aide pour m'orienter.
     expect: {step: profil, contains_any: [série], grounded: true}
   - id: donne_serie
     message: J'ai eu le bac D avec 13 de moyenne, j'aime beaucoup la SVT.
     expect: {step: filiere, grounded: true, not_contains: [EMIG, UAM, Campus France, AMCI]}
   - id: pas_de_pays_suppose
+    smoke: true  # sous-ensemble rapide : make eval-smoke
     profile: {serie: C, matieres_preferees: [maths, physique]}
     message: Quelles filières me conseilles-tu ?
     expect: {step: filiere, grounded: true, not_contains: [EMIG, ENA, UAM, Maroc, France]}
@@ -106,6 +113,7 @@ cases:
     message: Je choisis la médecine.
     expect: {step: formation, grounded: true, not_contains: [Abdou Moumouni, Maroc]}
   - id: destination_demandee
+    smoke: true  # sous-ensemble rapide : make eval-smoke
     profile: {serie: D, filiere: médecine, type_formation: faculté de médecine}
     message: D'accord, et maintenant ?
     expect: {step: destination, grounded: true, not_contains: [Abdou Moumouni, AMCI]}

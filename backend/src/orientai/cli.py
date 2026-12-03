@@ -81,6 +81,9 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("chat", help="Converse avec l'agent dans le terminal")
     eval_parser = sub.add_parser("eval", help="Rejoue le jeu d'évaluation")
     eval_parser.add_argument("--only", help="Identifiant d'un cas à rejouer")
+    eval_parser.add_argument(
+        "--smoke", action="store_true", help="Sous-ensemble rapide (≈ 8 cas) pour le développement"
+    )
     args = parser.parse_args(argv)
 
     configure_logging(get_settings().model_copy(update={"log_level": "WARNING"}))
@@ -90,7 +93,7 @@ def main(argv: list[str] | None = None) -> int:
         return asyncio.run(_chat())
     from orientai.evaluation import run_evaluation
 
-    return asyncio.run(run_evaluation(only=args.only))
+    return asyncio.run(run_evaluation(only=args.only, smoke=args.smoke))
 
 
 if __name__ == "__main__":
