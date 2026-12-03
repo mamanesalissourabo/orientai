@@ -9,6 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_asyn
 from sqlalchemy.pool import StaticPool
 
 from orientai.core.config import Settings, get_settings
+from orientai.db import models  # noqa: F401  (enregistre les tables)
 from orientai.db.base import Base
 from orientai.db.session import get_session
 from orientai.main import create_app

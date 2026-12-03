@@ -8,12 +8,13 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import Field, PositiveFloat, PositiveInt, SecretStr
+from pydantic import Field, PositiveFloat, PositiveInt, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # backend/src/orientai/core/config.py -> racine du dépôt
 REPO_ROOT = Path(__file__).resolve().parents[4]
 ENV_FILE = REPO_ROOT / ".env"
+_DEV_SECRET = "change-me-in-dev-only-never-in-production"
 
 
 def resolve_path(path: str | Path) -> Path:
@@ -43,7 +44,11 @@ class Settings(BaseSettings):
     database_url: str | None = None  # ex. postgresql+asyncpg://user:pass@localhost:5432/orientai
 
     # --- Sécurité ---
-    secret_key: SecretStr = SecretStr("change-me-in-dev-only")
+    secret_key: SecretStr = SecretStr(_DEV_SECRET)  # signe les jetons d'accès
+    jwt_algorithm: Literal["HS256"] = "HS256"
+    access_token_minutes: PositiveInt = 15  # jeton d'accès court, gardé en mémoire côté client
+    refresh_token_days: PositiveInt = 30  # jeton de rafraîchissement en cookie httpOnly
+    refresh_cookie_name: str = "orientai_refresh"
 
     # --- LLM (Qwen derrière une interface LLMClient) ---
     llm_provider: Literal["ollama", "openai_compatible"] = "ollama"
@@ -91,6 +96,13 @@ class Settings(BaseSettings):
     pii_mask_passages: bool = False  # corpus curé : contacts officiels utiles
     pii_mask_handles: bool = False
 
+    @model_validator(mode="after")
+    def _production_requires_real_secret(self) -> "Settings":
+        secret = self.secret_key.get_secret_value()
+        if self.is_production and (secret in (_DEV_SECRET, "change-me") or len(secret) < 32):
+            raise ValueError("SECRET_KEY doit être un secret fort (≥ 32 caractères) en production")
+        return self
+
     @property
     def knowledge_base_dir(self) -> Path:
         return resolve_path(self.knowledge_base_path)
@@ -102,6 +114,11 @@ class Settings(BaseSettings):
     @property
     def is_production(self) -> bool:
         return self.app_env == "production"
+
+    @property
+    def secure_cookies(self) -> bool:
+        """Cookies réservés à HTTPS en production."""
+        return self.is_production
 
 
 @lru_cache

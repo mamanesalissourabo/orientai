@@ -2,24 +2,33 @@
 
 import asyncio
 from logging.config import fileConfig
+from typing import Any, Literal
 
 from alembic import context
+from alembic.autogenerate.api import AutogenContext
 from sqlalchemy import pool
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import create_async_engine
 
 from orientai.core.config import get_settings
 from orientai.core.errors import DatabaseNotConfiguredError
-from orientai.db.base import Base
 
-# Importer ici les modules de modèles pour enregistrer leurs tables dans Base.metadata
-# (ajoutés à partir de la phase 2), ex. : from orientai.domain.users import models
+# Chaque module de modèles importé ici enregistre ses tables dans Base.metadata.
+from orientai.db import models  # noqa: F401
+from orientai.db.base import Base, UTCDateTime
 
 config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
 target_metadata = Base.metadata
+
+
+def _render_item(type_: str, obj: Any, autogen_context: AutogenContext) -> str | Literal[False]:
+    """Les migrations restent indépendantes du code : UTCDateTime -> sa.DateTime(timezone=True)."""
+    if type_ == "type" and isinstance(obj, UTCDateTime):
+        return "sa.DateTime(timezone=True)"
+    return False
 
 
 def _database_url() -> str:
@@ -36,13 +45,19 @@ def run_migrations_offline() -> None:
         literal_binds=True,
         dialect_opts={"paramstyle": "named"},
         compare_type=True,
+        render_item=_render_item,
     )
     with context.begin_transaction():
         context.run_migrations()
 
 
 def _run(connection: Connection) -> None:
-    context.configure(connection=connection, target_metadata=target_metadata, compare_type=True)
+    context.configure(
+        connection=connection,
+        target_metadata=target_metadata,
+        compare_type=True,
+        render_item=_render_item,
+    )
     with context.begin_transaction():
         context.run_migrations()
 
