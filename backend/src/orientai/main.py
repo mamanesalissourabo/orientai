@@ -3,14 +3,14 @@
 import time
 import uuid
 from collections.abc import AsyncIterator, Awaitable, Callable
-from contextlib import asynccontextmanager
+from contextlib import AsyncExitStack, asynccontextmanager
 
 import structlog
 from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 
 from orientai import __version__
-from orientai.api.routers import auth, family, health, profiles, users
+from orientai.api.routers import auth, chat, family, health, profiles, users
 from orientai.core.config import Settings, get_settings
 from orientai.core.errors import register_error_handlers
 from orientai.core.logging import configure_logging, get_logger
@@ -20,13 +20,21 @@ logger = get_logger(__name__)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-    """Initialise les ressources partagées au démarrage et les libère à l'arrêt.
+    """Construit les ressources partagées au démarrage et les libère à l'arrêt.
 
-    Les phases suivantes y ajouteront le préchauffage des embeddings et des clients
-    LLM / Qdrant, exposés via `app.state` et `api/dependencies.py`.
+    L'agent IA (embeddings, Qdrant, client LLM) est construit une seule fois et exposé
+    via `app.state.agent`, lu par `api/dependencies.get_chat_agent`.
     """
+    settings: Settings = app.state.settings
     logger.info("startup", app=app.title, version=__version__)
-    yield
+    async with AsyncExitStack() as stack:
+        if settings.agent_enabled:
+            from orientai.ai.runtime import open_runtime  # import lourd : seulement si utile
+
+            runtime = await stack.enter_async_context(open_runtime(settings))
+            app.state.agent = runtime.agent
+            logger.info("agent.ready", model=settings.llm_model)
+        yield
     logger.info("shutdown")
 
 
@@ -61,6 +69,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         lifespan=lifespan,
         docs_url=None if settings.is_production else "/docs",
     )
+    app.state.settings = settings
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,
@@ -71,7 +80,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.middleware("http")(_request_context)
     register_error_handlers(app)
 
-    for router_module in (health, auth, users, profiles, family):
+    for router_module in (health, auth, users, profiles, family, chat):
         app.include_router(router_module.router, prefix="/api/v1")
     return app
 

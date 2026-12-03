@@ -11,13 +11,18 @@ from sqlalchemy.pool import StaticPool
 from orientai.core.config import Settings, get_settings
 from orientai.db import models  # noqa: F401  (enregistre les tables)
 from orientai.db.base import Base
-from orientai.db.session import get_session
+from orientai.db.session import get_session, get_sessionmaker
 from orientai.main import create_app
 
 
 @pytest.fixture
 def settings() -> Settings:
-    return Settings(app_env="test", database_url="sqlite+aiosqlite://", log_level="WARNING")
+    return Settings(
+        app_env="test",
+        database_url="sqlite+aiosqlite://",
+        log_level="WARNING",
+        agent_enabled=False,  # pas d'embeddings ni de LLM : les tests injectent un faux agent
+    )
 
 
 @pytest.fixture
@@ -41,6 +46,7 @@ def app(settings: Settings, session_factory: async_sessionmaker[AsyncSession]) -
 
     application.dependency_overrides[get_settings] = lambda: settings
     application.dependency_overrides[get_session] = _session
+    application.dependency_overrides[get_sessionmaker] = lambda: session_factory
     return application
 
 

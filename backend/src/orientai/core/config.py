@@ -50,6 +50,10 @@ class Settings(BaseSettings):
     refresh_token_days: PositiveInt = 30  # jeton de rafraîchissement en cookie httpOnly
     refresh_cookie_name: str = "orientai_refresh"
 
+    # --- Agent IA ---
+    # Construit au démarrage de l'API (embeddings, Qdrant, LLM). Désactivé dans les tests.
+    agent_enabled: bool = True
+
     # --- LLM (Qwen derrière une interface LLMClient) ---
     llm_provider: Literal["ollama", "openai_compatible"] = "ollama"
     llm_base_url: str = "http://localhost:11434"

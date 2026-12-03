@@ -7,19 +7,27 @@ qui permet aux tests de la remplacer via `app.dependency_overrides`.
 from collections.abc import Awaitable, Callable
 from typing import Annotated
 
-from fastapi import Depends
+from fastapi import Depends, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
+from orientai.ai.funnel import get_funnel_engine
 from orientai.core.config import Settings, get_settings
-from orientai.core.errors import AuthenticationError, PermissionDeniedError
-from orientai.db.session import get_session
+from orientai.core.errors import (
+    AuthenticationError,
+    PermissionDeniedError,
+    ServiceUnavailableError,
+)
+from orientai.db.session import get_session, get_sessionmaker
+from orientai.domain.conversations import ChatAgent, ConversationService
 from orientai.domain.family import FamilyService
 from orientai.domain.profiles import ProfileService
 from orientai.domain.users import AuthService, Role, User
 
 SettingsDep = Annotated[Settings, Depends(get_settings)]
 SessionDep = Annotated[AsyncSession, Depends(get_session)]
+# Pour les traitements qui durent plus que la requête (réponse diffusée en SSE).
+SessionFactoryDep = Annotated[async_sessionmaker[AsyncSession], Depends(get_sessionmaker)]
 
 
 def get_auth_service(session: SessionDep, settings: SettingsDep) -> AuthService:
@@ -71,3 +79,23 @@ def get_family_service(session: SessionDep) -> FamilyService:
 
 
 FamilyServiceDep = Annotated[FamilyService, Depends(get_family_service)]
+
+
+def get_chat_agent(request: Request) -> ChatAgent:
+    """Agent construit au démarrage (lifespan) ; remplacé par un faux agent dans les tests."""
+    agent: ChatAgent | None = getattr(request.app.state, "agent", None)
+    if agent is None:
+        raise ServiceUnavailableError("L'assistant est momentanément indisponible")
+    return agent
+
+
+ChatAgentDep = Annotated[ChatAgent, Depends(get_chat_agent)]
+
+
+def get_conversation_service(session: SessionDep, settings: SettingsDep) -> ConversationService:
+    return ConversationService(
+        session, get_funnel_engine(), history_turns=settings.llm_history_turns
+    )
+
+
+ConversationServiceDep = Annotated[ConversationService, Depends(get_conversation_service)]
