@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr" data-bs-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#3e7bfa" />
+    <title>OrientAI — ton orientation après le bac</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700" />
+    <!-- Design system : feuille Metronic (licence), reprise telle quelle -->
+    <link rel="stylesheet" href="/metronic/style.bundle.css" />
+    <script>
+      // Thème appliqué avant le rendu React (évite un flash clair/sombre).
+      (function () {
+        var mode = 'light';
+        try { mode = localStorage.getItem('data-bs-theme') || 'light'; } catch (e) {}
+        if (mode === 'system') mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-bs-theme', mode);
+      })();
+    </script>
+  </head>
+  <body class="kt-ai-body">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

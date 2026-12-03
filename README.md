@@ -17,7 +17,7 @@ infra/           docker-compose (PostgreSQL, Qdrant, Ollama)
 
 ## Démarrage (développement)
 
-Prérequis : [uv](https://docs.astral.sh/uv/), Docker, Ollama (GPU local).
+Prérequis : [uv](https://docs.astral.sh/uv/), Node.js 24, Docker, Ollama (GPU local).
 
 ```bash
 cp .env.example .env
@@ -25,9 +25,19 @@ make install        # dépendances backend (Python 3.12 installé automatiquemen
 make install-ml     # sentence-transformers (embeddings bge-m3)
 make up             # PostgreSQL (port hôte 55432) + Qdrant (6333)
 make migrate
+make seed-catalog   # établissements et formations (knowledge_base/datasets/catalog)
+make seed-opportunities  # bourses et concours (après seed-catalog)
 make ingest         # indexe knowledge_base/ dans Qdrant
 make dev            # API sur http://localhost:8000 — docs : /docs
+
+make front-install
+make front-dev      # interface sur http://localhost:5173
 ```
+
+Le serveur Vite relaie `/api` vers l'API (port 8000) : navigateur et API partagent la
+même origine, ce qui permet au cookie de rafraîchissement (httpOnly, SameSite=Strict)
+de fonctionner sans CORS. Après une modification des routes ou des schémas du backend,
+`make api-types` régénère le client TypeScript typé (`frontend/src/shared/api/schema.d.ts`).
 
 Le PostgreSQL de Docker est publié sur le port **55432** pour ne pas entrer en conflit
 avec un PostgreSQL installé sur la machine (modifiable via `POSTGRES_PORT`).
@@ -46,6 +56,8 @@ make eval           # jeu d'évaluation (tests/eval/cases.yaml) ; make eval only
 ```bash
 make test           # pytest
 make lint           # ruff + mypy (strict)
+make front-test     # vitest
+make front-lint     # eslint + tsc
 ```
 
 ## Principes

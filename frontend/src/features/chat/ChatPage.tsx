@@ -1,0 +1,107 @@
+import { Compass, GraduationCap, Landmark, Wallet } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { Navigate, useParams } from 'react-router';
+
+import { useToast } from '@/shared/ui/Toasts';
+
+import { Composer, type ComposerHandle } from './Composer';
+import { FunnelProgress } from './FunnelProgress';
+import { Message } from './Message';
+import { useChat } from './useChat';
+
+// Amorces de conversation : des questions, jamais des affirmations.
+const STARTERS = [
+  { icon: Compass, title: "Je ne sais pas quoi faire après le bac", prompt: "Je viens d'avoir mon bac et je ne sais pas quelle filière choisir. Tu peux m'aider ?" },
+  { icon: GraduationCap, title: 'Quelles études avec ma série ?', prompt: 'Quelles études puis-je faire avec ma série de bac ?' },
+  { icon: Wallet, title: 'Trouver une bourse', prompt: 'Quelles bourses existent pour un bachelier nigérien ?' },
+  { icon: Landmark, title: 'Les concours au Niger', prompt: 'Quels concours puis-je passer au Niger après le bac ?' },
+];
+
+export function ChatPage() {
+  const { conversationId } = useParams();
+  const { conversation, loading, notFound, messages, step, busy, send, stop } = useChat(conversationId);
+  const notify = useToast();
+  const composerRef = useRef<ComposerHandle>(null);
+  const threadRef = useRef<HTMLDivElement>(null);
+  const hasMessages = messages.length > 0;
+  const lastContent = messages.at(-1)?.content;
+
+  // Le dernier message reste visible, y compris pendant la réception de la réponse.
+  useEffect(() => {
+    const el = threadRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [messages.length, lastContent]);
+
+  useEffect(() => {
+    if (notFound) notify('warning', 'Cette conversation est introuvable.');
+  }, [notFound, notify]);
+
+  if (notFound) return <Navigate to="/chat" replace />;
+
+  return (
+    <div className="card kt-ai-card kt-ai-main flex-grow-1">
+      <div className="card-header border-0 pt-5 kt-ai-aside-head flex-nowrap">
+        <div className="card-title min-w-0 flex-column align-items-start">
+          <h1 className="fs-2 fw-semibold text-gray-900 mb-0 text-truncate mw-100">{conversation?.title ?? 'Nouvelle conversation'}</h1>
+        </div>
+        <div className="card-toolbar">
+          <FunnelProgress step={step} />
+        </div>
+      </div>
+
+      <div className="card-body d-flex flex-column">
+        <div className={`kt-ai-stage ${hasMessages || loading ? 'kt-ai-active' : ''}`}>
+          {loading && (
+            <div className="kt-ai-thread d-flex align-items-center justify-content-center">
+              <span className="spinner-border text-primary" role="status" aria-label="Chargement de la conversation" />
+            </div>
+          )}
+
+          {!loading && !hasMessages && (
+            <div className="text-center mb-10">
+              <h2 className="fw-bold text-gray-900 kt-ai-hero-title mb-3">Construisons ton orientation</h2>
+              <div className="fs-4 text-gray-600">
+                Pose ta question ou choisis une piste. Je m'appuie sur des sources vérifiées et je te les cite.
+              </div>
+            </div>
+          )}
+
+          {hasMessages && (
+            <div className="kt-ai-thread" ref={threadRef} aria-live="polite">
+              <div className="kt-ai-thread-inner">
+                {messages.map((m) => (
+                  <Message key={m.id} message={m} />
+                ))}
+              </div>
+            </div>
+          )}
+
+          <Composer ref={composerRef} busy={busy} onSend={send} onStop={stop} />
+
+          {!loading && !hasMessages && (
+            <div className="row g-4 mt-6">
+              {STARTERS.map(({ icon: Icon, title, prompt }) => (
+                <div className="col-12 col-md-6" key={title}>
+                  <button type="button" className="kt-ai-persona w-100 text-start bg-transparent" onClick={() => composerRef.current?.setText(prompt)}>
+                    <span className="symbol symbol-40px">
+                      <span className="symbol-label bg-light-primary">
+                        <Icon size={20} strokeWidth={1.8} className="text-primary" />
+                      </span>
+                    </span>
+                    <span className="fs-6 fw-semibold text-gray-900">{title}</span>
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {!hasMessages && (
+            <div className="text-center text-gray-600 fs-7 mt-10">
+              OrientAI peut se tromper : vérifie toujours les dates et montants auprès des organismes officiels.
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

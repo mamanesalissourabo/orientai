@@ -70,6 +70,24 @@ async def _seed_opportunities() -> int:
     return 0
 
 
+def _openapi(output: str) -> int:
+    """Écrit le schéma OpenAPI (source des types TypeScript du frontend)."""
+    import json
+    from pathlib import Path
+
+    from orientai.core.config import Settings
+    from orientai.main import create_app
+
+    app = create_app(Settings(app_env="test", agent_enabled=False))
+    Path(output).write_text(
+        json.dumps(app.openapi(), ensure_ascii=False, indent=1) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    print(f"Schéma OpenAPI écrit dans {output}")
+    return 0
+
+
 async def _chat() -> int:
     settings = get_settings()
     history: list[ChatMessage] = []
@@ -113,6 +131,8 @@ def main(argv: list[str] | None = None) -> int:
         "seed-opportunities",
         help="Importe bourses et concours (knowledge_base/datasets/opportunities)",
     )
+    openapi_parser = sub.add_parser("openapi", help="Écrit le schéma OpenAPI de l'API")
+    openapi_parser.add_argument("--output", default="openapi.json")
     eval_parser = sub.add_parser("eval", help="Rejoue le jeu d'évaluation")
     eval_parser.add_argument("--only", help="Identifiant d'un cas à rejouer")
     eval_parser.add_argument(
@@ -127,6 +147,8 @@ def main(argv: list[str] | None = None) -> int:
         return asyncio.run(_chat())
     if args.command == "seed-catalog":
         return asyncio.run(_seed_catalog())
+    if args.command == "openapi":
+        return _openapi(args.output)
     if args.command == "seed-opportunities":
         return asyncio.run(_seed_opportunities())
     from orientai.evaluation import run_evaluation

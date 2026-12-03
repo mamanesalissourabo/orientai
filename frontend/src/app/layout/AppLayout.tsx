@@ -1,0 +1,36 @@
+import { Menu } from 'lucide-react';
+import { useState } from 'react';
+import { Outlet } from 'react-router';
+
+import { BrandLogo } from '@/shared/ui/Avatar';
+
+import { Sidebar } from './Sidebar';
+
+/** Mise en page de l'espace connecté : barre latérale + contenu de la page. */
+export function AppLayout() {
+  const [navOpen, setNavOpen] = useState(false);
+  const close = () => setNavOpen(false);
+
+  return (
+    <div className="kt-ai-page">
+      {/* En-tête mobile : logo + bouton d'ouverture du menu */}
+      <div className="d-flex d-lg-none align-items-center justify-content-between mb-3 px-2">
+        <span className="d-flex align-items-center gap-2">
+          <BrandLogo size={35} />
+          <span className="fs-4 fw-bold text-gray-900">OrientAI</span>
+        </span>
+        <button type="button" className="btn btn-icon btn-light" onClick={() => setNavOpen(true)} aria-label="Ouvrir le menu" aria-expanded={navOpen}>
+          <Menu size={20} />
+        </button>
+      </div>
+
+      <div className="d-flex flex-column flex-lg-row gap-4 h-100" id="kt_ai_layout">
+        <Sidebar open={navOpen} onClose={close} />
+        {navOpen && <div className="kt-sidebar-backdrop d-lg-none" onClick={close} aria-hidden="true" />}
+        <main className="flex-lg-row-fluid d-flex flex-column min-w-0">
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  );
+}

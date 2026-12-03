@@ -1,0 +1,22 @@
+import { createBrowserRouter, Navigate } from 'react-router';
+
+import { LoginPage, RegisterPage } from '@/features/auth/AuthPages';
+import { PublicOnly, RequireAuth } from '@/features/auth/RequireAuth';
+
+import { AppLayout } from './layout/AppLayout';
+
+// Pages chargées à la demande : le premier écran (connexion) reste léger sur mobile.
+export const router = createBrowserRouter([
+  { path: '/connexion', element: <PublicOnly><LoginPage /></PublicOnly> },
+  { path: '/inscription', element: <PublicOnly><RegisterPage /></PublicOnly> },
+  {
+    element: <RequireAuth><AppLayout /></RequireAuth>,
+    children: [
+      { index: true, element: <Navigate to="/chat" replace /> },
+      // Segment facultatif : une seule route, donc la page n'est pas remontée quand une
+      // nouvelle conversation reçoit son identifiant (la réponse continue de s'afficher).
+      { path: 'chat/:conversationId?', lazy: () => import('@/features/chat/ChatPage').then((m) => ({ Component: m.ChatPage })) },
+      { path: '*', element: <Navigate to="/chat" replace /> },
+    ],
+  },
+]);

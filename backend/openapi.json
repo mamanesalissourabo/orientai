@@ -1,0 +1,3519 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "OrientAI",
+  "version": "0.1.0"
+ },
+ "paths": {
+  "/api/v1/health": {
+   "get": {
+    "tags": [
+     "health"
+    ],
+    "summary": "Liveness",
+    "operationId": "liveness_api_v1_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HealthResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/health/ready": {
+   "get": {
+    "tags": [
+     "health"
+    ],
+    "summary": "Readiness",
+    "operationId": "readiness_api_v1_health_ready_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ReadinessResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/register": {
+   "post": {
+    "tags": [
+     "auth"
+    ],
+    "summary": "Register",
+    "operationId": "register_api_v1_auth_register_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RegisterRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UserRead"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/login": {
+   "post": {
+    "tags": [
+     "auth"
+    ],
+    "summary": "Login",
+    "operationId": "login_api_v1_auth_login_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LoginRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TokenResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/refresh": {
+   "post": {
+    "tags": [
+     "auth"
+    ],
+    "summary": "Refresh",
+    "operationId": "refresh_api_v1_auth_refresh_post",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TokenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/logout": {
+   "post": {
+    "tags": [
+     "auth"
+    ],
+    "summary": "Logout",
+    "operationId": "logout_api_v1_auth_logout_post",
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     }
+    }
+   }
+  },
+  "/api/v1/users/me": {
+   "get": {
+    "tags": [
+     "users"
+    ],
+    "summary": "Read Me",
+    "operationId": "read_me_api_v1_users_me_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UserRead"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/v1/profiles/me/student": {
+   "get": {
+    "tags": [
+     "profiles"
+    ],
+    "summary": "Read Student Profile",
+    "operationId": "read_student_profile_api_v1_profiles_me_student_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/StudentProfileRead"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   },
+   "patch": {
+    "tags": [
+     "profiles"
+    ],
+    "summary": "Update Student Profile",
+    "operationId": "update_student_profile_api_v1_profiles_me_student_patch",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/StudentProfileUpdate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/StudentProfileRead"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/v1/profiles/me/student/results": {
+   "put": {
+    "tags": [
+     "profiles"
+    ],
+    "summary": "Replace School Results",
+    "operationId": "replace_school_results_api_v1_profiles_me_student_results_put",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "items": {
+         "$ref": "#/components/schemas/SchoolResultIn"
+        },
+        "type": "array",
+        "title": "Results"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/StudentProfileRead"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/v1/profiles/me/parent": {
+   "get": {
+    "tags": [
+     "profiles"
+    ],
+    "summary": "Read Parent Profile",
+    "operationId": "read_parent_profile_api_v1_profiles_me_parent_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ParentProfileRead"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   },
+   "patch": {
+    "tags": [
+     "profiles"
+    ],
+    "summary": "Update Parent Profile",
+    "operationId": "update_parent_profile_api_v1_profiles_me_parent_patch",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ParentProfileUpdate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ParentProfileRead"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/v1/family/requests": {
+   "post": {
+    "tags": [
+     "family"
+    ],
+    "summary": "Request Access",
+    "operationId": "request_access_api_v1_family_requests_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AccessRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AccessRequestAck"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/v1/family/children": {
+   "get": {
+    "tags": [
+     "family"
+    ],
+    "summary": "List My Children",
+    "operationId": "list_my_children_api_v1_family_children_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/LinkForParent"
+         },
+         "type": "array",
+         "title": "Response List My Children Api V1 Family Children Get"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/v1/family/children/{link_id}/withdraw": {
+   "post": {
+    "tags": [
+     "family"
+    ],
+    "summary": "Withdraw",
+    "operationId": "withdraw_api_v1_family_children__link_id__withdraw_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "link_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Link Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LinkForParent"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/family/children/{student_id}/profile": {
+   "get": {
+    "tags": [
+     "family"
+    ],
+    "summary": "Read Child Profile",
+    "operationId": "read_child_profile_api_v1_family_children__student_id__profile_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "student_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Student Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/StudentProfileRead"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/family/parents": {
+   "get": {
+    "tags": [
+     "family"
+    ],
+    "summary": "List My Parents",
+    "operationId": "list_my_parents_api_v1_family_parents_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/LinkForStudent"
+         },
+         "type": "array",
+         "title": "Response List My Parents Api V1 Family Parents Get"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/v1/family/parents/{link_id}/accept": {
+   "post": {
+    "tags": [
+     "family"
+    ],
+    "summary": "Accept",
+    "operationId": "accept_api_v1_family_parents__link_id__accept_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "link_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Link Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LinkForStudent"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/family/parents/{link_id}/refuse": {
+   "post": {
+    "tags": [
+     "family"
+    ],
+    "summary": "Refuse",
+    "operationId": "refuse_api_v1_family_parents__link_id__refuse_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "link_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Link Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LinkForStudent"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/family/parents/{link_id}/revoke": {
+   "post": {
+    "tags": [
+     "family"
+    ],
+    "summary": "Revoke",
+    "operationId": "revoke_api_v1_family_parents__link_id__revoke_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "link_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Link Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LinkForStudent"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/chat/conversations": {
+   "get": {
+    "tags": [
+     "chat"
+    ],
+    "summary": "List Conversations",
+    "operationId": "list_conversations_api_v1_chat_conversations_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ConversationRead"
+         },
+         "type": "array",
+         "title": "Response List Conversations Api V1 Chat Conversations Get"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   },
+   "post": {
+    "tags": [
+     "chat"
+    ],
+    "summary": "Create Conversation",
+    "operationId": "create_conversation_api_v1_chat_conversations_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ConversationCreate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConversationRead"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/v1/chat/conversations/{conversation_id}": {
+   "get": {
+    "tags": [
+     "chat"
+    ],
+    "summary": "Read Conversation",
+    "operationId": "read_conversation_api_v1_chat_conversations__conversation_id__get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "conversation_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Conversation Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConversationDetail"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "chat"
+    ],
+    "summary": "Delete Conversation",
+    "operationId": "delete_conversation_api_v1_chat_conversations__conversation_id__delete",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "conversation_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Conversation Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/chat/conversations/{conversation_id}/messages": {
+   "post": {
+    "tags": [
+     "chat"
+    ],
+    "summary": "Send Message",
+    "operationId": "send_message_api_v1_chat_conversations__conversation_id__messages_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "conversation_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Conversation Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MessageCreate"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Flux SSE",
+      "content": {
+       "text/event-stream": {}
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/catalog/institutions": {
+   "get": {
+    "tags": [
+     "catalog"
+    ],
+    "summary": "Search Institutions",
+    "operationId": "search_institutions_api_v1_catalog_institutions_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "country",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "maxLength": 100
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Country"
+      }
+     },
+     {
+      "name": "region",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "maxLength": 100
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Region"
+      }
+     },
+     {
+      "name": "city",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "maxLength": 100
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "City"
+      }
+     },
+     {
+      "name": "type",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "$ref": "#/components/schemas/InstitutionType"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Type"
+      }
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "maxLength": 100
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Q"
+      }
+     },
+     {
+      "name": "serie",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "pattern": "^([ACDEFG]\\d?|PRO)$"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Série du bac",
+       "title": "Serie"
+      },
+      "description": "Série du bac"
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 100,
+       "minimum": 1,
+       "default": 20,
+       "title": "Limit"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 0,
+       "default": 0,
+       "title": "Offset"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/InstitutionSummary"
+         },
+         "title": "Response Search Institutions Api V1 Catalog Institutions Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/catalog/institutions/{slug}": {
+   "get": {
+    "tags": [
+     "catalog"
+    ],
+    "summary": "Read Institution",
+    "operationId": "read_institution_api_v1_catalog_institutions__slug__get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "slug",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Slug"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/InstitutionDetail"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/catalog/programs": {
+   "get": {
+    "tags": [
+     "catalog"
+    ],
+    "summary": "Search Programs",
+    "operationId": "search_programs_api_v1_catalog_programs_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "serie",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "pattern": "^([ACDEFG]\\d?|PRO)$"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Série du bac",
+       "title": "Serie"
+      },
+      "description": "Série du bac"
+     },
+     {
+      "name": "level",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "$ref": "#/components/schemas/ProgramLevel"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Level"
+      }
+     },
+     {
+      "name": "domain",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "maxLength": 100
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Domain"
+      }
+     },
+     {
+      "name": "country",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "maxLength": 100
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Country"
+      }
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "maxLength": 100
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Q"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 100,
+       "minimum": 1,
+       "default": 20,
+       "title": "Limit"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 0,
+       "default": 0,
+       "title": "Offset"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/ProgramRead"
+         },
+         "title": "Response Search Programs Api V1 Catalog Programs Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/opportunities": {
+   "get": {
+    "tags": [
+     "opportunities"
+    ],
+    "summary": "Search Opportunities",
+    "operationId": "search_opportunities_api_v1_opportunities_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "kind",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "$ref": "#/components/schemas/OpportunityKind"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Kind"
+      }
+     },
+     {
+      "name": "destination",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "maxLength": 100
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Destination"
+      }
+     },
+     {
+      "name": "level",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "$ref": "#/components/schemas/ProgramLevel"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Level"
+      }
+     },
+     {
+      "name": "serie",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "pattern": "^([ACDEFG]\\d?|PRO)$"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Série du bac",
+       "title": "Serie"
+      },
+      "description": "Série du bac"
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "maxLength": 100
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Q"
+      }
+     },
+     {
+      "name": "upcoming",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "description": "Date clé à venir uniquement",
+       "default": false,
+       "title": "Upcoming"
+      },
+      "description": "Date clé à venir uniquement"
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 100,
+       "minimum": 1,
+       "default": 20,
+       "title": "Limit"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 0,
+       "default": 0,
+       "title": "Offset"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/OpportunitySummary"
+         },
+         "title": "Response Search Opportunities Api V1 Opportunities Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/opportunities/saved": {
+   "get": {
+    "tags": [
+     "opportunities"
+    ],
+    "summary": "List Saved",
+    "operationId": "list_saved_api_v1_opportunities_saved_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/SavedOpportunityRead"
+         },
+         "type": "array",
+         "title": "Response List Saved Api V1 Opportunities Saved Get"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/v1/opportunities/{slug}": {
+   "get": {
+    "tags": [
+     "opportunities"
+    ],
+    "summary": "Read Opportunity",
+    "operationId": "read_opportunity_api_v1_opportunities__slug__get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "slug",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Slug"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OpportunityDetail"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/opportunities/{slug}/save": {
+   "put": {
+    "tags": [
+     "opportunities"
+    ],
+    "summary": "Save Opportunity",
+    "operationId": "save_opportunity_api_v1_opportunities__slug__save_put",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "slug",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Slug"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SaveRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SavedOpportunityRead"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "opportunities"
+    ],
+    "summary": "Unsave Opportunity",
+    "operationId": "unsave_opportunity_api_v1_opportunities__slug__save_delete",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "slug",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Slug"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "AccessMode": {
+    "type": "string",
+    "enum": [
+     "concours",
+     "dossier",
+     "bac",
+     "non_precise"
+    ],
+    "title": "AccessMode"
+   },
+   "AccessRequest": {
+    "properties": {
+     "student_email": {
+      "type": "string",
+      "format": "email",
+      "title": "Student Email"
+     }
+    },
+    "type": "object",
+    "required": [
+     "student_email"
+    ],
+    "title": "AccessRequest"
+   },
+   "AccessRequestAck": {
+    "properties": {
+     "message": {
+      "type": "string",
+      "title": "Message",
+      "default": "Si un compte bachelier correspond à cet e-mail, il a reçu votre demande. Vous aurez accès à son profil dès qu'il l'aura acceptée."
+     }
+    },
+    "type": "object",
+    "title": "AccessRequestAck",
+    "description": "Réponse identique que le compte existe ou non (pas d'énumération des élèves)."
+   },
+   "Aisance": {
+    "type": "string",
+    "enum": [
+     "tres_a_l_aise",
+     "a_l_aise",
+     "peu_a_l_aise"
+    ],
+    "title": "Aisance"
+   },
+   "ApplicationStatus": {
+    "type": "string",
+    "enum": [
+     "interesse",
+     "en_preparation",
+     "deposee",
+     "acceptee",
+     "refusee"
+    ],
+    "title": "ApplicationStatus"
+   },
+   "ConversationCreate": {
+    "properties": {
+     "title": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 120
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Title"
+     }
+    },
+    "type": "object",
+    "title": "ConversationCreate"
+   },
+   "ConversationDetail": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "funnel_step": {
+      "type": "string",
+      "title": "Funnel Step",
+      "description": "Étape actuelle du parcours d'orientation"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     },
+     "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Updated At"
+     },
+     "messages": {
+      "items": {
+       "$ref": "#/components/schemas/MessageRead"
+      },
+      "type": "array",
+      "title": "Messages"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "funnel_step",
+     "created_at",
+     "updated_at",
+     "messages"
+    ],
+    "title": "ConversationDetail"
+   },
+   "ConversationRead": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "funnel_step": {
+      "type": "string",
+      "title": "Funnel Step",
+      "description": "Étape actuelle du parcours d'orientation"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     },
+     "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Updated At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "funnel_step",
+     "created_at",
+     "updated_at"
+    ],
+    "title": "ConversationRead"
+   },
+   "Criteria": {
+    "properties": {
+     "min_average": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Min Average"
+     },
+     "series": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Series"
+     },
+     "current_year_bac": {
+      "type": "boolean",
+      "title": "Current Year Bac"
+     },
+     "max_age": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Max Age"
+     },
+     "nationalities": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Nationalities"
+     },
+     "other_conditions": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Other Conditions"
+     }
+    },
+    "type": "object",
+    "required": [
+     "min_average",
+     "series",
+     "current_year_bac",
+     "max_age",
+     "nationalities",
+     "other_conditions"
+    ],
+    "title": "Criteria"
+   },
+   "Eligibility": {
+    "properties": {
+     "status": {
+      "$ref": "#/components/schemas/EligibilityStatus"
+     },
+     "reasons": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Reasons",
+      "description": "Critères non remplis"
+     },
+     "missing": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Missing",
+      "description": "Informations du profil à compléter"
+     },
+     "to_confirm": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "To Confirm",
+      "description": "Conditions non vérifiables automatiquement"
+     }
+    },
+    "type": "object",
+    "required": [
+     "status",
+     "reasons",
+     "missing",
+     "to_confirm"
+    ],
+    "title": "Eligibility"
+   },
+   "EligibilityStatus": {
+    "type": "string",
+    "enum": [
+     "eligible",
+     "non_eligible",
+     "incomplet"
+    ],
+    "title": "EligibilityStatus"
+   },
+   "Freshness": {
+    "properties": {
+     "verified_on": {
+      "type": "string",
+      "format": "date",
+      "title": "Verified On"
+     },
+     "stale": {
+      "type": "boolean",
+      "title": "Stale",
+      "description": "Vérification trop ancienne : à confirmer auprès de la source"
+     }
+    },
+    "type": "object",
+    "required": [
+     "verified_on",
+     "stale"
+    ],
+    "title": "Freshness"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "HealthResponse": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "version": {
+      "type": "string",
+      "title": "Version"
+     },
+     "environment": {
+      "type": "string",
+      "title": "Environment"
+     }
+    },
+    "type": "object",
+    "required": [
+     "status",
+     "version",
+     "environment"
+    ],
+    "title": "HealthResponse"
+   },
+   "InstitutionDetail": {
+    "properties": {
+     "slug": {
+      "type": "string",
+      "title": "Slug"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "acronym": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Acronym"
+     },
+     "type": {
+      "$ref": "#/components/schemas/InstitutionType"
+     },
+     "country": {
+      "type": "string",
+      "title": "Country"
+     },
+     "region": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Region"
+     },
+     "city": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "City"
+     },
+     "program_count": {
+      "type": "integer",
+      "title": "Program Count"
+     },
+     "freshness": {
+      "$ref": "#/components/schemas/Freshness"
+     },
+     "website": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Website"
+     },
+     "description": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description"
+     },
+     "valid_from": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Valid From"
+     },
+     "valid_until": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Valid Until"
+     },
+     "source": {
+      "$ref": "#/components/schemas/SourceRead"
+     },
+     "programs": {
+      "items": {
+       "$ref": "#/components/schemas/ProgramRead"
+      },
+      "type": "array",
+      "title": "Programs"
+     }
+    },
+    "type": "object",
+    "required": [
+     "slug",
+     "name",
+     "acronym",
+     "type",
+     "country",
+     "region",
+     "city",
+     "program_count",
+     "freshness",
+     "website",
+     "description",
+     "valid_from",
+     "valid_until",
+     "source",
+     "programs"
+    ],
+    "title": "InstitutionDetail"
+   },
+   "InstitutionSummary": {
+    "properties": {
+     "slug": {
+      "type": "string",
+      "title": "Slug"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "acronym": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Acronym"
+     },
+     "type": {
+      "$ref": "#/components/schemas/InstitutionType"
+     },
+     "country": {
+      "type": "string",
+      "title": "Country"
+     },
+     "region": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Region"
+     },
+     "city": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "City"
+     },
+     "program_count": {
+      "type": "integer",
+      "title": "Program Count"
+     },
+     "freshness": {
+      "$ref": "#/components/schemas/Freshness"
+     }
+    },
+    "type": "object",
+    "required": [
+     "slug",
+     "name",
+     "acronym",
+     "type",
+     "country",
+     "region",
+     "city",
+     "program_count",
+     "freshness"
+    ],
+    "title": "InstitutionSummary"
+   },
+   "InstitutionType": {
+    "type": "string",
+    "enum": [
+     "public",
+     "prive"
+    ],
+    "title": "InstitutionType"
+   },
+   "KeyDate": {
+    "properties": {
+     "date": {
+      "type": "string",
+      "format": "date",
+      "title": "Date"
+     },
+     "label": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Label"
+     },
+     "passed": {
+      "type": "boolean",
+      "title": "Passed"
+     }
+    },
+    "type": "object",
+    "required": [
+     "date",
+     "label",
+     "passed"
+    ],
+    "title": "KeyDate"
+   },
+   "LienParental": {
+    "type": "string",
+    "enum": [
+     "pere",
+     "mere",
+     "tuteur",
+     "autre"
+    ],
+    "title": "LienParental"
+   },
+   "LinkForParent": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "status": {
+      "$ref": "#/components/schemas/LinkStatus"
+     },
+     "student_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Student Id"
+     },
+     "student_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Student Name"
+     },
+     "requested_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Requested At"
+     },
+     "responded_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Responded At"
+     },
+     "revoked_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Revoked At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "status",
+     "student_id",
+     "student_name",
+     "requested_at",
+     "responded_at",
+     "revoked_at"
+    ],
+    "title": "LinkForParent",
+    "description": "Vue du parent : le nom de l'élève n'apparaît qu'une fois l'accès accepté."
+   },
+   "LinkForStudent": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "status": {
+      "$ref": "#/components/schemas/LinkStatus"
+     },
+     "parent_name": {
+      "type": "string",
+      "title": "Parent Name"
+     },
+     "parent_email": {
+      "type": "string",
+      "title": "Parent Email"
+     },
+     "requested_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Requested At"
+     },
+     "responded_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Responded At"
+     },
+     "revoked_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Revoked At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "status",
+     "parent_name",
+     "parent_email",
+     "requested_at",
+     "responded_at",
+     "revoked_at"
+    ],
+    "title": "LinkForStudent",
+    "description": "Vue du bachelier : il voit qui demande l'accès pour décider en connaissance de cause."
+   },
+   "LinkStatus": {
+    "type": "string",
+    "enum": [
+     "en_attente",
+     "acceptee",
+     "refusee",
+     "revoquee"
+    ],
+    "title": "LinkStatus"
+   },
+   "LoginRequest": {
+    "properties": {
+     "email": {
+      "type": "string",
+      "format": "email",
+      "title": "Email"
+     },
+     "password": {
+      "type": "string",
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Password"
+     }
+    },
+    "type": "object",
+    "required": [
+     "email",
+     "password"
+    ],
+    "title": "LoginRequest"
+   },
+   "MessageCreate": {
+    "properties": {
+     "content": {
+      "type": "string",
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Content"
+     }
+    },
+    "type": "object",
+    "required": [
+     "content"
+    ],
+    "title": "MessageCreate"
+   },
+   "MessageRead": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "role": {
+      "$ref": "#/components/schemas/MessageRole"
+     },
+     "content": {
+      "type": "string",
+      "title": "Content"
+     },
+     "sources": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Sources"
+     },
+     "funnel_step": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Funnel Step"
+     },
+     "verification": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Verification"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "role",
+     "content",
+     "sources",
+     "funnel_step",
+     "verification",
+     "created_at"
+    ],
+    "title": "MessageRead"
+   },
+   "MessageRole": {
+    "type": "string",
+    "enum": [
+     "user",
+     "assistant"
+    ],
+    "title": "MessageRole"
+   },
+   "OpportunityDetail": {
+    "properties": {
+     "slug": {
+      "type": "string",
+      "title": "Slug"
+     },
+     "kind": {
+      "$ref": "#/components/schemas/OpportunityKind"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "provider": {
+      "type": "string",
+      "title": "Provider"
+     },
+     "destination": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Destination"
+     },
+     "levels": {
+      "items": {
+       "$ref": "#/components/schemas/ProgramLevel"
+      },
+      "type": "array",
+      "title": "Levels"
+     },
+     "key_date": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/KeyDate"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "freshness": {
+      "$ref": "#/components/schemas/Freshness"
+     },
+     "eligibility": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Eligibility"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Calculée pour un bachelier d'après son profil"
+     },
+     "institution_slug": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Institution Slug"
+     },
+     "description": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description"
+     },
+     "coverage": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Coverage"
+     },
+     "procedure": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Procedure"
+     },
+     "url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Url"
+     },
+     "calendar_note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Calendar Note"
+     },
+     "criteria": {
+      "$ref": "#/components/schemas/Criteria"
+     },
+     "source": {
+      "$ref": "#/components/schemas/SourceRead"
+     }
+    },
+    "type": "object",
+    "required": [
+     "slug",
+     "kind",
+     "title",
+     "provider",
+     "destination",
+     "levels",
+     "key_date",
+     "freshness",
+     "institution_slug",
+     "description",
+     "coverage",
+     "procedure",
+     "url",
+     "calendar_note",
+     "criteria",
+     "source"
+    ],
+    "title": "OpportunityDetail"
+   },
+   "OpportunityKind": {
+    "type": "string",
+    "enum": [
+     "bourse",
+     "concours",
+     "aide"
+    ],
+    "title": "OpportunityKind"
+   },
+   "OpportunitySummary": {
+    "properties": {
+     "slug": {
+      "type": "string",
+      "title": "Slug"
+     },
+     "kind": {
+      "$ref": "#/components/schemas/OpportunityKind"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "provider": {
+      "type": "string",
+      "title": "Provider"
+     },
+     "destination": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Destination"
+     },
+     "levels": {
+      "items": {
+       "$ref": "#/components/schemas/ProgramLevel"
+      },
+      "type": "array",
+      "title": "Levels"
+     },
+     "key_date": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/KeyDate"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "freshness": {
+      "$ref": "#/components/schemas/Freshness"
+     },
+     "eligibility": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Eligibility"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Calculée pour un bachelier d'après son profil"
+     }
+    },
+    "type": "object",
+    "required": [
+     "slug",
+     "kind",
+     "title",
+     "provider",
+     "destination",
+     "levels",
+     "key_date",
+     "freshness"
+    ],
+    "title": "OpportunitySummary"
+   },
+   "ParentProfileRead": {
+    "properties": {
+     "lien": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/LienParental"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "type": "object",
+    "required": [
+     "lien"
+    ],
+    "title": "ParentProfileRead"
+   },
+   "ParentProfileUpdate": {
+    "properties": {
+     "lien": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/LienParental"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "ParentProfileUpdate"
+   },
+   "ProgramLevel": {
+    "type": "string",
+    "enum": [
+     "bts_dts",
+     "dut",
+     "licence",
+     "master",
+     "ingenieur",
+     "doctorat",
+     "diplome_etat",
+     "autre"
+    ],
+    "title": "ProgramLevel"
+   },
+   "ProgramRead": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "level": {
+      "$ref": "#/components/schemas/ProgramLevel"
+     },
+     "domain": {
+      "type": "string",
+      "title": "Domain"
+     },
+     "duration_years": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Duration Years"
+     },
+     "access_mode": {
+      "$ref": "#/components/schemas/AccessMode"
+     },
+     "series": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Series"
+     },
+     "admission_notes": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Admission Notes"
+     },
+     "careers": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Careers"
+     },
+     "institution_slug": {
+      "type": "string",
+      "title": "Institution Slug"
+     },
+     "institution_name": {
+      "type": "string",
+      "title": "Institution Name"
+     },
+     "source": {
+      "$ref": "#/components/schemas/SourceRead"
+     },
+     "freshness": {
+      "$ref": "#/components/schemas/Freshness"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "level",
+     "domain",
+     "duration_years",
+     "access_mode",
+     "series",
+     "admission_notes",
+     "careers",
+     "institution_slug",
+     "institution_name",
+     "source",
+     "freshness"
+    ],
+    "title": "ProgramRead"
+   },
+   "ReadinessResponse": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "database": {
+      "type": "string",
+      "title": "Database"
+     }
+    },
+    "type": "object",
+    "required": [
+     "status",
+     "database"
+    ],
+    "title": "ReadinessResponse"
+   },
+   "RegisterRequest": {
+    "properties": {
+     "email": {
+      "type": "string",
+      "format": "email",
+      "title": "Email"
+     },
+     "password": {
+      "type": "string",
+      "maxLength": 128,
+      "minLength": 8,
+      "title": "Password"
+     },
+     "full_name": {
+      "type": "string",
+      "maxLength": 120,
+      "minLength": 2,
+      "title": "Full Name"
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "bachelier",
+       "parent"
+      ],
+      "title": "Role",
+      "default": "bachelier"
+     }
+    },
+    "type": "object",
+    "required": [
+     "email",
+     "password",
+     "full_name"
+    ],
+    "title": "RegisterRequest"
+   },
+   "Role": {
+    "type": "string",
+    "enum": [
+     "bachelier",
+     "parent",
+     "admin"
+    ],
+    "title": "Role"
+   },
+   "SaveRequest": {
+    "properties": {
+     "status": {
+      "$ref": "#/components/schemas/ApplicationStatus",
+      "default": "interesse"
+     },
+     "notes": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 2000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Notes"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "SaveRequest"
+   },
+   "SavedOpportunityRead": {
+    "properties": {
+     "opportunity": {
+      "$ref": "#/components/schemas/OpportunitySummary"
+     },
+     "status": {
+      "$ref": "#/components/schemas/ApplicationStatus"
+     },
+     "notes": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Notes"
+     },
+     "saved_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Saved At"
+     },
+     "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Updated At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "opportunity",
+     "status",
+     "notes",
+     "saved_at",
+     "updated_at"
+    ],
+    "title": "SavedOpportunityRead"
+   },
+   "SchoolResultIn": {
+    "properties": {
+     "matiere": {
+      "type": "string",
+      "maxLength": 60,
+      "minLength": 1,
+      "title": "Matiere"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 20.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Note"
+     }
+    },
+    "type": "object",
+    "required": [
+     "matiere",
+     "note"
+    ],
+    "title": "SchoolResultIn"
+   },
+   "SchoolResultRead": {
+    "properties": {
+     "matiere": {
+      "type": "string",
+      "title": "Matiere"
+     },
+     "note": {
+      "type": "string",
+      "title": "Note"
+     }
+    },
+    "type": "object",
+    "required": [
+     "matiere",
+     "note"
+    ],
+    "title": "SchoolResultRead"
+   },
+   "SourceRead": {
+    "properties": {
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Url"
+     },
+     "publisher": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Publisher"
+     },
+     "consulted_on": {
+      "type": "string",
+      "format": "date",
+      "title": "Consulted On"
+     }
+    },
+    "type": "object",
+    "required": [
+     "title",
+     "url",
+     "publisher",
+     "consulted_on"
+    ],
+    "title": "SourceRead"
+   },
+   "StudentProfileRead": {
+    "properties": {
+     "serie": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Serie"
+     },
+     "annee_bac": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Annee Bac"
+     },
+     "moyenne": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Moyenne"
+     },
+     "matieres_preferees": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Matieres Preferees"
+     },
+     "centres_interet": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Centres Interet"
+     },
+     "aisance_maths": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Aisance"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "aisance_expression": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Aisance"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "niveau_vise": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Niveau Vise"
+     },
+     "filiere": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Filiere"
+     },
+     "type_formation": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Type Formation"
+     },
+     "destination": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Destination"
+     },
+     "pays_envisages": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Pays Envisages"
+     },
+     "budget_mensuel_fcfa": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Budget Mensuel Fcfa"
+     },
+     "resultats": {
+      "items": {
+       "$ref": "#/components/schemas/SchoolResultRead"
+      },
+      "type": "array",
+      "title": "Resultats"
+     },
+     "completion": {
+      "type": "integer",
+      "title": "Completion",
+      "description": "Pourcentage des informations clés renseignées"
+     }
+    },
+    "type": "object",
+    "required": [
+     "serie",
+     "annee_bac",
+     "moyenne",
+     "matieres_preferees",
+     "centres_interet",
+     "aisance_maths",
+     "aisance_expression",
+     "niveau_vise",
+     "filiere",
+     "type_formation",
+     "destination",
+     "pays_envisages",
+     "budget_mensuel_fcfa",
+     "resultats",
+     "completion"
+    ],
+    "title": "StudentProfileRead"
+   },
+   "StudentProfileUpdate": {
+    "properties": {
+     "serie": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Serie"
+     },
+     "annee_bac": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 2027.0,
+        "minimum": 2000.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Annee Bac"
+     },
+     "moyenne": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 20.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Moyenne"
+     },
+     "matieres_preferees": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string",
+         "maxLength": 60
+        },
+        "type": "array",
+        "maxItems": 20
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Matieres Preferees"
+     },
+     "centres_interet": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string",
+         "maxLength": 60
+        },
+        "type": "array",
+        "maxItems": 20
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Centres Interet"
+     },
+     "aisance_maths": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Aisance"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "aisance_expression": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Aisance"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "niveau_vise": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 20
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Niveau Vise"
+     },
+     "filiere": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 120
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Filiere"
+     },
+     "type_formation": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 120
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Type Formation"
+     },
+     "destination": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 80
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Destination"
+     },
+     "pays_envisages": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string",
+         "maxLength": 60
+        },
+        "type": "array",
+        "maxItems": 20
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pays Envisages"
+     },
+     "budget_mensuel_fcfa": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 10000000.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Budget Mensuel Fcfa"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "StudentProfileUpdate"
+   },
+   "TokenResponse": {
+    "properties": {
+     "access_token": {
+      "type": "string",
+      "title": "Access Token"
+     },
+     "token_type": {
+      "type": "string",
+      "const": "bearer",
+      "title": "Token Type",
+      "default": "bearer"
+     },
+     "expires_in": {
+      "type": "integer",
+      "title": "Expires In"
+     }
+    },
+    "type": "object",
+    "required": [
+     "access_token",
+     "expires_in"
+    ],
+    "title": "TokenResponse"
+   },
+   "UserRead": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "email": {
+      "type": "string",
+      "title": "Email"
+     },
+     "full_name": {
+      "type": "string",
+      "title": "Full Name"
+     },
+     "roles": {
+      "items": {
+       "$ref": "#/components/schemas/Role"
+      },
+      "type": "array",
+      "title": "Roles"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "email",
+     "full_name",
+     "roles",
+     "created_at"
+    ],
+    "title": "UserRead"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   }
+  },
+  "securitySchemes": {
+   "HTTPBearer": {
+    "type": "http",
+    "scheme": "bearer"
+   }
+  }
+ }
+}

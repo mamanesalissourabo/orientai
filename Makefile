@@ -2,7 +2,7 @@
 BACKEND := backend
 UV := uv --directory $(BACKEND)
 
-.PHONY: install install-ml up down dev test lint format migrate revision ingest seed-catalog seed-opportunities chat eval eval-smoke
+.PHONY: install install-ml up down dev test lint format migrate revision ingest seed-catalog seed-opportunities chat eval eval-smoke \n        front-install front-dev front-test front-lint front-build api-types
 
 install:            ## Installe les dépendances backend (et dev)
 	$(UV) sync
@@ -54,3 +54,26 @@ eval:               ## Rejoue le jeu d'évaluation (vrai LLM) : make eval [only=
 
 eval-smoke:         ## Sous-ensemble rapide du jeu d'évaluation (≈ 8 cas)
 	$(UV) run orientai eval --smoke
+
+# --- Frontend (Vite + React + TypeScript) ---------------------------------------
+FRONT := npm --prefix frontend
+
+front-install:      ## Installe les dépendances du frontend
+	$(FRONT) ci
+
+front-dev:          ## Lance le frontend (http://localhost:5173, /api relayé vers :8000)
+	$(FRONT) run dev
+
+front-test:
+	$(FRONT) test
+
+front-lint:         ## ESLint + vérification des types TypeScript
+	$(FRONT) run lint
+	$(FRONT) run typecheck
+
+front-build:
+	$(FRONT) run build
+
+api-types:          ## Régénère les types TS du client API depuis l'OpenAPI du backend
+	$(UV) run orientai openapi --output openapi.json
+	$(FRONT) run api-types

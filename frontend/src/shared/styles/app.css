@@ -1,0 +1,340 @@
+/* OrientAI — styles de l'interface, repris du modèle Metronic « AI Assistant ».
+   Reposent sur style.bundle.css de Metronic (chargé dans index.html). */
+
+.min-w-0 { min-width: 0; }
+
+/* ---------- Page layout ---------- */
+.kt-ai-body { background: var(--bs-gray-100); }
+[data-bs-theme="dark"] .kt-ai-body { background: var(--bs-app-bg-color, #0f1014); }
+.kt-ai-page { min-height: 100vh; padding: 10px; display: flex; flex-direction: column; }
+.kt-ai-page > #kt_ai_layout { flex-grow: 1; }
+@media (min-width: 992px) {
+	.kt-ai-page { height: 100vh; }
+	#kt_ai_aside .card-body { overflow-y: auto; }
+}
+
+/* ---------- Collapsed aside = icon rail ---------- */
+.kt-ai-rail { width: 72px; flex-shrink: 0; }
+.kt-ai-rail-btn { width: 40px !important; height: 40px !important; flex-shrink: 0; }
+.kt-ai-rail-new { width: 50px !important; height: 50px !important; flex-shrink: 0; box-shadow: 0 8px 20px -6px rgba(122, 76, 255, .6); }
+.kt-ai-rail-new:hover { filter: brightness(1.07); }
+@media (max-width: 991.98px) {
+	.kt-ai-rail { width: 100%; }
+	.kt-ai-rail > div { flex-direction: row !important; padding: .5rem 1rem !important; }
+	.kt-ai-rail .kt-ai-rail-new { margin: 0 .75rem !important; }
+	.kt-ai-rail .mt-auto { margin-top: 0 !important; margin-left: auto; }
+}
+
+/* ---------- Dropdown menus (mode menu, user menu, templates, settings) ---------- */
+.kt-ai-menu { border: 1px solid var(--bs-gray-200); border-radius: .85rem; }
+.kt-ai-menu .menu-link { gap: .9rem; }
+.kt-ai-menu .menu-link.active { background: transparent; }
+.kt-ai-menu .menu-link.active .menu-title { color: var(--bs-gray-900); }
+.kt-ai-menu .menu-link.cursor-default:hover { background: transparent !important; }
+.kt-ai-menu-icon { display: inline-flex; width: 20px; justify-content: center; color: var(--bs-gray-700); flex-shrink: 0; }
+.kt-ai-menu-disabled, .kt-ai-menu-disabled .kt-ai-menu-icon { color: var(--bs-gray-500) !important; }
+
+/* User menu ("AI Assistant") */
+.kt-ai-user-menu { width: 264px; }
+.kt-ai-user-menu .menu-item { padding-top: 0; padding-bottom: 0; }
+.kt-ai-user-menu .menu-link { padding-top: .7rem; padding-bottom: .7rem; border-radius: .5rem; transition: background-color .15s ease; cursor: pointer; }
+.kt-ai-user-menu .menu-content { padding-top: .6rem !important; padding-bottom: .8rem !important; }
+.kt-ai-user-menu .separator { margin: .45rem 0 !important; }
+.kt-ai-user-menu .menu-item .menu-link:hover { background-color: var(--bs-gray-200) !important; }
+.kt-ai-user-menu .menu-link:hover .menu-title,
+.kt-ai-user-menu .menu-link:hover .kt-ai-menu-icon { color: var(--bs-gray-900) !important; }
+
+/* ---------- Brand ---------- */
+.kt-ai-gradient {
+	background: linear-gradient(90deg, #3e7bfa 0%, #a238ff 100%) !important;
+	border: 0;
+}
+.btn.kt-ai-gradient { border-radius: 2rem; box-shadow: 0 8px 20px -8px rgba(122, 76, 255, .6); }
+.btn.kt-ai-gradient:hover { filter: brightness(1.07); color: #fff; }
+
+.kt-ai-card { border: 1px solid var(--bs-gray-200); box-shadow: 0 1px 6px rgba(0, 0, 0, .05); }
+
+/* ---------- Sidebar ---------- */
+.kt-ai-aside-head { min-height: 0 !important; padding-bottom: .5rem; }
+#kt_ai_aside .card-header { padding-left: 1.1rem !important; padding-right: 1.1rem !important; }
+
+/* Thin visible scrollbar; space reserved on both sides so the content stays centered */
+#kt_ai_aside .card-body {
+	scrollbar-width: thin;
+	scrollbar-color: var(--bs-gray-300) transparent;
+	scrollbar-gutter: stable both-edges;
+	padding-left: 1.5rem !important;
+	padding-right: 1.5rem !important;
+}
+#kt_ai_aside .card-body::-webkit-scrollbar { width: 6px; }
+#kt_ai_aside .card-body::-webkit-scrollbar-track { background: transparent; }
+#kt_ai_aside .card-body::-webkit-scrollbar-thumb { background: var(--bs-gray-300); border-radius: 6px; }
+#kt_ai_aside .card-body::-webkit-scrollbar-thumb:hover { background: var(--bs-gray-400); }
+/* No scrollbar while the user menu is open */
+#kt_ai_aside.kt-ai-menu-open .card-body { overflow: hidden !important; }
+
+.kt-ai-newchat { min-height: 44px; width: calc(100% + 1rem); margin: 1.5rem -.5rem 2.25rem; }
+
+.kt-ai-section-title {
+	font-size: .8rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	color: var(--bs-gray-600);
+	margin: 1rem 0 .5rem;
+	letter-spacing: .02em;
+}
+
+/* Model selector */
+.kt-ai-model {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: .4rem;
+	padding: .45rem .25rem;
+	background: var(--bs-body-bg);
+	border: 1px solid var(--bs-gray-300);
+	border-radius: .6rem;
+	font-size: .9rem;
+	font-weight: 600;
+	color: var(--bs-gray-800);
+	transition: all .15s ease;
+}
+.kt-ai-model:hover { background: var(--bs-gray-200); border-color: var(--bs-gray-300); }
+.kt-ai-model.active {
+	background: var(--bs-gray-200);
+	border-color: var(--bs-gray-300);
+	box-shadow: 0 3px 10px rgba(0, 0, 0, .12);
+}
+
+/* Pinned + history */
+.kt-ai-pinned {
+	padding: .6rem .85rem;
+	border: 1px dashed var(--bs-gray-400);
+	border-radius: .6rem;
+	background: var(--bs-gray-100);
+	transition: border-color .15s ease;
+}
+.kt-ai-pinned:hover, .kt-ai-pinned.active { border-color: var(--bs-primary); }
+
+.kt-ai-history-item {
+	display: flex;
+	align-items: center;
+	gap: .75rem;
+	padding: .35rem .75rem;
+	border-radius: .5rem;
+	font-size: 1rem;
+	color: var(--bs-gray-800);
+	transition: background .15s ease;
+}
+.kt-ai-history-item > svg { color: var(--bs-gray-500); flex-shrink: 0; }
+.kt-ai-history-item:hover { background: var(--bs-gray-100); color: var(--bs-gray-900); }
+.kt-ai-history-item.active { background: var(--bs-primary-light); color: var(--bs-gray-900); }
+#kt_ai_history .kt-ai-history-item { font-size: 1.15rem; font-weight: 500; color: var(--bs-gray-800); }
+.kt-ai-quick-list .kt-ai-history-item { font-size: 1.1rem; font-weight: 500; color: var(--bs-gray-700); }
+.kt-ai-quick-list .badge { font-size: .95rem; }
+
+/* ---------- Main panel ---------- */
+.kt-ai-main { min-height: 0; }
+.kt-ai-stage {
+	flex-grow: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	width: 100%;
+	padding-bottom: 1.5rem;
+	min-height: 0;
+}
+/* Content is centered on 960px; only the thread spans the whole card (scrollbar on the card edge). */
+.kt-ai-stage > :not(.kt-ai-thread) { width: 100%; max-width: 960px; margin-left: auto; margin-right: auto; }
+.kt-ai-stage.kt-ai-active { justify-content: flex-end; }
+
+.kt-ai-hero-mic {
+	width: 80px;
+	height: 80px;
+	border: 0;
+	border-radius: 1rem;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--bs-primary-light);
+	color: var(--bs-primary);
+	transition: transform .15s ease;
+}
+.kt-ai-hero-mic:hover { transform: scale(1.05); }
+.kt-ai-hero-title { font-size: 2.6rem; letter-spacing: -.02em; }
+
+/* Composer */
+.kt-ai-composer {
+	background: var(--bs-body-bg);
+	border: 1px solid var(--bs-gray-200);
+	border-radius: 1rem;
+	padding: 1.4rem 1.25rem 1.1rem;
+	box-shadow: 0 6px 24px rgba(0, 0, 0, .10), 0 1px 4px rgba(0, 0, 0, .06);
+}
+.kt-ai-composer textarea { resize: none; min-height: 3rem; max-height: 200px; }
+.kt-ai-composer textarea:focus { box-shadow: none; }
+.kt-ai-icon-btn { width: 44px !important; height: 44px !important; border-radius: .75rem; }
+.kt-ai-listening { background: var(--bs-danger-light) !important; color: var(--bs-danger) !important; animation: kt-ai-pulse 1.2s infinite; }
+@keyframes kt-ai-pulse { 50% { box-shadow: 0 0 0 8px rgba(248, 40, 90, .12); } }
+
+/* Personas */
+.kt-ai-persona {
+	display: flex;
+	align-items: center;
+	gap: .9rem;
+	height: 100%;
+	padding: .9rem;
+	border: 1px solid var(--bs-gray-200);
+	border-radius: .75rem;
+	transition: all .15s ease;
+}
+.kt-ai-persona:hover { border-color: var(--bs-gray-400); }
+.kt-ai-persona.active { border-color: var(--bs-primary); background: var(--bs-primary-light); }
+
+/* Thread */
+.kt-ai-thread {
+	flex-grow: 1;
+	overflow-y: auto;
+	max-height: calc(100vh - 330px);
+	min-height: 240px;
+	/* Cancels the card-body padding (2.25rem) so the scrollbar sits on the card's right edge. */
+	margin: 0 -2.25rem 1.25rem;
+	padding: .5rem 2.25rem 1rem;
+	scrollbar-width: thin;
+	scrollbar-color: var(--bs-gray-300) transparent;
+	/* Same space reserved on both sides: messages stay aligned with the composer. */
+	scrollbar-gutter: stable both-edges;
+}
+.kt-ai-thread-inner { max-width: 960px; margin: 0 auto; }
+.kt-ai-bubble {
+	padding: 1rem 1.25rem;
+	border-radius: .85rem;
+	font-size: 1.05rem;
+	line-height: 1.6;
+	max-width: 640px;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+.kt-ai-bubble-user { background: var(--bs-primary-light); color: var(--bs-gray-900); border-top-right-radius: .25rem; }
+.kt-ai-bubble-bot { background: var(--bs-gray-100); color: var(--bs-gray-800); border-top-left-radius: .25rem; }
+.kt-ai-bubble-error { background: var(--bs-danger-light); color: var(--bs-danger); }
+
+.kt-ai-caret {
+	display: inline-block;
+	width: 7px;
+	height: 1.05em;
+	margin-left: 2px;
+	vertical-align: text-bottom;
+	background: var(--bs-gray-500);
+	animation: kt-ai-blink 1s steps(1) infinite;
+}
+@keyframes kt-ai-blink { 50% { opacity: 0; } }
+
+.kt-ai-typing span {
+	display: inline-block;
+	width: 7px;
+	height: 7px;
+	margin: 0 2px;
+	border-radius: 50%;
+	background: var(--bs-gray-500);
+	animation: kt-ai-bounce 1.2s infinite ease-in-out;
+}
+.kt-ai-typing span:nth-child(2) { animation-delay: .15s; }
+.kt-ai-typing span:nth-child(3) { animation-delay: .3s; }
+@keyframes kt-ai-bounce { 0%, 80%, 100% { transform: translateY(0); opacity: .5; } 40% { transform: translateY(-5px); opacity: 1; } }
+
+/* ---------- Toasts ---------- */
+.kt-ai-toasts {
+	position: fixed;
+	right: 20px;
+	bottom: 20px;
+	z-index: 1090;
+	display: flex;
+	flex-direction: column;
+	gap: .6rem;
+	max-width: calc(100vw - 40px);
+}
+.kt-ai-toast {
+	display: flex;
+	align-items: center;
+	gap: .6rem;
+	min-width: 260px;
+	max-width: 380px;
+	padding: .75rem .75rem .75rem 1rem;
+	background: var(--bs-body-bg);
+	border: 1px solid var(--bs-gray-200);
+	border-radius: .75rem;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+	color: var(--bs-gray-800);
+	font-weight: 500;
+	animation: kt-ai-toast-in .2s ease-out;
+}
+@keyframes kt-ai-toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 991.98px) {
+	.kt-ai-hero-title { font-size: 1.9rem; }
+	.kt-ai-thread { max-height: 60vh; }
+}
+
+/* Main card: less space under the top bar (title + Share Chat) */
+.kt-ai-main > .card-header { padding-bottom: 0 !important; }
+.kt-ai-main > .card-body { padding-top: .5rem !important; }
+
+/* Desktop: the thread fills all the height between the top bar and the composer
+   (instead of a fixed max-height that left an empty band under the top bar). */
+@media (min-width: 992px) {
+	.kt-ai-main > .card-body, .kt-ai-stage { min-height: 0; }
+	.kt-ai-thread { flex: 1 1 0; min-height: 0; max-height: none; }
+}
+/* =====================================================================
+   Ajouts OrientAI
+   ===================================================================== */
+
+/* ---------- Pages de connexion / inscription ---------- */
+.kt-auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.kt-auth-card { width: 100%; max-width: 520px; }
+button.kt-ai-persona { cursor: pointer; }
+
+/* ---------- Historique : bouton de suppression visible au survol ---------- */
+.kt-ai-history-row { padding-right: .25rem; }
+.kt-ai-history-delete { opacity: 0; color: var(--bs-gray-500); transition: opacity .15s ease; }
+.kt-ai-history-row:hover .kt-ai-history-delete,
+.kt-ai-history-row.active .kt-ai-history-delete,
+.kt-ai-history-delete:focus-visible { opacity: 1; }
+.kt-ai-history-delete:hover { color: var(--bs-danger); }
+@media (hover: none) { .kt-ai-history-delete { opacity: 1; } }
+
+/* ---------- Barre latérale mobile : panneau coulissant ---------- */
+@media (max-width: 991.98px) {
+	.kt-sidebar {
+		position: fixed; inset: 0 auto 0 0; z-index: 1050; width: min(320px, 88vw) !important;
+		padding: 10px; transform: translateX(-105%); transition: transform .2s ease; display: flex;
+	}
+	.kt-sidebar.kt-sidebar-open { transform: none; }
+	.kt-sidebar .card-body { overflow-y: auto; }
+	.kt-sidebar-backdrop { position: fixed; inset: 0; z-index: 1040; background: rgba(0, 0, 0, .35); }
+}
+
+/* ---------- Progression dans le parcours ---------- */
+.kt-funnel { min-width: 220px; }
+.kt-funnel-segment { flex: 1; height: 6px; border-radius: 3px; background: var(--bs-gray-200); }
+.kt-funnel-segment.done { background: var(--bs-primary); opacity: .45; }
+.kt-funnel-segment.current { background: linear-gradient(90deg, #3e7bfa 0%, #a238ff 100%); }
+@media (max-width: 575.98px) {
+	.kt-ai-main > .card-header { flex-wrap: wrap !important; gap: .5rem; }
+	.kt-funnel { min-width: 0; width: 100%; }
+}
+
+/* ---------- Réponses en Markdown ---------- */
+.kt-ai-markdown { white-space: normal; }
+.kt-ai-markdown > :last-child { margin-bottom: 0; }
+.kt-ai-markdown p { margin-bottom: .75rem; }
+.kt-ai-markdown ul, .kt-ai-markdown ol { padding-left: 1.4rem; margin-bottom: .75rem; }
+.kt-ai-markdown li { margin-bottom: .25rem; }
+.kt-ai-markdown h1, .kt-ai-markdown h2, .kt-ai-markdown h3 { font-size: 1.1rem; font-weight: 700; margin: 1rem 0 .5rem; }
+.kt-ai-markdown table { width: 100%; margin-bottom: .75rem; border-collapse: collapse; font-size: .95rem; }
+.kt-ai-markdown th, .kt-ai-markdown td { border: 1px solid var(--bs-gray-300); padding: .35rem .5rem; }
+.kt-ai-markdown code { background: var(--bs-gray-200); padding: .1rem .3rem; border-radius: .25rem; }
+.kt-ai-sources { border-top: 1px dashed var(--bs-gray-300); padding-top: .75rem; }
