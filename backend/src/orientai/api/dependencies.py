@@ -14,6 +14,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from orientai.core.config import Settings, get_settings
 from orientai.core.errors import AuthenticationError, PermissionDeniedError
 from orientai.db.session import get_session
+from orientai.domain.profiles import ProfileService
 from orientai.domain.users import AuthService, Role, User
 
 SettingsDep = Annotated[Settings, Depends(get_settings)]
@@ -53,3 +54,12 @@ def require_role(*roles: Role) -> Callable[[User], Awaitable[User]]:
 
 
 AdminDep = Annotated[User, Depends(require_role(Role.ADMIN))]
+StudentDep = Annotated[User, Depends(require_role(Role.BACHELIER))]
+ParentDep = Annotated[User, Depends(require_role(Role.PARENT))]
+
+
+def get_profile_service(session: SessionDep) -> ProfileService:
+    return ProfileService(session)
+
+
+ProfileServiceDep = Annotated[ProfileService, Depends(get_profile_service)]
