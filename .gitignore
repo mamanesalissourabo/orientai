@@ -24,3 +24,7 @@ dist/
 # IDE
 .vscode/
 .idea/
+
+# Sources volumineuses de la base de connaissances (PDF officiels, non versionnés)
+knowledge_base/pdf/*
+!knowledge_base/pdf/.gitkeep

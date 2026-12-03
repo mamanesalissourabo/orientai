@@ -1,0 +1,122 @@
+[
+  {
+    "city": "Rabat",
+    "country": "Maroc",
+    "currency": "MAD",
+    "monthly_total": "4 000 – 5 500",
+    "breakdown": {
+      "Logement (chambre / coloc)": "1 500 – 2 800",
+      "Nourriture": "1 000 – 1 500",
+      "Transport (bus/tram)": "150 – 300",
+      "Divers (téléphone, loisirs)": "600 – 1 000"
+    },
+    "note": "Cité universitaire (résidence AMCI) bien moins chère que le privé. ~400–550 EUR/mois.",
+    "source": "Estimations indicatives (Numbeo + retours étudiants), compilées par MentorAI",
+    "date": "2025-06"
+  },
+  {
+    "city": "Casablanca",
+    "country": "Maroc",
+    "currency": "MAD",
+    "monthly_total": "4 500 – 6 500",
+    "breakdown": {
+      "Logement (chambre / coloc)": "2 000 – 3 500",
+      "Nourriture": "1 100 – 1 600",
+      "Transport (tram/bus)": "150 – 350",
+      "Divers": "700 – 1 100"
+    },
+    "note": "Plus chère que Rabat, surtout le logement. ~450–650 EUR/mois.",
+    "source": "Estimations indicatives (Numbeo + retours étudiants), compilées par MentorAI",
+    "date": "2025-06"
+  },
+  {
+    "city": "Istanbul",
+    "country": "Turquie",
+    "currency": "TRY",
+    "monthly_total": "14 000 – 22 000",
+    "breakdown": {
+      "Logement (résidence/coloc)": "6 000 – 12 000",
+      "Nourriture": "4 000 – 6 000",
+      "Transport (carte étudiante)": "800 – 1 500",
+      "Divers": "2 000 – 3 500"
+    },
+    "note": "TRY très volatile (forte inflation) — raisonner plutôt en EUR : ~350–550 EUR/mois. Bourse Türkiye Scholarships couvre logement + allocation.",
+    "source": "Estimations indicatives (Numbeo + retours étudiants), compilées par MentorAI",
+    "date": "2025-06"
+  },
+  {
+    "city": "Dakar",
+    "country": "Sénégal",
+    "currency": "XOF",
+    "monthly_total": "180 000 – 300 000",
+    "breakdown": {
+      "Logement (chambre / coloc)": "80 000 – 150 000",
+      "Nourriture": "60 000 – 90 000",
+      "Transport": "15 000 – 30 000",
+      "Divers": "25 000 – 45 000"
+    },
+    "note": "Même zone monétaire que le Niger (FCFA) : pas de change. Coût proche de Niamey mais logement plus cher.",
+    "source": "Estimations indicatives (Numbeo + retours étudiants), compilées par MentorAI",
+    "date": "2025-06"
+  },
+  {
+    "city": "Tunis",
+    "country": "Tunisie",
+    "currency": "TND",
+    "monthly_total": "700 – 1 200",
+    "breakdown": {
+      "Logement (foyer/coloc)": "300 – 600",
+      "Nourriture": "250 – 400",
+      "Transport": "30 – 60",
+      "Divers": "120 – 200"
+    },
+    "note": "Foyers universitaires très abordables. ~200–360 EUR/mois.",
+    "source": "Estimations indicatives (Numbeo + retours étudiants), compilées par MentorAI",
+    "date": "2025-06"
+  },
+  {
+    "city": "Pékin",
+    "country": "Chine",
+    "currency": "CNY",
+    "monthly_total": "3 000 – 5 000",
+    "breakdown": {
+      "Logement (résidence campus)": "1 000 – 2 500",
+      "Nourriture": "1 200 – 1 800",
+      "Transport": "150 – 300",
+      "Divers": "600 – 1 000"
+    },
+    "note": "La bourse CSC (China Scholarship Council) couvre logement + allocation mensuelle. ~380–650 EUR/mois hors bourse.",
+    "source": "Estimations indicatives (Numbeo + retours étudiants), compilées par MentorAI",
+    "date": "2025-06"
+  },
+  {
+    "city": "Paris",
+    "country": "France",
+    "currency": "EUR",
+    "monthly_total": "1 100 – 1 600",
+    "breakdown": {
+      "Logement (CROUS/studio)": "500 – 900",
+      "Nourriture": "250 – 400",
+      "Transport (Navigo étudiant)": "40 – 90",
+      "Divers": "200 – 350"
+    },
+    "note": "Ville la plus chère : viser une résidence CROUS. Les APL (aide au logement) réduisent nettement la note.",
+    "source": "Estimations indicatives (Numbeo + retours étudiants), compilées par MentorAI",
+    "date": "2025-06"
+  },
+  {
+    "city": "Lille",
+    "country": "France",
+    "currency": "EUR",
+    "monthly_total": "750 – 1 100",
+    "breakdown": {
+      "Logement (CROUS/studio)": "350 – 600",
+      "Nourriture": "220 – 350",
+      "Transport (abonnement étudiant)": "25 – 40",
+      "Divers": "150 – 300"
+    },
+    "note": "Ville étudiante bien moins chère que Paris. APL possibles.",
+    "source": "Estimations indicatives (Numbeo + retours étudiants), compilées par MentorAI",
+    "date": "2025-06"
+  }
+]

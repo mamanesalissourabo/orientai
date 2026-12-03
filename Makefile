@@ -2,10 +2,13 @@
 BACKEND := backend
 UV := uv --directory $(BACKEND)
 
-.PHONY: install up down dev test lint format typecheck migrate revision
+.PHONY: install install-ml up down dev test lint format migrate revision ingest chat eval
 
 install:            ## Installe les dépendances backend (et dev)
 	$(UV) sync
+
+install-ml:         ## Ajoute le modèle d'embeddings local (sentence-transformers, torch)
+	$(UV) sync --extra ml
 
 up:                 ## Démarre PostgreSQL et Qdrant
 	docker compose -f infra/docker-compose.yml up -d
@@ -33,3 +36,12 @@ migrate:            ## Applique les migrations
 
 revision:           ## Crée une migration : make revision m="message"
 	$(UV) run alembic revision --autogenerate -m "$(m)"
+
+ingest:             ## Reconstruit l'index Qdrant depuis knowledge_base/
+	$(UV) run orientai ingest
+
+chat:               ## Converse avec l'agent dans le terminal
+	$(UV) run orientai chat
+
+eval:               ## Rejoue le jeu d'évaluation (vrai LLM) : make eval [only=id]
+	$(UV) run orientai eval $(if $(only),--only $(only))

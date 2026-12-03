@@ -1,0 +1,220 @@
+# Taxonomie / métadonnées des sources de la base de connaissances.
+# Chaque entrée décrit un fichier déposé dans knowledge_base/ et ses métadonnées,
+# reprises lors de l'ingestion (rag/ingest.py) pour permettre filtrage et citation.
+# L'ingestion n'indexe QUE les fichiers déclarés ici (source de vérité unique).
+#
+# Champs :
+#   file:    chemin relatif à knowledge_base/
+#   type:    université | bourse | procédure | coût | témoignage | université_qualité
+#   country: pays concerné (Niger, Maroc, Turquie, Chine, France, Sénégal, Tunisie, Algérie, ...)
+#   source:  origine (organisme, URL)
+#   date:    date de la source / dernière mise à jour (AAAA-MM-JJ) — IMPORTANT pour la fraîcheur
+#
+# NOTE: pdf/liste_des_etablissements_publics_morocains.pdf est un PDF scanné (image, 0 texte)
+#       -> non déclaré ici tant qu'il n'a pas été OCRisé. À OCRiser puis ajouter.
+#
+# NOTE: pdf/Liste-des-filieres-accreditees-...-prive_2024-2025.pdf (87 pages, ~807k
+#       caractères) est très volumineux : l'embedding sur CPU prend plusieurs minutes.
+#       Temporairement retiré de l'ingestion par défaut. Le ré-activer (décommenter
+#       l'entrée ci-dessous) pour un run d'ingestion dédié quand on a le temps GPU/CPU.
+
+sources:
+- file: pdf/Liste des universités privées autorisées au titre de l'année universitaire
+    2025-2026.pdf
+  type: université
+  country: Maroc
+  source: MESRSI Maroc — Universités privées autorisées
+  date: '2025-09-01'
+- file: pdf/Liste des établissements d’enseignement supérieur privé autorisés au titre
+    de l’année universitaire 2025-2026.pdf
+  type: université
+  country: Maroc
+  source: MESRSI Maroc — Établissements d'enseignement supérieur privé autorisés
+  date: '2025-09-01'
+# Temporairement désactivé (PDF de 87 pages, embedding CPU trop long) — voir NOTE ci-dessus.
+# - file: pdf/Liste-des-filieres-accreditees-des-etablissements-denseignement-superieur-prive_2024-2025.pdf
+#   type: université
+#   country: Maroc
+#   source: MESRSI Maroc — Filières accréditées des établissements privés
+#   date: '2024-09-01'
+- file: pdf/Listes des Universités et Etablissements d'Enseignement Supérieur privé
+    reconnus par l’Etat.pdf
+  type: université
+  country: Maroc
+  source: MESRSI Maroc — Universités/établissements privés reconnus par l'État
+  date: '2025-09-01'
+- file: pdf/Répertoire des établissements au Maroc 2024-2025.pdf
+  type: université
+  country: Maroc
+  source: AMCI / MESRSI Maroc — Répertoire des établissements
+  date: '2024-09-01'
+
+# --- Bourses d'études (fiches sourcées, recherche web du 2026-07-02) ---
+# Bourses ouvertes aux bacheliers nigériens par destination. Chaque fiche cite
+# ses sources officielles ; niveaux (Licence/Master/Doctorat) signalés ; faits
+# non confirmés marqués « non précisé » (politique anti-hallucination).
+- file: bourses/turquie_bourses.md
+  type: bourse
+  country: Turquie
+  source: "YTB — Türkiye Bursları (Türkiye Scholarships), https://www.turkiyeburslari.gov.tr/"
+  date: '2026-07-02'
+- file: bourses/maroc_bourses.md
+  type: bourse
+  country: Maroc
+  source: "AMCI — Agence Marocaine de Coopération Internationale, https://www.amci.ma/cooperation-academique"
+  date: '2026-07-02'
+- file: bourses/algerie_bourses.md
+  type: bourse
+  country: Algérie
+  source: "ANAB (Agence Nigérienne des Allocations et des Bourses) / Gouvernement algérien, https://www.anab.ne/"
+  date: '2026-07-02'
+- file: bourses/tunisie_bourses.md
+  type: bourse
+  country: Tunisie
+  source: "Ministère de l'Enseignement supérieur de Tunisie (SICAD), http://www.sicad.gov.tn/"
+  date: '2026-07-02'
+- file: bourses/chine_bourses.md
+  type: bourse
+  country: Chine
+  source: "China Scholarship Council (CSC) / Ambassade de Chine au Niger, https://www.campuschina.org/fr/"
+  date: '2026-07-02'
+- file: bourses/france_bourses.md
+  type: bourse
+  country: France
+  source: "Campus France + Ministère de l'Europe et des Affaires étrangères, https://www.campusfrance.org"
+  date: '2026-07-02'
+- file: bourses/belgique_bourses.md
+  type: bourse
+  country: Belgique
+  source: "ARES (Fédération Wallonie-Bruxelles) / VLIR-UOS, https://ares-ac.be/"
+  date: '2026-07-02'
+- file: bourses/canada_bourses.md
+  type: bourse
+  country: Canada
+  source: "Programme canadien de bourses de la Francophonie (PCBF), https://www.boursesfrancophonie.ca/"
+  date: '2026-07-02'
+- file: bourses/usa_bourses.md
+  type: bourse
+  country: États-Unis
+  source: "EducationUSA (Département d'État américain), https://educationusa.state.gov/centers/educationusa-niamey"
+  date: '2026-07-02'
+
+# --- Bourses & opportunités : Niger + nouveaux pays (recherche web du 2026-07-02) ---
+- file: bourses/niger_bourses.md
+  type: bourse
+  country: Niger
+  source: "ANAB (Agence Nigérienne des Allocations et des Bourses) — bourse d'excellence & aide nationale, https://www.anab.ne/"
+  date: '2026-07-02'
+- file: bourses/niger_concours_grandes_ecoles.md
+  type: université
+  country: Niger
+  source: "ENA (enam.ne) + EMIG (emig-niger.org) — grandes écoles et concours au Niger"
+  date: '2026-07-02'
+- file: bourses/allemagne_bourses.md
+  type: bourse
+  country: Allemagne
+  source: "DAAD — https://www.daad.de/en/studying-in-germany/scholarships/daad-scholarships/"
+  date: '2026-07-02'
+- file: bourses/royaume_uni_bourses.md
+  type: bourse
+  country: Royaume-Uni
+  source: "Chevening (chevening.org) + The Commonwealth + University of Warwick"
+  date: '2026-07-02'
+- file: bourses/senegal_bourses.md
+  type: bourse
+  country: Sénégal
+  source: "UEMOA (Bourses d'Excellence) + WASCAL/UCAD, https://www.uemoa.int/ ; https://wascal.ucad.sn/"
+  date: '2026-07-02'
+- file: bourses/egypte_bourses.md
+  type: bourse
+  country: Égypte
+  source: "Ministère égyptien de l'Enseignement supérieur (EGYAID) + Al-Azhar, https://admission.study-in-egypt.gov.eg"
+  date: '2026-07-02'
+- file: bourses/russie_bourses.md
+  type: bourse
+  country: Russie
+  source: "Rossotrudnichestvo / Education in Russia, https://education-in-russia.com"
+  date: '2026-07-02'
+- file: bourses/togo_bourses.md
+  type: bourse
+  country: Togo
+  source: "UEMOA (Bourses d'Excellence) + Université de Lomé, https://www.uemoa.int/bourses-excellence_2025-2028"
+  date: '2026-07-02'
+- file: bourses/benin_bourses.md
+  type: bourse
+  country: Bénin
+  source: "Commission de l'UEMOA (Bourses d'Excellence) + UAC, https://www.uemoa.int/"
+  date: '2026-07-02'
+- file: bourses/mali_bourses.md
+  type: bourse
+  country: Mali
+  source: "DGESRS Mali + Campus Mali (USTTB), https://dg-enseignementsup.ml/"
+  date: '2026-07-02'
+- file: bourses/burkina_faso_bourses.md
+  type: bourse
+  country: Burkina Faso
+  source: "2iE (Institut International d'Ingénierie de l'Eau et de l'Environnement), https://www.2ie-edu.org/"
+  date: '2026-07-02'
+- file: bourses/kenya_bourses.md
+  type: bourse
+  country: Kenya
+  source: "Mastercard Foundation Scholars Program (USIU-Africa), https://www.usiu.ac.ke/mastercard-foundation-scholars-program/"
+  date: '2026-07-02'
+- file: bourses/rwanda_bourses.md
+  type: bourse
+  country: Rwanda
+  source: "Mastercard Foundation Scholars Program (ALU / University of Rwanda), https://mcfsp.ur.ac.rw/"
+  date: '2026-07-02'
+
+# --- Parcours anglophone : destinations de proximité (Ghana, Nigeria) + langue ---
+- file: bourses/ghana_bourses.md
+  type: bourse
+  country: Ghana
+  source: "Mastercard Foundation (Ashesi & KNUST) + Ghana Institute of Languages, https://ashesi.edu.gh/ ; https://gil.edu.gh/"
+  date: '2026-07-02'
+- file: bourses/nigeria_bourses.md
+  type: bourse
+  country: Nigeria
+  source: "JAMB (Joint Admissions and Matriculation Board) + universités nigérianes, https://www.jamb.gov.ng/"
+  date: '2026-07-02'
+- file: bourses/parcours_langue_anglais.md
+  type: procédure
+  country: Général
+  source: "EducationUSA Niamey + IELTS + TOEFL + Duolingo English Test + British Council"
+  date: '2026-07-02'
+
+# --- Retours d'expérience & pièges (synthèses compilées de sources publiques) ---
+# NB: le gabarit temoignages/_GABARIT.md n'est PAS déclaré ici (formulaire vierge,
+# non indexé). Il sert à collecter de vrais témoignages, à déclarer ensuite ici.
+- file: temoignages/pieges_frequents_avant_de_partir.md
+  type: témoignage
+  country: Général
+  source: "Compilation de mises en garde officielles et retours d'étudiants (sources publiques)"
+  date: '2026-07-02'
+- file: temoignages/retours_experience_maroc.md
+  type: témoignage
+  country: Maroc
+  source: "Retours d'expérience compilés de sources publiques (guides, presse, associations d'étudiants)"
+  date: '2026-07-02'
+- file: temoignages/retours_experience_turquie.md
+  type: témoignage
+  country: Turquie
+  source: "Retours d'expérience compilés de sources publiques (guides, recherche, témoignages publiés)"
+  date: '2026-07-02'
+- file: temoignages/retours_experience_chine.md
+  type: témoignage
+  country: Chine
+  source: "Retours d'expérience compilés de sources publiques (blogs, presse, guides)"
+  date: '2026-07-02'
+- file: temoignages/retours_experience_france.md
+  type: témoignage
+  country: France
+  source: "Retours d'expérience compilés de sources publiques (blogs, presse, témoignages publiés)"
+  date: '2026-07-02'
+
+# --- Référentiel d'orientation (parcours par étapes : stage Filière) ---
+- file: procedures/filieres_par_serie_niger.md
+  type: procédure
+  country: Niger
+  source: "OBEECS (officebacniger.com) + EMIG (emig-niger.org) + Université Abdou Moumouni (uam.edu.ne)"
+  date: '2026-07-14'

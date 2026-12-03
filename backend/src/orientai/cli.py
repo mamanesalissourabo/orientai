@@ -1,0 +1,97 @@
+"""Commandes en ligne : ingestion, conversation en terminal, évaluation.
+
+orientai ingest          reconstruit l'index Qdrant depuis knowledge_base/
+orientai chat            converse avec l'agent (vrai LLM + vraie base)
+orientai eval [--only X] rejoue le jeu d'évaluation (tests/eval/cases.yaml)
+"""
+
+import argparse
+import asyncio
+import sys
+
+from orientai.ai.agent import (
+    DoneEvent,
+    SourcesEvent,
+    StepEvent,
+    TokenEvent,
+    TurnInput,
+    VerificationEvent,
+)
+from orientai.ai.funnel import FunnelState
+from orientai.ai.llm import ChatMessage
+from orientai.ai.runtime import open_runtime
+from orientai.core.config import get_settings
+from orientai.core.logging import configure_logging
+from orientai.rag.ingest import ingest_knowledge_base
+
+
+async def _ingest() -> int:
+    settings = get_settings()
+    async with open_runtime(settings) as runtime:
+        report = await ingest_knowledge_base(
+            settings.knowledge_base_dir,
+            runtime.store,
+            runtime.embedder,
+            chunk_size=settings.chunk_size,
+            chunk_overlap=settings.chunk_overlap,
+        )
+    print(f"Index « {report.collection} » : {report.sources} sources, {report.chunks} segments.")
+    if report.empty_sources:
+        print("Sources sans texte (PDF scannés ?) :", ", ".join(report.empty_sources))
+    return 0
+
+
+async def _chat() -> int:
+    settings = get_settings()
+    history: list[ChatMessage] = []
+    funnel = FunnelState()
+    async with open_runtime(settings) as runtime:
+        print("OrientAI — tape « quitter » pour sortir.\n")
+        while True:
+            message = await asyncio.to_thread(input, "Toi > ")
+            if message.strip().lower() in {"quitter", "exit", "quit"}:
+                return 0
+            print("OrientAI > ", end="", flush=True)
+            async for event in runtime.agent.run(
+                TurnInput(message=message, history=history, funnel=funnel)
+            ):
+                match event:
+                    case StepEvent():
+                        print(f"[étape : {event.title}]\n", end="", flush=True)
+                    case TokenEvent():
+                        print(event.text, end="", flush=True)
+                    case SourcesEvent():
+                        pass
+                    case VerificationEvent() if not event.report.grounded:
+                        issues = ", ".join(f"{i.kind}={i.detail}" for i in event.report.issues)
+                        print(f"\n[vérification : {issues}]", end="")
+                    case DoneEvent():
+                        funnel = event.funnel
+                        history += [
+                            ChatMessage(role="user", content=message),
+                            ChatMessage(role="assistant", content=event.answer),
+                        ]
+            print("\n")
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="orientai")
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("ingest", help="Reconstruit l'index de la base de connaissances")
+    sub.add_parser("chat", help="Converse avec l'agent dans le terminal")
+    eval_parser = sub.add_parser("eval", help="Rejoue le jeu d'évaluation")
+    eval_parser.add_argument("--only", help="Identifiant d'un cas à rejouer")
+    args = parser.parse_args(argv)
+
+    configure_logging(get_settings().model_copy(update={"log_level": "WARNING"}))
+    if args.command == "ingest":
+        return asyncio.run(_ingest())
+    if args.command == "chat":
+        return asyncio.run(_chat())
+    from orientai.evaluation import run_evaluation
+
+    return asyncio.run(run_evaluation(only=args.only))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

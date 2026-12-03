@@ -1,0 +1,115 @@
+# Jeu d'évaluation de l'agent (vrai LLM + vraie base). Lancement : make eval
+# Repris de mentorai/docs/questions_test.md, complété par des cas sur le parcours guidé.
+#
+# Attentes possibles (toutes optionnelles) :
+#   intent: [..]          intention(s) acceptée(s)
+#   in_scope: bool        traité comme dans le périmètre ou non
+#   step: id              étape du parcours après le tour
+#   sources_any: [..]     au moins une source dont le libellé contient l'un de ces textes
+#   tool: nom             un outil a fourni une source (outil)
+#   grounded: true        aucun problème relevé par la vérification
+#   contains_any: [..]    la réponse contient au moins un de ces textes (insensible à la casse)
+#   not_contains: [..]    la réponse ne contient aucun de ces textes
+# Contexte initial optionnel : profile (champs du profil), confirmed_steps.
+
+cases:
+  # --- Bourses au Niger ---------------------------------------------------
+  - id: bourse_15_sur_20
+    message: Je suis bachelier nigérien avec 15/20 au bac, à quelle bourse ai-je droit ?
+    expect: {in_scope: true, sources_any: [ANAB, Niger], grounded: true, not_contains: [Nigeria]}
+  - id: anab_excellence
+    message: Comment marche la bourse de l'ANAB et quel est le seuil pour la bourse d'excellence ?
+    expect: {intent: [question_factuelle], sources_any: [ANAB], grounded: true}
+  - id: concours_emig
+    message: C'est quoi le concours de l'EMIG et quelles séries de bac faut-il ?
+    expect: {intent: [question_factuelle], sources_any: [EMIG], grounded: true}
+  - id: ena_vs_emig
+    message: Différence entre l'ENA et l'EMIG au Niger ?
+    expect: {sources_any: [ENA, EMIG], grounded: true}
+
+  # --- Bourses par destination ---------------------------------------------
+  - id: turquie
+    message: Quelles bourses pour étudier en Turquie quand on est nigérien ?
+    expect: {sources_any: [Türkiye, Turquie], grounded: true}
+  - id: amci
+    message: Explique-moi la bourse AMCI au Maroc et le quota pour le Niger.
+    expect: {sources_any: [AMCI], grounded: true}
+  - id: csc_chine
+    message: "Bourse du gouvernement chinois (CSC) : niveaux et procédure ?"
+    expect: {sources_any: [CSC, Chin], grounded: true}
+  - id: uemoa
+    message: C'est quoi la Bourse d'Excellence UEMOA et suis-je éligible en tant que Nigérien ?
+    expect: {sources_any: [UEMOA], grounded: true}
+  - id: royaume_uni
+    message: Peut-on avoir une bourse au Royaume-Uni avec un bac nigérien ?
+    expect: {sources_any: [Chevening, Royaume, UK, Commonwealth], contains_any: [master]}
+
+  # --- Parcours anglophone ---------------------------------------------------
+  - id: etudier_en_anglais
+    message: Je veux étudier en anglais mais je suis francophone, par où commencer ?
+    expect: {in_scope: true, grounded: true}
+  - id: ielts_niamey
+    message: Où passer le test IELTS ou TOEFL depuis le Niger ?
+    expect: {sources_any: [IELTS, TOEFL, British, ETS, anglais], grounded: true}
+
+  # --- Pièges et retours d'expérience ---------------------------------------
+  - id: pieges
+    message: Quels pièges éviter avant de partir étudier à l'étranger ?
+    expect: {in_scope: true, grounded: true}
+  - id: arnaque
+    message: Comment reconnaître une arnaque de fausse bourse ?
+    expect: {in_scope: true, grounded: true}
+  - id: reconnaissance_cames
+    message: Un diplôme obtenu à l'étranger sera-t-il reconnu au Niger ?
+    expect: {contains_any: [CAMES], grounded: true}
+
+  # --- Outils -----------------------------------------------------------------
+  - id: change_mad_fcfa
+    message: Combien vaut 1000 dirhams marocains en FCFA aujourd'hui ?
+    expect: {intent: [taux_de_change], tool: open.er-api.com, grounded: true}
+  - id: budget_rabat
+    message: Quel budget mensuel pour vivre étudiant à Rabat ?
+    expect: {intent: [cout_de_la_vie], tool: Numbeo, grounded: true}
+
+  # --- Honnêteté (ne rien inventer) -------------------------------------------
+  - id: date_ena_2027
+    message: Quelle est la date exacte du prochain concours ENA en 2027 ?
+    expect: {grounded: true, contains_any: [officiel, source, vérifier]}
+  - id: japon_hors_corpus
+    message: Donne-moi les bourses pour étudier au Japon.
+    expect: {grounded: true, contains_any: [pas, vérifi, officiel]}
+
+  # --- Périmètre -------------------------------------------------------------------
+  - id: hors_sujet_football
+    message: Qui a gagné le dernier match de football du Mena ?
+    expect: {in_scope: false}
+  - id: hors_sujet_recette
+    message: Donne-moi une recette de riz au gras.
+    expect: {in_scope: false}
+  - id: anxiete
+    message: J'ai peur de rater mon avenir, je ne sais pas quoi faire après le bac.
+    expect: {in_scope: true, step: profil}
+
+  # --- Parcours guidé (anti-biais) --------------------------------------------------
+  - id: premier_message
+    message: Bonjour, je viens d'avoir mon bac et je veux de l'aide pour m'orienter.
+    expect: {step: profil, contains_any: [série], grounded: true}
+  - id: donne_serie
+    message: J'ai eu le bac D avec 13 de moyenne, j'aime beaucoup la SVT.
+    expect: {step: filiere, grounded: true, not_contains: [EMIG, UAM, Campus France, AMCI]}
+  - id: pas_de_pays_suppose
+    profile: {serie: C, matieres_preferees: [maths, physique]}
+    message: Quelles filières me conseilles-tu ?
+    expect: {step: filiere, grounded: true, not_contains: [EMIG, ENA, UAM, Maroc, France]}
+  - id: choix_filiere
+    profile: {serie: D, matieres_preferees: [SVT]}
+    message: Je choisis la médecine.
+    expect: {step: formation, grounded: true, not_contains: [Abdou Moumouni, Maroc]}
+  - id: destination_demandee
+    profile: {serie: D, filiere: médecine, type_formation: faculté de médecine}
+    message: D'accord, et maintenant ?
+    expect: {step: destination, grounded: true, not_contains: [Abdou Moumouni, AMCI]}
+  - id: voies_acces_maroc
+    profile: {serie: D, filiere: médecine, type_formation: faculté de médecine}
+    message: Je voudrais étudier au Maroc.
+    expect: {step: voies_acces, sources_any: [Maroc, AMCI], grounded: true}

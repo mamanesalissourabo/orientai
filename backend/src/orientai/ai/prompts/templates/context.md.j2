@@ -1,0 +1,22 @@
+{%- if passages or tools -%}
+## Données sourcées disponibles pour répondre
+{%- for passage in passages %}
+
+### Passage {{ loop.index }} — Source : {{ passage.citation }} | Pays : {{ passage.country }} | Type : {{ passage.type }}
+{{ passage.protected_text }}
+{%- endfor %}
+{%- for tool in tools %}
+
+### Outil {{ tool.name }}{% if not tool.ok %} (échec){% endif %}
+{{ tool.content }}
+{%- endfor %}
+{%- else -%}
+## Aucune donnée sourcée trouvée pour cette question
+Ne donne aucun fait précis (date, montant, nom d'établissement, condition). Tu peux aider avec une méthode ou des conseils généraux en précisant qu'ils ne viennent pas de la base vérifiée, et inviter l'étudiant à préciser sa question.
+{%- endif %}
+
+Question de l'étudiant : {{ question }}
+{%- if passages %}
+
+Rappel obligatoire : après chaque fait tiré des passages, indique sa source entre parenthèses en recopiant le libellé « Source » du passage, par exemple (Source : {{ passages[0].citation }}).
+{%- endif %}

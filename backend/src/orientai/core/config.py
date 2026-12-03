@@ -48,32 +48,56 @@ class Settings(BaseSettings):
     # --- LLM (Qwen derrière une interface LLMClient) ---
     llm_provider: Literal["ollama", "openai_compatible"] = "ollama"
     llm_base_url: str = "http://localhost:11434"
-    llm_model: str = "qwen2.5:7b-instruct"
+    # Variante Instruct (sans raisonnement « thinking ») : tient dans 4 Go de VRAM en dev.
+    # Un modèle plus gros est servi par vLLM en production.
+    llm_model: str = "qwen3:4b-instruct"
     llm_api_key: SecretStr | None = None  # vLLM / Azure en production
     llm_timeout_seconds: PositiveFloat = 120
+    llm_temperature: float = 0.3
+    llm_history_turns: PositiveInt = 6  # derniers échanges transmis au LLM
+    # Fenêtre de contexte demandée à Ollama (défaut Ollama : 4096, trop court pour
+    # consignes + 5 passages : il tronquerait alors le début du prompt, donc les consignes).
+    llm_context_window: PositiveInt = 8192
+    llm_keep_alive: str = "30m"  # durée de maintien du modèle en mémoire (Ollama)
 
     # --- Embeddings & base vectorielle ---
     embedding_model: str = "BAAI/bge-m3"
+    embedding_device: str | None = None  # None = choix automatique (cpu/cuda)
+    embedding_cache_dir: str | None = None  # dossier du cache Hugging Face (défaut : ~/.cache)
     qdrant_url: str = "http://localhost:6333"
-    qdrant_collection: str = "orientai_kb"
+    # Mode embarqué (dossier local, sans serveur) : pratique en dev sans Docker, un seul processus.
+    qdrant_path: str | None = None
+    qdrant_api_key: SecretStr | None = None
+    qdrant_collection: str = "orientai_kb"  # alias pointant vers la collection active
 
     # --- RAG ---
     knowledge_base_path: str = "knowledge_base"
-    chunk_size: PositiveInt = 1024
-    chunk_overlap: int = 128
+    chunk_size: PositiveInt = 1800  # en caractères
+    chunk_overlap: int = 200
     retrieval_top_k: PositiveInt = 5
+    retrieval_min_score: float = 0.35
+
+    # --- Outils ---
+    exchange_rate_api_url: str = "https://open.er-api.com/v6/latest/{base}"
+    exchange_rate_cache_seconds: PositiveInt = 3600
+    cost_of_living_path: str = "knowledge_base/datasets/cost_of_living.json"
 
     # --- Guardrails ---
     guardrails_enabled: bool = True
     scope_enabled: bool = True
-    scope_method: Literal["lexical", "semantic", "hybrid"] = "hybrid"
     scope_threshold: float = -0.05
     injection_enabled: bool = True
     pii_masking_enabled: bool = True
+    pii_mask_passages: bool = False  # corpus curé : contacts officiels utiles
+    pii_mask_handles: bool = False
 
     @property
     def knowledge_base_dir(self) -> Path:
         return resolve_path(self.knowledge_base_path)
+
+    @property
+    def cost_of_living_file(self) -> Path:
+        return resolve_path(self.cost_of_living_path)
 
     @property
     def is_production(self) -> bool:

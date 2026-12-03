@@ -22,9 +22,23 @@ Prérequis : [uv](https://docs.astral.sh/uv/), Docker, Ollama (GPU local).
 ```bash
 cp .env.example .env
 make install        # dépendances backend (Python 3.12 installé automatiquement par uv)
-make up             # PostgreSQL + Qdrant
+make install-ml     # sentence-transformers (embeddings bge-m3)
+make up             # PostgreSQL (port hôte 55432) + Qdrant (6333)
 make migrate
+make ingest         # indexe knowledge_base/ dans Qdrant
 make dev            # API sur http://localhost:8000 — docs : /docs
+```
+
+Le PostgreSQL de Docker est publié sur le port **55432** pour ne pas entrer en conflit
+avec un PostgreSQL installé sur la machine (modifiable via `POSTGRES_PORT`).
+Sans Docker, Qdrant peut tourner en mode embarqué : `QDRANT_PATH=data/qdrant`.
+
+## Agent IA en ligne de commande
+
+```bash
+ollama pull qwen3:4b-instruct
+make chat           # conversation dans le terminal
+make eval           # jeu d'évaluation (tests/eval/cases.yaml) ; make eval only=amci
 ```
 
 ## Qualité

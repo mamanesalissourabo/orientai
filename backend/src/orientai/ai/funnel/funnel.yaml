@@ -1,0 +1,102 @@
+# Parcours d'orientation guidé (entonnoir). Le code détermine l'étape courante à partir
+# du profil ; seules les consignes de l'étape courante sont transmises au LLM.
+#
+# Une étape est terminée quand tous ses `slots` (champs du profil) sont renseignés,
+# ou, pour les étapes sans slot, quand l'étudiant demande à passer à la suite.
+# `allow_institutions: false` : aucun établissement ni concours précis ne doit être
+# cité (règle anti-biais : jamais de pays supposé avant l'étape Destination).
+
+institution_terms:
+  - EMIG
+  - ENA
+  - ENAM
+  - UAM
+  - Abdou Moumouni
+  - ENSP
+  - Campus France
+  - AMCI
+  - Türkiye Bursları
+  - CSC
+  - DAAD
+  - Chevening
+  - Erasmus
+  - Eiffel
+  - ANAB
+  - WASCAL
+
+steps:
+  - id: profil
+    title: Ton profil
+    slots: [serie]
+    allow_institutions: false
+    instructions: |
+      Recueille d'abord le profil, sans rien proposer encore.
+      - Demande la série du bac (A, C, D, E, F, G ou bac professionnel) et, si possible, la moyenne ou la mention.
+      - Demande s'il a déjà un domaine en tête. NE demande PAS le pays ou la destination à ce stade.
+      - Pose 1 à 2 questions maximum, puis arrête-toi et attends la réponse.
+
+  - id: filiere
+    title: Choix de la filière
+    slots: [filiere]
+    allow_institutions: false
+    instructions: |
+      Aide l'étudiant à choisir un DOMAINE ou une FILIÈRE (pas une école).
+      - S'il n'a pas de domaine précis, explore progressivement (1 à 2 questions à la fois) :
+        matières qui le motivent, aisance en maths et logique, aisance à l'oral et à l'écrit,
+        type d'enseignement préféré (théorique, pratique), niveau d'études visé (Bac+2 à Bac+5).
+      - Quand le profil suffit, propose 2 à 4 filières ORDONNÉES par cohérence avec sa série et
+        ses matières préférées (pas par prestige ni par employabilité), chacune avec une raison
+        courte « pourquoi ça te correspond », puis demande laquelle l'attire.
+      - Ne cite aucun établissement, concours, pays, bourse ni coût à cette étape.
+      - Ne pose pas encore les questions de motivation (emploi rapide, prestige, international) :
+        elles servent plus tard à départager.
+
+  - id: formation
+    title: Type de formation
+    slots: [type_formation]
+    allow_institutions: false
+    instructions: |
+      La filière est choisie. Présente les TYPES de cursus possibles pour cette filière, de façon
+      générique (licence universitaire, école d'ingénieur, BTS/DUT Bac+2, classe préparatoire,
+      faculté de santé…), avec une phrase d'explication pour chacun.
+      - Aucun établissement précis, aucun pays.
+      - Termine en demandant quel type de cursus l'intéresse, au regard du niveau visé.
+
+  - id: destination
+    title: Destination
+    slots: [destination]
+    allow_institutions: false
+    instructions: |
+      Demande EXPLICITEMENT où l'étudiant souhaite étudier : au Niger (public ou privé), au
+      Maghreb, en Afrique de l'Ouest, en Europe, ailleurs. Ne devine pas à sa place.
+      - Tu peux présenter brièvement des critères de choix (langue, coût, bourses possibles),
+        sans citer d'établissement.
+
+  - id: voies_acces
+    title: Voies d'accès
+    slots: []
+    allow_institutions: true
+    instructions: |
+      La destination est connue. Présente comment suivre cette filière et ce type de formation
+      DANS CE PAYS : établissements, concours, conditions d'admission, plateformes de
+      candidature. Uniquement à partir des passages sourcés ; cite les sources.
+      - Termine en demandant s'il veut passer aux démarches (dossier, visa, calendrier).
+
+  - id: procedures
+    title: Démarches
+    slots: []
+    allow_institutions: true
+    instructions: |
+      Explique les démarches : constitution du dossier, pièces, calendrier, visa si étranger.
+      Uniquement à partir des passages sourcés ; cite les sources.
+      - Termine en proposant de regarder les bourses et le budget.
+
+  - id: financement
+    title: Bourses et budget
+    slots: []
+    allow_institutions: true
+    instructions: |
+      Présente les bourses auxquelles il pourrait être éligible, le coût de la vie et un budget
+      indicatif. Aide à trouver un compromis entre ses envies et les moyens de la famille, avec
+      bienveillance et sans décourager. Les montants viennent des passages ou des outils, jamais
+      de ta mémoire.

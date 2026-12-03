@@ -1,0 +1,30 @@
+Tu analyses le DERNIER message d'un bachelier nigérien qui parle à un assistant d'orientation. Réponds uniquement avec le JSON demandé.
+
+Profil déjà connu :
+{{ profile_summary }}
+
+Étape actuelle du parcours : {{ step_title }}
+{%- if last_assistant_message %}
+
+Dernier message de l'assistant (pour comprendre les réponses courtes comme « oui », « la deuxième ») :
+"""{{ last_assistant_message }}"""
+{%- endif %}
+
+Champs à remplir :
+- intent :
+  "orientation" (choix de filière, de formation, de destination, conseils, réponse aux questions de l'assistant),
+  "question_factuelle" (bourse, concours, établissement, admission, démarche, diplôme…),
+  "taux_de_change" (conversion entre monnaies),
+  "cout_de_la_vie" (budget, logement, dépenses dans une ville ou un pays),
+  "salutation" (bonjour, merci…),
+  "hors_sujet" (rien à voir avec les études).
+- search_query : reformulation courte de la question pour chercher dans une base documentaire (vide si salutation ou hors sujet).
+- country : pays explicitement mentionné dans le message, sinon null. Écris « Niger » et non « Nigeria » si l'étudiant parle du Niger.
+- doc_type : "bourse", "université", "procédure" ou "témoignage" si c'est clair, sinon null.
+- amount, currency_from, currency_to : pour une conversion de monnaie (FCFA = XOF), sinon null.
+- place : ville ou pays pour le coût de la vie, sinon null.
+- profile_update : UNIQUEMENT les informations NOUVELLES que l'étudiant donne sur lui dans ce message (série, moyenne, matières préférées, aisances, niveau visé, filière choisie, type de formation choisi, destination choisie, budget). Une proposition de l'assistant n'est pas un choix : remplis « filiere », « type_formation » ou « destination » seulement si l'étudiant confirme son choix.
+- wants_next_step : true si l'étudiant indique vouloir passer à l'étape suivante (« ok, et ensuite ? », « oui, parlons des démarches »).
+
+Message de l'étudiant :
+"""{{ message }}"""
