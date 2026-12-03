@@ -10,7 +10,16 @@ from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 
 from orientai import __version__
-from orientai.api.routers import auth, catalog, chat, family, health, profiles, users
+from orientai.api.routers import (
+    auth,
+    catalog,
+    chat,
+    family,
+    health,
+    opportunities,
+    profiles,
+    users,
+)
 from orientai.core.config import Settings, get_settings
 from orientai.core.errors import register_error_handlers
 from orientai.core.logging import configure_logging, get_logger
@@ -80,7 +89,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.middleware("http")(_request_context)
     register_error_handlers(app)
 
-    for router_module in (health, auth, users, profiles, family, chat, catalog):
+    for router_module in (
+        health,
+        auth,
+        users,
+        profiles,
+        family,
+        chat,
+        catalog,
+        opportunities,
+    ):
         app.include_router(router_module.router, prefix="/api/v1")
     return app
 

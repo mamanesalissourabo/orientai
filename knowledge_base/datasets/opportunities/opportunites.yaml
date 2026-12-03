@@ -1,0 +1,273 @@
+# Opportunités — bourses, aides et concours accessibles aux bacheliers nigériens.
+#
+# RÈGLE : uniquement des informations présentes dans les fiches sourcées de
+# knowledge_base/bourses/ (niger_bourses.md, maroc_bourses.md, turquie_bourses.md,
+# chine_bourses.md, niger_concours_grandes_ecoles.md). Un critère non donné par la source
+# reste vide ; une valeur incertaine est notée « à confirmer » dans le texte.
+# - key_date : date clé du DERNIER cycle publié (l'API signale si elle est passée) ;
+#   le calendrier typique est dans calendar_note.
+# - Les clés emig-admission, enam-cycles et escep-site sont définies par le catalogue
+#   (datasets/catalog/niger.yaml) : importer le catalogue d'abord (make seed-catalog).
+# Import : make seed-opportunities.
+
+sources:
+  - key: anp-criteres-anab
+    title: "ANP — critères de l'ANAB pour les nouveaux bacheliers"
+    url: https://anp.ne/
+    publisher: Agence Nigérienne de Presse
+    consulted_on: 2026-07-02
+  - key: amci-cooperation
+    title: "AMCI — Coopération académique (bourses du Royaume du Maroc)"
+    url: https://www.amci.ma/cooperation-academique
+    publisher: Agence Marocaine de Coopération Internationale
+    consulted_on: 2026-07-02
+  - key: turkiye-burslari-programmes
+    title: "Türkiye Bursları — programmes et critères"
+    url: https://www.turkiyeburslari.gov.tr/scholarshipsprograms
+    publisher: YTB (gouvernement turc)
+    consulted_on: 2026-07-02
+  - key: tdv-bourses
+    title: "Diyanet Burslari — bourses internationales de la Fondation Diyanet"
+    url: https://diyanetburslari.tdv.org/en/
+    publisher: Türkiye Diyanet Foundation
+    consulted_on: 2026-07-02
+  - key: ambassade-chine-niger-csc
+    title: "Ambassade de Chine au Niger — octroi de bourses du Gouvernement chinois"
+    url: https://ne.china-embassy.gov.cn/fra/xwdt/202503/t20250317_11576636.htm
+    publisher: Ambassade de la République populaire de Chine au Niger
+    consulted_on: 2026-07-02
+
+opportunities:
+  # --- Niger : ANAB ------------------------------------------------------------
+  - slug: anab-bourse-excellence
+    kind: bourse
+    title: Bourse d'excellence de l'ANAB
+    provider: Agence Nigérienne des Allocations et des Bourses (ANAB)
+    destination: null  # quel que soit le pays choisi, y compris le Niger
+    description: >-
+      Bourse au mérite (souvent appelée « bourse d'excellence présidentielle ») pour les
+      bacheliers ayant obtenu au moins la mention Bien.
+    coverage: >-
+      Prise en charge totale des frais d'études, quel que soit le pays choisi (d'après la
+      presse relayant l'ANAB). Montant exact non détaillé publiquement — à confirmer auprès
+      de l'ANAB.
+    procedure: >-
+      Dépôt du dossier auprès de l'ANAB après la proclamation des résultats du bac, puis
+      activation de la bourse (attestation d'inscription + fiche d'activation), valable 2 ans.
+    url: https://www.anab.ne/
+    calendar_note: Dépôt durant l'été qui suit le bac ; dates 2026 non publiées — à confirmer.
+    min_average: 14
+    current_year_bac: true
+    nationalities: [Niger]
+    other_conditions:
+      - Activation obligatoire, sous peine de non-versement (validité 2 ans)
+    source: anp-criteres-anab
+    verified_on: 2026-07-02
+
+  - slug: anab-bourse-nationale
+    kind: bourse
+    title: Bourse nationale d'aide de l'ANAB
+    provider: Agence Nigérienne des Allocations et des Bourses (ANAB)
+    destination: Niger
+    description: >-
+      Bourse nationale pour étudier au Niger. Les bacheliers qui n'en remplissent pas les
+      conditions et s'inscrivent en université publique peuvent prétendre à une aide sociale
+      d'environ 150 000 FCFA par an (à confirmer).
+    coverage: Mensualité exacte non précisée officiellement — à confirmer auprès de l'ANAB.
+    procedure: >-
+      Demande 100 % en ligne sur la plateforme de l'ANAB, suivi via le tableau de bord, puis
+      activation. Renouvellement annuel.
+    url: https://www.anab.ne/
+    calendar_note: >-
+      Deux périodes de dépôt (vers fin août et en novembre) ; dates 2026 à confirmer.
+    current_year_bac: true
+    max_age: 23
+    nationalities: [Niger]
+    other_conditions:
+      - 24 ans maximum pour les candidats libres (23 ans pour les candidats officiels)
+      - Critères spécifiques selon la série
+      - Maintien de la bourse avec une moyenne minimale de 12/20 par cycle
+    source: anp-criteres-anab
+    verified_on: 2026-07-02
+
+  # --- Maroc --------------------------------------------------------------------
+  - slug: amci-bourse-maroc
+    kind: bourse
+    title: Bourse du Royaume du Maroc (AMCI)
+    provider: Agence Marocaine de Coopération Internationale (AMCI), via l'ANAB
+    destination: Maroc
+    levels: [licence, master, doctorat]
+    description: >-
+      Bourse de coopération Niger–Maroc pour étudier dans un établissement public marocain.
+      Quota Niger 2025-2026 : 200 bourses (150 en formation universitaire et technique,
+      50 en formation professionnelle), selon Le Sahel. Domaines : médecine, ingénierie,
+      sciences, lettres, droit, économie, formation professionnelle.
+    coverage: >-
+      Inscription dans les universités et grandes écoles publiques, allocation mensuelle et
+      accès au logement universitaire (ONOUSC), ou indemnité de logement à défaut. Montant
+      non confirmé sur une page officielle (750 ou 1 750 DH/mois selon les sources
+      secondaires) — à vérifier auprès de l'AMCI ou de l'ANAB.
+    procedure: >-
+      Candidature par la voie officielle nationale : dossier déposé à l'ANAB, transmis à
+      l'AMCI par les canaux diplomatiques. Dossier type : formulaire, copie certifiée du bac,
+      relevés de notes certifiés, acte de naissance, passeport, certificat de bonne conduite.
+    url: https://www.amci.ma/cooperation-academique
+    calendar_note: >-
+      Dépôt en début ou milieu d'année civile pour la rentrée de septembre-octobre (sélection
+      Niger–Maroc du cycle 2025-2026 : 4-6 août 2025). Dates 2026-2027 communiquées par l'ANAB.
+    other_conditions:
+      - Être titulaire du baccalauréat (ou équivalent reconnu)
+      - Études dans un établissement public marocain (le privé n'est pas couvert)
+      - Candidature uniquement via l'ANAB (se méfier des sites privés)
+    source: amci-cooperation
+    verified_on: 2026-07-02
+
+  # --- Turquie ------------------------------------------------------------------
+  - slug: turkiye-burslari
+    kind: bourse
+    title: Türkiye Bursları (bourses du gouvernement turc)
+    provider: Présidence pour les Turcs de l'étranger et les communautés apparentées (YTB)
+    destination: Turquie
+    levels: [licence, master, doctorat]
+    description: >-
+      Bourse entièrement financée, ouverte aux citoyens de tous les pays, avec placement
+      universitaire inclus (jusqu'à 12 choix). Programme très sélectif, fondé sur le mérite.
+    coverage: >-
+      Frais de scolarité, allocation mensuelle (4 500 TL en licence), résidence
+      universitaire gratuite, assurance santé, un billet d'avion aller-retour et un an de
+      cours de turc.
+    procedure: >-
+      Candidature unique, gratuite et en ligne sur turkiyeburslari.gov.tr ; sélection sur
+      dossier puis entretien le cas échéant. Ne jamais payer d'intermédiaire.
+    url: https://www.turkiyeburslari.gov.tr/
+    calendar_note: >-
+      Ouverture en janvier, clôture en février chaque année (cycle 2026 : du 10 janvier au
+      20 février 2026). Dates du cycle 2027 non publiées.
+    key_date: 2026-02-20
+    key_date_label: Clôture des candidatures (cycle 2026)
+    min_average: 14  # 70 % de la note maximale, soit 14/20
+    max_age: 20  # moins de 21 ans pour la licence
+    other_conditions:
+      - "Note minimale : 70 % (90 % pour Médecine, Dentaire, Pharmacie)"
+      - Ne pas être déjà inscrit dans une université turque au même niveau
+    source: turkiye-burslari-programmes
+    verified_on: 2026-07-02
+
+  - slug: tdv-diyanet-bourse
+    kind: bourse
+    title: Bourse internationale de la Fondation Diyanet (théologie)
+    provider: Türkiye Diyanet Foundation (TDV)
+    destination: Turquie
+    levels: [licence, master, doctorat]
+    description: >-
+      Bourse réservée aux études de théologie et sciences islamiques, ouverte à toutes les
+      nationalités (lauréats de 114 pays).
+    coverage: >-
+      Frais de scolarité, aide pour les frais de vie, résidence gratuite, assurance santé,
+      billet d'avion aller-retour et un an de cours de turc. Montant mensuel non précisé.
+    procedure: Candidature en ligne via le système DBYS du portail officiel (contact egitim@tdv.org).
+    url: https://diyanetburslari.tdv.org/en/
+    calendar_note: >-
+      Cycle 2026-2027 : candidatures du 15 janvier au 28 février 2026, entretiens de mars à
+      mai, résultats après le 15 juillet. Cycle typique : mi-janvier à fin février.
+    key_date: 2026-02-28
+    key_date_label: Clôture des candidatures (cycle 2026-2027)
+    other_conditions:
+      - Uniquement pour la théologie et les sciences islamiques
+    source: tdv-bourses
+    verified_on: 2026-07-02
+
+  # --- Chine --------------------------------------------------------------------
+  - slug: csc-bourse-gouvernement-chinois
+    kind: bourse
+    title: Bourse du Gouvernement chinois (CSC)
+    provider: China Scholarship Council (CSC), via l'Ambassade de Chine au Niger
+    destination: Chine
+    levels: [licence, master, doctorat]
+    description: >-
+      Bourse ouverte aux non-citoyens chinois ; l'Ambassade de Chine au Niger en a octroyé
+      à des lauréats nigériens. Toutes disciplines des universités chinoises agréées.
+    coverage: >-
+      Exonération des frais de scolarité, logement, assurance médicale et allocation
+      mensuelle (environ 2 500 RMB/mois en licence selon les sources CSC — à confirmer sur
+      campuschina.org).
+    procedure: >-
+      Type A : candidature via l'Ambassade de Chine au Niger (canal recommandé). Type B :
+      candidature directe auprès d'une université chinoise désignée. Dépôt en ligne sur
+      campuschina.org dans les deux cas.
+    url: https://www.campuschina.org/fr/
+    calendar_note: >-
+      Cycle typique de décembre à avril, résultats vers fin juillet, rentrée en septembre.
+      Date limite pour le Niger à confirmer auprès de l'Ambassade de Chine à Niamey.
+    other_conditions:
+      - Licence généralement enseignée en chinois (1 à 2 ans de langue préparatoire)
+      - Examen médical pour étrangers (Foreigner Physical Examination Form)
+      - Limite d'âge généralement fixée à moins de 25 ans pour la licence
+    source: ambassade-chine-niger-csc
+    verified_on: 2026-07-02
+
+  # --- Concours au Niger --------------------------------------------------------
+  - slug: concours-emig-technicien-superieur
+    kind: concours
+    title: Concours d'entrée EMIG — cycle Technicien Supérieur
+    provider: École des Mines, de l'Industrie et de la Géologie (EMIG)
+    destination: Niger
+    institution: emig
+    levels: [bts_dts]
+    description: >-
+      Concours d'entrée en 1re année du cycle Technicien Supérieur (DTS/BTS, grade Licence)
+      pour les bacheliers des séries scientifiques et techniques.
+    procedure: >-
+      Dossier : lettre de motivation, acte de naissance, diplômes, relevés de notes,
+      certificat médical de moins de 3 mois, engagement légalisé, 4 photos, reçu des frais.
+    url: https://www.emig-niger.org/
+    calendar_note: >-
+      Concours typiquement en août (session 2024 : jeudi 8 août 2024). Date exacte à
+      confirmer chaque année via l'avis officiel.
+    key_date: 2024-08-08
+    key_date_label: Concours (session 2024)
+    series: [C, D, E, F]
+    source: emig-admission
+    verified_on: 2026-07-02
+
+  - slug: concours-enam-cycle-2
+    kind: concours
+    title: Concours direct de l'ENAM — Cycle II
+    provider: École Nationale d'Administration et de Magistrature (ENAM)
+    destination: Niger
+    institution: enam
+    description: >-
+      Cycle II, accessible avec le baccalauréat : administration générale, douanes,
+      fiscalité, trésor, travail et sécurité sociale, greffe, secrétariat, gestion et
+      comptabilité. Débouchés dans la fonction publique nigérienne.
+    procedure: >-
+      Dossier : demande timbrée, acte de naissance, certificat de nationalité, diplômes.
+      Concours direct (ou concours professionnel pour les agents déjà en poste).
+    url: http://enam.ne/
+    calendar_note: >-
+      Dates limites de dépôt fixées chaque année par l'avis de concours — à vérifier.
+    nationalities: [Niger]
+    other_conditions:
+      - Jouir de ses droits civiques
+      - Aptitude physique et être indemne de toute affection contagieuse
+    source: enam-cycles
+    verified_on: 2026-07-02
+
+  - slug: concours-escep
+    kind: concours
+    title: Concours d'entrée de l'ESCEP
+    provider: École Supérieure des Communications Électroniques et de la Poste (ESCEP)
+    destination: Niger
+    institution: escep-niger
+    levels: [bts_dts, licence]
+    description: >-
+      Concours d'entrée de la grande école publique des télécoms et de la poste : cycle
+      préparatoire intégré, DTS technique et technico-commercial, licences professionnelles.
+    url: https://escep-niger.net/
+    calendar_note: "Concours en avril (session 2025-2026 : 2 avril)."
+    key_date: 2026-04-02
+    key_date_label: Concours (session 2025-2026)
+    other_conditions:
+      - Séries admises selon la filière (C, D, E, F3 ou séries littéraires) — à confirmer
+    source: escep-site
+    verified_on: 2026-07-02

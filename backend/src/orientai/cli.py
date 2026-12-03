@@ -1,6 +1,8 @@
 """Commandes en ligne : ingestion, conversation en terminal, évaluation.
 
 orientai ingest          reconstruit l'index Qdrant depuis knowledge_base/
+orientai seed-catalog    importe le catalogue des établissements
+orientai seed-opportunities  importe bourses et concours (après seed-catalog)
 orientai chat            converse avec l'agent (vrai LLM + vraie base)
 orientai eval [--only X] rejoue le jeu d'évaluation (tests/eval/cases.yaml)
 """
@@ -56,6 +58,18 @@ async def _seed_catalog() -> int:
     return 0
 
 
+async def _seed_opportunities() -> int:
+    from orientai.db.session import get_sessionmaker
+    from orientai.domain.opportunities import OpportunityService, load_dataset
+
+    settings = get_settings()
+    dataset = load_dataset(settings.opportunities_dataset_dir)
+    async with get_sessionmaker()() as session:
+        report = await OpportunityService(session).import_dataset(dataset)
+    print(f"Opportunités importées : {report.sources} sources, {report.opportunities} fiches.")
+    return 0
+
+
 async def _chat() -> int:
     settings = get_settings()
     history: list[ChatMessage] = []
@@ -95,6 +109,10 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("ingest", help="Reconstruit l'index de la base de connaissances")
     sub.add_parser("chat", help="Converse avec l'agent dans le terminal")
     sub.add_parser("seed-catalog", help="Importe le catalogue (knowledge_base/datasets/catalog)")
+    sub.add_parser(
+        "seed-opportunities",
+        help="Importe bourses et concours (knowledge_base/datasets/opportunities)",
+    )
     eval_parser = sub.add_parser("eval", help="Rejoue le jeu d'évaluation")
     eval_parser.add_argument("--only", help="Identifiant d'un cas à rejouer")
     eval_parser.add_argument(
@@ -109,6 +127,8 @@ def main(argv: list[str] | None = None) -> int:
         return asyncio.run(_chat())
     if args.command == "seed-catalog":
         return asyncio.run(_seed_catalog())
+    if args.command == "seed-opportunities":
+        return asyncio.run(_seed_opportunities())
     from orientai.evaluation import run_evaluation
 
     return asyncio.run(run_evaluation(only=args.only, smoke=args.smoke))

@@ -182,7 +182,7 @@ async def test_import_is_idempotent_and_replaces_programs(
     async with session_factory() as session:
         service = CatalogService(session)
         await service.import_dataset(CatalogDataset.model_validate(DATASET))
-        updated = {**DATASET, "institutions": [{**DATASET["institutions"][0], "programs": []}]}  # type: ignore[dict-item]
+        updated = {**DATASET, "institutions": [{**DATASET["institutions"][0], "programs": []}]}
         report = await service.import_dataset(CatalogDataset.model_validate(updated))
     assert report.programs == 0
     institutions = await _get(client, auth, "institutions")

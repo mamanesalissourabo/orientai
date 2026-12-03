@@ -22,6 +22,7 @@ from orientai.db.session import get_session, get_sessionmaker
 from orientai.domain.catalog import CatalogService
 from orientai.domain.conversations import ChatAgent, ConversationService
 from orientai.domain.family import FamilyService
+from orientai.domain.opportunities import OpportunityService
 from orientai.domain.profiles import ProfileService
 from orientai.domain.users import AuthService, Role, User
 
@@ -107,3 +108,10 @@ def get_catalog_service(session: SessionDep, settings: SettingsDep) -> CatalogSe
 
 
 CatalogServiceDep = Annotated[CatalogService, Depends(get_catalog_service)]
+
+
+def get_opportunity_service(session: SessionDep, settings: SettingsDep) -> OpportunityService:
+    return OpportunityService(session, stale_after_days=settings.catalog_stale_after_days)
+
+
+OpportunityServiceDep = Annotated[OpportunityService, Depends(get_opportunity_service)]

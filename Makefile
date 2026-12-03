@@ -2,7 +2,7 @@
 BACKEND := backend
 UV := uv --directory $(BACKEND)
 
-.PHONY: install install-ml up down dev test lint format migrate revision ingest seed-catalog chat eval eval-smoke
+.PHONY: install install-ml up down dev test lint format migrate revision ingest seed-catalog seed-opportunities chat eval eval-smoke
 
 install:            ## Installe les dépendances backend (et dev)
 	$(UV) sync
@@ -45,6 +45,9 @@ chat:               ## Converse avec l'agent dans le terminal
 
 seed-catalog:       ## Importe le catalogue des établissements dans PostgreSQL
 	$(UV) run orientai seed-catalog
+
+seed-opportunities: ## Importe bourses et concours (après seed-catalog)
+	$(UV) run orientai seed-opportunities
 
 eval:               ## Rejoue le jeu d'évaluation (vrai LLM) : make eval [only=id]
 	$(UV) run orientai eval $(if $(only),--only $(only))

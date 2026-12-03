@@ -27,6 +27,7 @@ from orientai.domain.catalog.schemas import (
     InstitutionDetail,
     InstitutionSummary,
     ProgramRead,
+    SourceEntry,
     SourceRead,
 )
 
@@ -69,6 +70,28 @@ def _check_consistency(dataset: CatalogDataset) -> None:
             )
 
 
+async def upsert_sources(session: AsyncSession, entries: list[SourceEntry]) -> dict[str, Source]:
+    """Crée ou met à jour les sources par clé ; renvoie toutes les sources connues."""
+    sources = await CatalogRepository(session).sources_by_key()
+    for src in entries:
+        source = sources.get(src.key)
+        if source is None:
+            source = Source(key=src.key, title=src.title, consulted_on=src.consulted_on)
+            session.add(source)
+            sources[src.key] = source
+        source.title = src.title
+        source.url = str(src.url) if src.url else None
+        source.publisher = src.publisher
+        source.consulted_on = src.consulted_on
+    await session.flush()
+    return sources
+
+
+def freshness(verified_on: date, stale_after: timedelta, today: date | None = None) -> Freshness:
+    today = today or date.today()
+    return Freshness(verified_on=verified_on, stale=today - verified_on > stale_after)
+
+
 class CatalogService:
     def __init__(self, session: AsyncSession, *, stale_after_days: int = 365) -> None:
         self._session = session
@@ -78,8 +101,7 @@ class CatalogService:
     # --- Lecture -------------------------------------------------------------
 
     def _freshness(self, verified_on: date, today: date | None = None) -> Freshness:
-        today = today or date.today()
-        return Freshness(verified_on=verified_on, stale=today - verified_on > self._stale_after)
+        return freshness(verified_on, self._stale_after, today)
 
     def program_read(self, program: Program) -> ProgramRead:
         return ProgramRead(
@@ -160,18 +182,7 @@ class CatalogService:
     # --- Import --------------------------------------------------------------
 
     async def import_dataset(self, dataset: CatalogDataset) -> ImportReport:
-        sources = await self._repo.sources_by_key()
-        for src in dataset.sources:
-            source = sources.get(src.key)
-            if source is None:
-                source = Source(key=src.key, title=src.title, consulted_on=src.consulted_on)
-                self._repo.add(source)
-                sources[src.key] = source
-            source.title = src.title
-            source.url = str(src.url) if src.url else None
-            source.publisher = src.publisher
-            source.consulted_on = src.consulted_on
-        await self._session.flush()
+        sources = await upsert_sources(self._session, dataset.sources)
 
         institutions = await self._repo.institutions_by_slug()
         program_count = 0

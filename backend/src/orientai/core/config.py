@@ -93,6 +93,7 @@ class Settings(BaseSettings):
 
     # --- Catalogue ---
     catalog_dataset_path: str = "knowledge_base/datasets/catalog"
+    opportunities_dataset_path: str = "knowledge_base/datasets/opportunities"
     catalog_stale_after_days: PositiveInt = 365  # au-delà : fiche signalée « à vérifier »
 
     # --- Guardrails ---
@@ -118,6 +119,10 @@ class Settings(BaseSettings):
     @property
     def catalog_dataset_dir(self) -> Path:
         return resolve_path(self.catalog_dataset_path)
+
+    @property
+    def opportunities_dataset_dir(self) -> Path:
+        return resolve_path(self.opportunities_dataset_path)
 
     @property
     def cost_of_living_file(self) -> Path:
