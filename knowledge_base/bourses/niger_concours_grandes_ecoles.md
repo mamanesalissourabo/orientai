@@ -21,7 +21,7 @@
 - **Université Abdou Moumouni de Niamey (UAM)** : université publique principale. Comprend une **École Normale Supérieure (ENS)** et les facultés Sciences, Lettres/Sciences humaines, Agronomie, Sciences économiques et juridiques, Sciences de la santé. Admission par baccalauréat ou examen d'entrée spécial selon la filière.
 - **IUT — Instituts Universitaires de Technologie** : implantés à **Tahoua, Maradi et Zinder** (créés en 2006, opérationnels dès 2007-2008). Délivrent le **DUT (Diplôme Universitaire de Technologie)** en 1 à 2 ans, accessibles aux titulaires du bac ou équivalent. L'IUT de Tahoua relève de l'Université Djibo Hamani.
 - **ENSP — École Nationale de Santé Publique** : rattachée à l'écosystème universitaire de Niamey, forme les personnels de santé (à confirmer : conditions et calendrier de concours peu documentés en ligne).
-- **ESCEP-Niger** (établissement privé mais à concours d'entrée) : propose Cycle Préparatoire Intégré (CPI), DTS technique et technico-commercial, licences pro télécoms/informatique et management/économie numérique, pour bacheliers séries C/D/E/F3 et littéraires selon les filières. Concours en avril (session 2025-2026 le 2 avril). Site : https://escep-niger.net/.
+- **ESCEP — École Supérieure des Communications Électroniques et de la Poste** (grande école **publique** à concours d'entrée, selon l'annuaire statistique MESRI 2024-2025) : propose Cycle Préparatoire Intégré (CPI), DTS technique et technico-commercial, licences pro télécoms/informatique et management/économie numérique, pour bacheliers séries C/D/E/F3 et littéraires selon les filières. Concours en avril (session 2025-2026 le 2 avril). Site : https://escep-niger.net/.
 
 ## Notes / pièges à connaître
 - **Calendriers variables** : les avis de concours (dates de retrait/dépôt des dossiers, dates d'épreuves) sont publiés **année par année** ; ne pas se fier à des dates figées. Surveiller les sites officiels (enam.ne, emig-niger.org, udh.edu.ne) et le Ministère de l'Enseignement Supérieur.
@@ -37,3 +37,4 @@
 - https://www.emig-niger.org/ (EMIG — cycle/date concours)
 - https://en.wikipedia.org/wiki/Abdou_Moumouni_University (UAM, ENS, IUT, ENSP)
 - https://escep-niger.net/ (ESCEP-Niger — filières et concours)
+- https://www.stat-niger.org/wp-content/uploads/publication_sectorielle/annuaire/MESRI/Annuaire_2024_2025.pdf (MESRI — annuaire statistique 2024-2025 : ESCEP parmi les grandes écoles publiques)

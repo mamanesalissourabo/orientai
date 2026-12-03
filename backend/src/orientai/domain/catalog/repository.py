@@ -45,6 +45,7 @@ class CatalogRepository:
         self,
         *,
         country: str | None = None,
+        region: str | None = None,
         city: str | None = None,
         type_: InstitutionType | None = None,
         q: str | None = None,
@@ -54,6 +55,8 @@ class CatalogRepository:
         query: Select[tuple[Institution]] = select(Institution)
         if country:
             query = query.where(func.lower(Institution.country) == country.lower())
+        if region:
+            query = query.where(func.lower(Institution.region) == region.lower())
         if city:
             query = query.where(func.lower(Institution.city) == city.lower())
         if type_:

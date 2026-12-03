@@ -105,6 +105,7 @@ class CatalogService:
             acronym=institution.acronym,
             type=institution.type,
             country=institution.country,
+            region=institution.region,
             city=institution.city,
             program_count=len(institution.programs),
             freshness=self._freshness(institution.verified_on),
@@ -125,6 +126,7 @@ class CatalogService:
         self,
         *,
         country: str | None = None,
+        region: str | None = None,
         city: str | None = None,
         type_: InstitutionType | None = None,
         q: str | None = None,
@@ -132,7 +134,7 @@ class CatalogService:
         page: Page = DEFAULT_PAGE,
     ) -> list[Institution]:
         return await self._repo.search_institutions(
-            country=country, city=city, type_=type_, q=q, serie=serie, page=page
+            country=country, region=region, city=city, type_=type_, q=q, serie=serie, page=page
         )
 
     async def search_programs(
@@ -182,6 +184,7 @@ class CatalogService:
             institution.acronym = entry.acronym
             institution.type = entry.type
             institution.country = entry.country
+            institution.region = entry.region
             institution.city = entry.city
             institution.website = str(entry.website) if entry.website else None
             institution.description = entry.description

@@ -5,6 +5,8 @@
 # knowledge_base/procedures/filieres_par_serie_niger.md). Une information non donnée
 # par la source reste vide (liste de séries vide = non précisé) ou est notée « à confirmer ».
 # verified_on = date de consultation de la source. Import : make seed-catalog.
+# Région, statut public/privé et noms officiels recoupés avec l'annuaire statistique
+# MESRI 2024-2025 (source mesri-annuaire-2024-2025, définie dans niger_annuaire_2024_2025.yaml).
 
 sources:
   - key: emig-admission
@@ -40,6 +42,7 @@ institutions:
     acronym: EMIG
     type: public
     country: Niger
+    region: Niamey
     city: Niamey
     website: https://www.emig-niger.org/
     description: >-
@@ -114,10 +117,14 @@ institutions:
     acronym: ENAM
     type: public
     country: Niger
+    region: Niamey
+    city: Niamey
     website: http://enam.ne/
     description: >-
       Établissement public formant les cadres de l'administration et de la justice,
       en trois cycles. Le Cycle II est celui accessible avec le baccalauréat.
+      Recensée sous le nom « École Nationale d'Administration (ENA) » dans l'annuaire
+      MESRI 2024-2025.
     source: enam-cycles
     verified_on: 2026-07-02
     programs:
@@ -167,6 +174,7 @@ institutions:
     acronym: UAM
     type: public
     country: Niger
+    region: Niamey
     city: Niamey
     website: https://www.uam.edu.ne/
     description: >-
@@ -212,6 +220,7 @@ institutions:
     acronym: IUT Tahoua
     type: public
     country: Niger
+    region: Tahoua
     city: Tahoua
     description: >-
       Créé en 2006, opérationnel depuis 2007-2008 ; relève de l'Université Djibo Hamani.
@@ -230,25 +239,29 @@ institutions:
     slug: iut-maradi
     name: Institut Universitaire de Technologie de Maradi
     acronym: IUT Maradi
+    region: Maradi
     city: Maradi
     description: Créé en 2006, opérationnel depuis 2007-2008.
   - <<: *iut
     slug: iut-zinder
     name: Institut Universitaire de Technologie de Zinder
     acronym: IUT Zinder
+    region: Zinder
     city: Zinder
     description: Créé en 2006, opérationnel depuis 2007-2008.
 
   # --- ENSP --------------------------------------------------------------------
   - slug: ensp
-    name: École Nationale de Santé Publique
+    name: École Nationale de Santé Publique Damouré Zika
     acronym: ENSP
     type: public
     country: Niger
+    region: Niamey
     city: Niamey
     description: >-
       Forme les personnels de santé (filières paramédicales). Conditions et calendrier
-      du concours peu documentés en ligne : à confirmer auprès de l'école.
+      du concours peu documentés en ligne : à confirmer auprès de l'école. D'autres
+      ENSP sont recensées à Agadez, Diffa, Tahoua et Zinder (annuaire MESRI 2024-2025).
     source: wikipedia-uam
     verified_on: 2026-07-02
     programs:
@@ -259,15 +272,17 @@ institutions:
         series: []
         admission_notes: Conditions d'accès et calendrier à confirmer auprès de l'école.
 
-  # --- ESCEP-Niger (privé, à concours) -----------------------------------------
+  # --- ESCEP (public, à concours) ----------------------------------------------
   - slug: escep-niger
-    name: ESCEP-Niger
+    name: École Supérieure des Communications Électroniques et de la Poste
     acronym: ESCEP
-    type: prive
+    type: public  # grande école publique selon l'annuaire MESRI 2024-2025
     country: Niger
+    region: Niamey
+    city: Niamey
     website: https://escep-niger.net/
     description: >-
-      Établissement privé à concours d'entrée (session 2025-2026 : 2 avril). Séries
+      Grande école publique à concours d'entrée (session 2025-2026 : 2 avril). Séries
       admises selon les filières : C, D, E, F3 et séries littéraires.
     source: escep-site
     verified_on: 2026-07-02

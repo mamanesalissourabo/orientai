@@ -67,6 +67,7 @@ class Institution(TimestampMixin, Base):
     acronym: Mapped[str | None] = mapped_column(String(30), default=None)
     type: Mapped[InstitutionType] = mapped_column(_enum(InstitutionType))
     country: Mapped[str] = mapped_column(String(80), index=True)
+    region: Mapped[str | None] = mapped_column(String(80), default=None, index=True)
     city: Mapped[str | None] = mapped_column(String(80), default=None)
     website: Mapped[str | None] = mapped_column(String(255), default=None)
     description: Mapped[str | None] = mapped_column(Text, default=None)

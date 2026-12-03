@@ -1,0 +1,1820 @@
+# Catalogue — établissements recensés par l'annuaire statistique 2024-2025 du
+# Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation (Niger),
+# tableaux 6 à 9 (universités et grandes écoles, publiques et privées, par région).
+#
+# Recensement statistique des établissements en activité (source : DSI/MES/R/IT),
+# et non liste d'agréments : les formations ne sont pas données par cette source.
+# Noms repris tels que publiés (casse adaptée). Fichier généré à partir du PDF ;
+# les établissements déjà détaillés dans niger.yaml en sont exclus.
+
+sources:
+  - key: mesri-annuaire-2024-2025
+    title: "Annuaire statistique 2024-2025 de l'enseignement supérieur (tableaux 6 à 9)"
+    url: https://www.stat-niger.org/wp-content/uploads/publication_sectorielle/annuaire/MESRI/Annuaire_2024_2025.pdf
+    publisher: "MESRI Niger — Direction des Statistiques et de l'Informatique"
+    consulted_on: 2026-12-03
+
+institutions:
+  - slug: uaz-agadez
+    name: "Université d’Agadez"
+    acronym: "UAZ"
+    type: public
+    country: Niger
+    region: Agadez
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: uda-diffa
+    name: "Université de Diffa"
+    acronym: "UDA"
+    type: public
+    country: Niger
+    region: Diffa
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: udo-dosso
+    name: "Université de Dosso"
+    acronym: "UDO"
+    type: public
+    country: Niger
+    region: Dosso
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: uddm-maradi
+    name: "Universite Dan Dicko Dan Koulodo"
+    acronym: "UDDM"
+    type: public
+    country: Niger
+    region: Maradi
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: uin-niamey
+    name: "Université Islamique au Niger"
+    acronym: "UIN"
+    type: public
+    country: Niger
+    region: Niamey
+    description: "Note de l'annuaire : Université de Say."
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: udh-tahoua
+    name: "Université Djibo Hamani"
+    acronym: "UDH"
+    type: public
+    country: Niger
+    region: Tahoua
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ubb-tillaberi
+    name: "Université Boubakar Ba de Tillabéri"
+    acronym: "UBB"
+    type: public
+    country: Niger
+    region: Tillabéri
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: uas-zinder
+    name: "Universite André Salifou"
+    acronym: "UAS"
+    type: public
+    country: Niger
+    region: Zinder
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: lucas-universite-niger-niamey
+    name: "Lucas Universite Niger"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: swiss-umef-niamey
+    name: "Swiss Umef University of Niger"
+    acronym: "SWISS UMEF"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: universite-addar-niamey
+    name: "Universite Addar"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: uastm-niamey
+    name: "Universite Africaine des Sciences Techniques et Medicales"
+    acronym: "UASTM"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: universite-al-houda-niamey
+    name: "Universite Al Houda"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: universite-al-moustapha-international-au-niger-niamey
+    name: "Universite Al Moustapha International au Niger"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: universite-albara-ibn-malik-al-ansari-niamey
+    name: "Universite Albara Ibn Malik Al Ansari"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: unican-niamey
+    name: "Universite Canadienne du Niger"
+    acronym: "UNICAN"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ust-niamey
+    name: "Universite des Sciences et Technologies"
+    acronym: "UST"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ues-estime-niamey
+    name: "Universite d'Exellence du Sahel"
+    acronym: "UES-ESTIME"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: uep-jj-niamey
+    name: "Universite Europeenne Privee du Niger Jean Jaures"
+    acronym: "UEP-JJ"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: universite-franco-arabe-attadamoun-niamey
+    name: "Universite Franco-Arabe Attadamoun"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: universite-international-al-nahda-niamey
+    name: "Universite International Al Nahda"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: universite-internationale-bakaye-niamey
+    name: "Universite Internationale Bakaye"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: uiemk-niamey
+    name: "Universite Internationale Elhadje Mahmoud Kaat"
+    acronym: "UIEMK"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: um2s-niamey
+    name: "Universite Moderne des Sciences de la Sante"
+    acronym: "UM2S"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: upad-niamey
+    name: "Universite Privee Africaine pour le Developpement"
+    acronym: "UPAD"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: upab-niamey
+    name: "Universite Privee Ahmed Baba"
+    acronym: "UPAB"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: universite-privee-de-leern-au-cadr-esperance-niamey
+    name: "Universite Privee de l’Eern au Cadr Esperance"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: updl-niamey
+    name: "Universite Privee Diaba Lompo"
+    acronym: "UPDL"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: upei-niamey
+    name: "Universite Privee Entente Internationale"
+    acronym: "UPEI"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: uip-niamey
+    name: "Universite Privee Internationale Al-Maghili"
+    acronym: "UIP"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: upin-niamey
+    name: "Universite Privee Internationale de Niamey"
+    acronym: "UPIN"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: upen-niamey
+    name: "Universite Privee l'Elite de Niamey"
+    acronym: "UPEN"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: uti-niamey
+    name: "Universite Tunisienne Internationale"
+    acronym: "UTI"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: maryama-abacha-american-university-of-niger-maradi
+    name: "Maryama Abacha American University of Niger"
+    type: prive
+    country: Niger
+    region: Maradi
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: universite-arrahma-maradi
+    name: "Universite Arrahma"
+    type: prive
+    country: Niger
+    region: Maradi
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: upi-ai-maradi
+    name: "Universite Internationale Aboubacar Ibrahim de Maradi"
+    acronym: "UPI_AI"
+    type: prive
+    country: Niger
+    region: Maradi
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: universite-internationale-annahada-maradi
+    name: "Universite Internationale Annahada"
+    type: prive
+    country: Niger
+    region: Maradi
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: universite-libre-bouzou-dan-zambadi-de-maradi-maradi
+    name: "Universite Libre Bouzou Dan Zambadi de Maradi"
+    type: prive
+    country: Niger
+    region: Maradi
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: universite-privee-as-salam-tahoua
+    name: "Université Privee As-Salam"
+    type: prive
+    country: Niger
+    region: Tahoua
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: papu-magaria-zinder
+    name: "Platinum American Private University"
+    acronym: "PAPU-MAGARIA"
+    type: prive
+    country: Niger
+    region: Zinder
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: universite-internationale-elhadji-mahmoud-ka-at-zinder
+    name: "Universite Internationale Elhadji Mahmoud Ka'At"
+    type: prive
+    country: Niger
+    region: Zinder
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: universite-prive-al-anwar-zinder
+    name: "Universite Prive Al Anwar"
+    type: prive
+    country: Niger
+    region: Zinder
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: esscom-niamey
+    name: "Ecole Supérieure des Sciences de la Communication et des Médias"
+    acronym: "ESSCOM"
+    type: public
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: eamac-niamey
+    name: "Ecole Africaine de la Meteorologie et de l’Aviation Civile"
+    acronym: "EAMAC"
+    type: public
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: efjn-niamey
+    name: "Ecole de Formation Judiciaire du Niger"
+    acronym: "EFJN"
+    type: public
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ensp-zinder
+    name: "Ecole National de Santé Publique"
+    acronym: "ENSP"
+    type: public
+    country: Niger
+    region: Zinder
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: enstat-niamey
+    name: "Ecole National des Statistiques"
+    acronym: "ENSTAT"
+    type: public
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: enpc-niamey
+    name: "Ecole Nationale de la Protection Civile"
+    acronym: "ENPC"
+    type: public
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ensp-diffa
+    name: "Ecole Nationale de la Santé Publique"
+    acronym: "ENSP"
+    type: public
+    country: Niger
+    region: Diffa
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ensp-agadez
+    name: "Ecole Nationale de Santé Publique"
+    acronym: "ENSP"
+    type: public
+    country: Niger
+    region: Agadez
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ensp-tahoua
+    name: "Ecole Nationale de Santé Publique de Tahoua"
+    acronym: "ENSP"
+    type: public
+    country: Niger
+    region: Tahoua
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ifaenf-niamey
+    name: "Institut de Formation en Alphabétisation Non Formelle"
+    acronym: "IFAENF"
+    type: public
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ipdr-kollo-tillaberi
+    name: "Institut Pratique du Développement Rural"
+    acronym: "IPDR-KOLLO"
+    type: public
+    country: Niger
+    region: Tillabéri
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: amir-sultan-niamey
+    name: "Institut Supérieur de Formation de Professeurs de Ceg Franco-Arabe"
+    acronym: "AMIR SULTAN"
+    type: public
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: injs-c-niamey
+    name: "Institut National de la Jeunesse des Sports et de la Culture"
+    acronym: "INJS/C"
+    type: public
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: isp-niamey
+    name: "Institut de Santé Publique"
+    acronym: "ISP"
+    type: public
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ars-niamey
+    name: "Academie Regionale de Sante"
+    acronym: "ARS"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: adu-niamey
+    name: "African Development Universalis"
+    acronym: "ADU"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: celecmi-niamey
+    name: "Celecmi"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: cesame-niamey
+    name: "Centre d Etudes Superieurs d’Administration, de Management et d Electronique"
+    acronym: "CESAME"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: cefoproteg-niamey
+    name: "Centre de Formation Pro. aux Techniques de Gestion"
+    acronym: "CEFOPROTEG"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: cifotepe-niamey
+    name: "Centre d'Ingenierie et de Techniques Petrolieres"
+    acronym: "CIFOTEPE"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: cipesg-niamey
+    name: "Centre Internal Prive d'Etudes Superieures en Gestion"
+    acronym: "CIPESG"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: clef-niamey
+    name: "Centre Libre d'Etudes et de Formation"
+    acronym: "CLEF"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: cet-asni-niamey
+    name: "Complexe d'Enseignement Technique Asni"
+    acronym: "CET-ASNI"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: eccam-niamey
+    name: "Ecole de Comptabilite de Communication Dadministration et de Management"
+    acronym: "ECCAM"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: espas-niamey
+    name: "Ecole de Sante Publique et de l'Action Sociale"
+    acronym: "ESPAS"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: edc-niamey
+    name: "Ecole des Cadres"
+    acronym: "EDC"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: hecf-niamey
+    name: "Ecole des Hautes Etudes Commerciales et Financieres"
+    acronym: "HECF"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ehecf-niamey
+    name: "Ecole des Hautes Etudes Comptables et Financieres"
+    acronym: "EHECF"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: hegeprine-niamey
+    name: "Ecole des Hautes Etudes en Genie de l'Eau des Procedes Industriels et de l’Environnement"
+    acronym: "HEGEPRINE"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: etec-niamey
+    name: "Ecole des Techniques Economiques Comptables Commerciales et de Communication"
+    acronym: "ETEC"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: eii-niamey
+    name: "Ecole Internationale d'Ingenierie"
+    acronym: "EII"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: epn-niamey
+    name: "Ecole Polytechnique de Niamey"
+    acronym: "EPN"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: epi-niamey
+    name: "Ecole Prive d'Ingenierie du Niger"
+    acronym: "EPI"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: epaforme-niamey
+    name: "Ecole Privee Africaine de Formation au Metier de l'Entreprise"
+    acronym: "EPAFORME"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: epgi-niamey
+    name: "Ecole Privee de Gestion et d'Ingenierie"
+    acronym: "EPGI"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ep2se-niamey
+    name: "Ecole Privee Superieur des Sciences de l'Eau et de l'Environnement"
+    acronym: "EP2SE"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: esie-niamey
+    name: "Ecole Speciale d'Informatique et d'Electronique"
+    acronym: "ESIE"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: estm-niamey
+    name: "Ecole Superieur de Technologie et de Management"
+    acronym: "ESTM"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: espim-niamey
+    name: "Ecole Superieur Privee d'Ingenierie et de Management"
+    acronym: "ESPIM"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: esage-niamey
+    name: "Ecole Superieure d'Administration et des Gestions"
+    acronym: "ESAGE"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: escae-niamey
+    name: "Ecole Superieure de Commerce et d'Adminitration des Entreprises"
+    acronym: "ESCAE"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: escom-niamey
+    name: "Ecole Superieure de Communication et de Management"
+    acronym: "ESCOM"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: esm-niamey
+    name: "Ecole Superieure de Management"
+    acronym: "ESM"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: esma-p-niamey
+    name: "Ecole Superieure de Management et d'Administration /Privee"
+    acronym: "ESMA/P"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: esmi-p-niamey
+    name: "Ecole Superieure de Management et de l'Industrie/ Privee"
+    acronym: "ESMI/P"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: essi-niamey
+    name: "Ecole Superieure de Statistique et Informatique"
+    acronym: "ESSI"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: esa-niamey
+    name: "Ecole Superieure des Affaires"
+    acronym: "ESA"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: espac-tic-niamey
+    name: "Ecole Superieure des Metiers de la Presse de l'Audiovisuel de la Communication et des Tic"
+    acronym: "ESPAC-TIC"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: estel-catef-niamey
+    name: "Ecole Superieure du Transport et de la Logistique"
+    acronym: "ESTEL_ CATEF"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: sup-sante-niamey
+    name: "Ecole Superieure Prive de Sante"
+    acronym: "SUP-SANTE"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: espa-mt-niamey
+    name: "Ecole Superieure Privee Africaine en Management et Technologies"
+    acronym: "ESPA-MT"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: eureka-niamey
+    name: "Ecole Superieure Privee de Gestion et des Beaux Arts du Niger"
+    acronym: "EUREKA"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: espj-c-niamey
+    name: "Ecole Superieure Privee de Journalisme et Communication"
+    acronym: "ESPJ/C"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: esppic-niamey
+    name: "Ecole Superieure Privee des Professions Industrielles et Commerciales"
+    acronym: "ESPPIC"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: gega-niamey
+    name: "Grande Ecole Privee de Gestion et d'Administration"
+    acronym: "GEGA"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: hepg-niamey
+    name: "Haute Ecole Privee de Gestion"
+    acronym: "HEPG"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: hetec-ni-niamey
+    name: "Hautes Etudes Technologie et Commerciale"
+    acronym: "HETEC-NI"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: iams-niamey
+    name: "Institut Africain de Management Social"
+    acronym: "IAMS"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: iasp-niamey
+    name: "Institut Africain de Sante Prive"
+    acronym: "IASP"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: iat-niamey
+    name: "Institut Africaine de Technologie"
+    acronym: "IAT"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ibmt-niamey
+    name: "Institut Britanique de Management et de Technologie"
+    acronym: "IBMT"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ifec-niamey
+    name: "Institut de Formation en Finance et Expertise Comptable"
+    acronym: "IFEC"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ifss-niamey
+    name: "Institut de Formation en Sciences de la Sante"
+    acronym: "IFSS"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: isph-niamey
+    name: "Institut de Sante le Phenotype"
+    acronym: "ISPH"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: isess-niamey
+    name: "Institut de Superieur d’Etude en Sciences de la Sante"
+    acronym: "ISESS"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: iept-niamey
+    name: "Institut des Enseignements Professionnel et Technique la Reference"
+    acronym: "IEPT"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: isiem-niamey
+    name: "Institut des Sciences d'Informatique, d'Economie et de Management"
+    acronym: "ISIEM"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: insa-igp-niamey
+    name: "Institut National Science Appliquees, d’Ingenierie et de Destion- Prive"
+    acronym: "INSA/IGP"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: inet-niamey
+    name: "Institut Nigerien d’Enseignement Technologique"
+    acronym: "INET"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: intecfi-niamey
+    name: "Institut Nigerien des Techniques Comptables et Financieres"
+    acronym: "INTECFI"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: inime-niamey
+    name: "Institut Nigerien d'Information et de Maintenance Electronique"
+    acronym: "INIME"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ipieg-niamey
+    name: "Institut Polytechnique d'Informatique d'Electronique et de Gestion"
+    acronym: "IPIEG"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ipsp-niamey
+    name: "Institut Pratique de Sante Publique"
+    acronym: "IPSP"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: iphes-niamey
+    name: "Institut Prive des Hautes Etudes de la Sante"
+    acronym: "IPHES"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ipeja-niamey
+    name: "Institut Prive d'Etudes Jur., d'Adm. Generale, Gestion des Ressources et des Projets"
+    acronym: "IPEJA"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ipesl-niamey
+    name: "Institut Prive d'Etudes Superieures et de Langues"
+    acronym: "IPESL"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ipam-niamey
+    name: "Institut Prive d'Administration et de Management"
+    acronym: "IPAM"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ipfcsbr-niamey
+    name: "Institut Prive de Formation des Cadres Superieurs de Banque et de Recyclage"
+    acronym: "IPFCSBR"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ipmat-niamey
+    name: "Institut Prive de Management et de Technologie"
+    acronym: "IPMAT"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ipsas-boyi-niamey
+    name: "Institut Prive de Sante et de l'Action Sociale /Boyi"
+    acronym: "IPSAS/BOYI"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: institut-prive-de-sante-publique-et-de-l-action-sociale-tond
+    name: "Institut Prive de Sante Publique et de l'Action Sociale Tondy /Ipsps Tondy"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: iphem-niamey
+    name: "Institut Prive des Hautes Etudes Manageriales"
+    acronym: "IPHEM"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: iphec-niamey
+    name: "Institut Prive des Hautes Etudes Commerciales"
+    acronym: "IPHEC"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ipstg-leader-niamey
+    name: "Institut Prive des Sciences Technologiques et de Gestion"
+    acronym: "IPSTG-LEADER"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ipss-niamey
+    name: "Institut Prive en Sciences de la Sante"
+    acronym: "IPSS"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: institut-prive-harrisson-niamey
+    name: "Institut Prive Harrisson"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ipistlmes-niamey
+    name: "Institut Prive International Specialise en Transport - Logistique"
+    acronym: "IPISTLMES"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ipm-niamey
+    name: "Institut Prive Maiguizo"
+    acronym: "IPM"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ipae-niamey
+    name: "Institut Privee d'Administrationde et de l'Entreprise"
+    acronym: "IPAE"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: irema-afritech-niamey
+    name: "Institut Regional de Management"
+    acronym: "IREMA-AFRITECH"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: irimag-cfm-niamey
+    name: "Institut Regional d'Informatique de Marketing d'Assurance et de Gestion/Centre de Formation aux Metiers"
+    acronym: "IRIMAG/CFM"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: isatmi-niamey
+    name: "Institut Superieur d'Agriculture et de Technologie Maga Issaka"
+    acronym: "ISATMI"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: isce-sup-eco-niamey
+    name: "Institut Superieur de Commerce et Economie"
+    acronym: "ISCE/SUP-ECO"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: isfs-niamey
+    name: "Institut Superieur de Formation en Sante"
+    acronym: "ISFS"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: isgt-wangari-niamey
+    name: "Institut Superieur de Gestion et de Technologie"
+    acronym: "ISGT WANGARI"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: issectel-niamey
+    name: "Institut Superieur de la Securite Electronique et des Telecommunication"
+    acronym: "ISSECTEL"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ism-esg-niamey
+    name: "Institut Superieur de Management / Ecole Superieur de Gestion — Groupe SODESI"
+    acronym: "ISM/ESG"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: iss-niamey
+    name: "Institut Superieur de Sante"
+    acronym: "ISS"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: istm-niamey
+    name: "Institut Superieur de Technologie et de Management"
+    acronym: "ISTM"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: isp-citadelle-niamey
+    name: "Institut Superieur Prive"
+    acronym: "ISP-CITADELLE"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ispf-fisup-niamey
+    name: "Institut Superieur Prive de Fiscalite-Fisup"
+    acronym: "ISPF-FISUP"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ipsj-prospor-niamey
+    name: "Institut Superieur Prive de Formation de Sport et Jeunesse"
+    acronym: "IPSJ PROSPOR"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ismat-niamey
+    name: "Institut Superieur Prive de Management et de Technologie"
+    acronym: "ISMAT"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: institut-superieur-prive-de-mines-et-de-geologie-hui-tsai-ac
+    name: "Institut Superieur Prive de Mines et de Geologie Hui Tsai Academy"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: isptae-niamey
+    name: "Institut Superieur Prive de Technologie Agricole et de l'Environnement"
+    acronym: "ISPTAE"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: institut-superieur-prive-des-science-de-la-sante-tansa-niame
+    name: "Institut Superieur Prive des Science de la Sante Tansa"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: isps-niamey
+    name: "Institut Superieur Prive Soudjo"
+    acronym: "ISPS"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: itps-niamey
+    name: "Institut Tunisien Prive de Sante"
+    acronym: "ITPS"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: iupsmn-niamey
+    name: "Institut Universitaire Prive Sup-Management Niger"
+    acronym: "IUPSMN"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: iut-pn-niamey
+    name: "Institut Universitaire de Technologie Prive"
+    acronym: "IUT-PN"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ispm-niamey
+    name: "Instut Superieure Prive de Management"
+    acronym: "ISPM"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ifac-niamey
+    name: "Instutut de Formation en Agro Industrie et Commerce"
+    acronym: "IFAC"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: isep-niamey
+    name: "Instutut Strategie Evaluation et Prospective"
+    acronym: "ISEP"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: iamp-niamey
+    name: "Intitut Africain de Managemen/Prive"
+    acronym: "IAMP"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: iim-niamey
+    name: "Intitut International de Management"
+    acronym: "IIM"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ihesp-niamey
+    name: "Intitut Prive de Hautes Etudes en Sante Publique"
+    acronym: "IHESP"
+    type: prive
+    country: Niger
+    region: Niamey
+    city: Niamey
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: cpsp-agadez
+    name: "Centre Prive de Sante Publique"
+    acronym: "CPSP"
+    type: prive
+    country: Niger
+    region: Agadez
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: eseg-agadez
+    name: "Ecole Superieur d'Economie et de Gestion"
+    acronym: "ESEG"
+    type: prive
+    country: Niger
+    region: Agadez
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: esm-agadez
+    name: "Ecole Superieure de Managemnt"
+    acronym: "ESM"
+    type: prive
+    country: Niger
+    region: Agadez
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ispg-ga-agadez
+    name: "Institut Superieur Prive de Gestion du Groupe_akomili"
+    acronym: "ISPG_GA"
+    type: prive
+    country: Niger
+    region: Agadez
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ipsp-az-agadez
+    name: "Institut Pratique de Sante Publique Agadez"
+    acronym: "IPSP-AZ"
+    type: prive
+    country: Niger
+    region: Agadez
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ist-agadez
+    name: "Institut Superieur Prive Tamgak"
+    acronym: "IST"
+    type: prive
+    country: Niger
+    region: Agadez
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: i2st-agadez
+    name: "Intitut Superieur de Science et de Technologie"
+    acronym: "I2ST"
+    type: prive
+    country: Niger
+    region: Agadez
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: iphec-diffa-diffa
+    name: "Institut Prive des Hautes Etudes Commerciales"
+    acronym: "IPHEC DIFFA"
+    type: prive
+    country: Niger
+    region: Diffa
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: iss-diffa
+    name: "Institut Superieur de la Sante"
+    acronym: "ISS"
+    type: prive
+    country: Niger
+    region: Diffa
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: cpm-dosso
+    name: "Centre Polytechnique Mazayaki"
+    acronym: "CPM"
+    type: prive
+    country: Niger
+    region: Dosso
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: efas-dosso
+    name: "Ecole de Formation des Agents de Sante"
+    acronym: "EFAS"
+    type: prive
+    country: Niger
+    region: Dosso
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ipsd-dosso
+    name: "Institut des Professionnels des Sante Doubeyrey"
+    acronym: "IPSD"
+    type: prive
+    country: Niger
+    region: Dosso
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: iisk-dosso
+    name: "Institut International de Sante Koubeyni de Gaya"
+    acronym: "IISK"
+    type: prive
+    country: Niger
+    region: Dosso
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ispn-dosso
+    name: "Institut Superieur des Paramedicaux Nightingale"
+    acronym: "ISPN"
+    type: prive
+    country: Niger
+    region: Dosso
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: isps-dosso
+    name: "Institut Superieur des Professionnels de Sante"
+    acronym: "ISPS"
+    type: prive
+    country: Niger
+    region: Dosso
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: cet-asni-maradi-maradi
+    name: "Complexe d'Enseignement Technique Arabi Saoudite Niger"
+    acronym: "CET-ASNI/MARADI"
+    type: prive
+    country: Niger
+    region: Maradi
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: sodesi-maradi
+    name: "Complexe Universitaire Polytechnique"
+    acronym: "SODESI"
+    type: prive
+    country: Niger
+    region: Maradi
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: sup-sante-maradi
+    name: "Ecole Superieure Privee de Sante"
+    acronym: "SUP SANTE"
+    type: prive
+    country: Niger
+    region: Maradi
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: etec-maradi
+    name: "Ecole Techniques, Economiques, Comptables, Commerciales et de Communication"
+    acronym: "ETEC"
+    type: prive
+    country: Niger
+    region: Maradi
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ispm-maradi
+    name: "Institut de Sante Privee Marafa"
+    acronym: "ISPM"
+    type: prive
+    country: Niger
+    region: Maradi
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ipsp-maradi
+    name: "Institut Pratique de Sante Publique"
+    acronym: "IPSP"
+    type: prive
+    country: Niger
+    region: Maradi
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ipsjacc-maradi
+    name: "Institut Prive des Sports, de la Jeunesse, de l'Animation et de l'Action Culturelle"
+    acronym: "IPSJACC"
+    type: prive
+    country: Niger
+    region: Maradi
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: insup-maradi
+    name: "Institut Superieur Polytechnique"
+    acronym: "INSUP"
+    type: prive
+    country: Niger
+    region: Maradi
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ispta-maradi
+    name: "Institut Superieur Prive des Techniques Agricoles"
+    acronym: "ISPTA"
+    type: prive
+    country: Niger
+    region: Maradi
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: istc-maradi
+    name: "Institut Superieur Technique Coteg"
+    acronym: "ISTC"
+    type: prive
+    country: Niger
+    region: Maradi
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: itps-maradi
+    name: "Institut Tropical Prive de Sante"
+    acronym: "ITPS"
+    type: prive
+    country: Niger
+    region: Maradi
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ifpas-maradi
+    name: "Instutit de Formation Prive des Agents de Sante"
+    acronym: "IFPAS"
+    type: prive
+    country: Niger
+    region: Maradi
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ipess-maradi
+    name: "Instutit Prive d'Excellece en Science de la Sante"
+    acronym: "IPESS"
+    type: prive
+    country: Niger
+    region: Maradi
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: nice-maradi
+    name: "Niger Institute Forcomprehehensive Eye Health"
+    acronym: "NICE"
+    type: prive
+    country: Niger
+    region: Maradi
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: centre-de-formation-sanitaire-de-la-sim-galmi-tahoua
+    name: "Centre de Formation Sanitaire de la Sim-Galmi"
+    type: prive
+    country: Niger
+    region: Tahoua
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: eppfas-tahoua
+    name: "Ecole Prive Pratique de Formation des Agents de Sante"
+    acronym: "EPPFAS"
+    type: prive
+    country: Niger
+    region: Tahoua
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: eafcje-tahoua
+    name: "Ecole. d'Adm. des Fin. des Car. Jur. et Eco."
+    acronym: "EAFCJE"
+    type: prive
+    country: Niger
+    region: Tahoua
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: imps-tahoua
+    name: "Institut Marocain Prive de Santes"
+    acronym: "IMPS"
+    type: prive
+    country: Niger
+    region: Tahoua
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: iphe-tahoua
+    name: "Institut Polytechnique des Hautes Etudes"
+    acronym: "IPHE"
+    type: prive
+    country: Niger
+    region: Tahoua
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ipsp-konni-tahoua
+    name: "Institut Pratique de Sante Publique"
+    acronym: "IPSP/KONNI"
+    type: prive
+    country: Niger
+    region: Tahoua
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ipdg-tahoua
+    name: "Institut Prive de Droit et de Gestion"
+    acronym: "IPDG"
+    type: prive
+    country: Niger
+    region: Tahoua
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ipnta-tahoua
+    name: "Institut Prive de Nouvelles Technologie de l'Ader"
+    acronym: "IPNTA"
+    type: prive
+    country: Niger
+    region: Tahoua
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ipcsp-tahoua
+    name: "Institut Prive des Cadres de la Sante Publique"
+    acronym: "IPCSP"
+    type: prive
+    country: Niger
+    region: Tahoua
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ipta-tahoua
+    name: "Institut Prive des Technologies Appliquees"
+    acronym: "IPTA"
+    type: prive
+    country: Niger
+    region: Tahoua
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: isess-tahoua
+    name: "Institut Superieur d'Etudes en Science de la Sante"
+    acronym: "ISESS"
+    type: prive
+    country: Niger
+    region: Tahoua
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: epst-tontoni-tillaberi
+    name: "Ecole Privee de Sante"
+    acronym: "EPST-TONTONI"
+    type: prive
+    country: Niger
+    region: Tillabéri
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: isps-tillaberi-tillaberi
+    name: "Institut Superieur des Professionnels de Sante"
+    acronym: "ISPS-TILLABERI"
+    type: prive
+    country: Niger
+    region: Tillabéri
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: etec-zinder-zinder
+    name: "Ecole des Techniques Economiques Comptables Commerciales et Communications"
+    acronym: "ETEC-ZINDER"
+    type: prive
+    country: Niger
+    region: Zinder
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: eit-zinder
+    name: "Ecole d'Ingenierie et de Technologie"
+    acronym: "EIT"
+    type: prive
+    country: Niger
+    region: Zinder
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: eppsa-zinder
+    name: "Ecole Polytechnique Privee des Sciences Appliquees"
+    acronym: "EPPSA"
+    type: prive
+    country: Niger
+    region: Zinder
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: espas-zinder
+    name: "Ecole de Sante Publique et de l'Action Sociale"
+    acronym: "ESPAS"
+    type: prive
+    country: Niger
+    region: Zinder
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ispfk-zinder
+    name: "Inst. Sup. Priv. de Formation Pro. en Tech. et Prat. en Dev. Rural. Kaoura"
+    acronym: "ISPFK"
+    type: prive
+    country: Niger
+    region: Zinder
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ibmt-zinder
+    name: "Institut Britanique de Management et de Technologie"
+    acronym: "IBMT"
+    type: prive
+    country: Niger
+    region: Zinder
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: isdc-zinder
+    name: "Institut de Sante et de Developpement Communautaire"
+    acronym: "ISDC"
+    type: prive
+    country: Niger
+    region: Zinder
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ipes-zinder
+    name: "Institut Polytechniaue d'Etudes Superieures"
+    acronym: "IPES"
+    type: prive
+    country: Niger
+    region: Zinder
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: ipas-fogasso-zinder
+    name: "Institut Prive des Arts et Sport"
+    acronym: "IPAS-FOGASSO"
+    type: prive
+    country: Niger
+    region: Zinder
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: isspe-zinder
+    name: "Institut Superieur de la Sante Environnementale"
+    acronym: "ISSPE"
+    type: prive
+    country: Niger
+    region: Zinder
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03
+  - slug: isp-tg-zinder-zinder
+    name: "Institut Superieur Prive de Technologie et de Gestion"
+    acronym: "ISP-TG/Zinder"
+    type: prive
+    country: Niger
+    region: Zinder
+    source: mesri-annuaire-2024-2025
+    verified_on: 2026-12-03

@@ -46,6 +46,7 @@ DATASET = {
             "name": "Institut 100% Gestion",
             "type": "prive",
             "country": "Niger",
+            "region": "Maradi",
             "city": "Maradi",
             "source": "src-b",
             "verified_on": OLD,
@@ -86,7 +87,12 @@ async def _get(client: AsyncClient, auth: dict[str, str], path: str, **params: s
 
 def test_real_dataset_is_valid_and_sourced() -> None:
     dataset = load_dataset(get_settings().catalog_dataset_dir)
-    assert {"emig", "enam", "uam"} <= {i.slug for i in dataset.institutions}
+    slugs = {i.slug for i in dataset.institutions}
+    assert {"emig", "enam", "uam", "upen-niamey"} <= slugs
+    # Annuaire MESRI 2024-2025 : 216 établissements, dont 5 détaillés dans niger.yaml.
+    assert len(slugs) == len(dataset.institutions) == 219
+    escep = next(i for i in dataset.institutions if i.slug == "escep-niger")
+    assert escep.type == "public"
     emig = next(i for i in dataset.institutions if i.slug == "emig")
     assert all(p.series == ["C", "D", "E", "F"] for p in emig.programs if p.level == "bts_dts")
 
@@ -112,6 +118,9 @@ async def test_filter_institutions(client: AsyncClient, auth: dict[str, str]) ->
     ]
     assert [i["slug"] for i in await _get(client, auth, "institutions", city="niamey")] == [
         "ecole-ingenieurs"
+    ]
+    assert [i["slug"] for i in await _get(client, auth, "institutions", region="maradi")] == [
+        "institut-gestion"
     ]
     assert [i["slug"] for i in await _get(client, auth, "institutions", serie="E")] == [
         "ecole-ingenieurs"

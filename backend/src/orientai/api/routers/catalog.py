@@ -22,6 +22,7 @@ async def search_institutions(
     _: CurrentUserDep,
     catalog: CatalogServiceDep,
     country: Text = None,
+    region: Text = None,
     city: Text = None,
     type: InstitutionType | None = None,
     q: Text = None,
@@ -30,7 +31,13 @@ async def search_institutions(
     offset: Offset = 0,
 ) -> list[InstitutionSummary]:
     institutions = await catalog.search_institutions(
-        country=country, city=city, type_=type, q=q, serie=serie, page=Page(limit, offset)
+        country=country,
+        region=region,
+        city=city,
+        type_=type,
+        q=q,
+        serie=serie,
+        page=Page(limit, offset),
     )
     return [catalog.institution_summary(i) for i in institutions]
 

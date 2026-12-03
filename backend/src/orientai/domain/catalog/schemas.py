@@ -47,6 +47,7 @@ class InstitutionSummary(BaseModel):
     acronym: str | None
     type: InstitutionType
     country: str
+    region: str | None
     city: str | None
     program_count: int
     freshness: Freshness
@@ -98,6 +99,7 @@ class InstitutionEntry(BaseModel):
     acronym: str | None = None
     type: InstitutionType
     country: str
+    region: str | None = None
     city: str | None = None
     website: HttpUrl | None = None
     description: str | None = None
