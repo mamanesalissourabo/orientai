@@ -1,0 +1,40 @@
+# Services de développement. Lancement : make up (depuis la racine du dépôt).
+# Le LLM tourne via Ollama sur le GPU local ; en production il est servi par vLLM sur Azure.
+name: orientai
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: orientai
+      POSTGRES_PASSWORD: orientai
+      POSTGRES_DB: orientai
+    ports: ["5432:5432"]
+    volumes: [postgres_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U orientai"]
+      interval: 5s
+      retries: 10
+
+  qdrant:
+    image: qdrant/qdrant:v1.13.0
+    ports: ["6333:6333"]
+    volumes: [qdrant_data:/qdrant/storage]
+
+  ollama:
+    image: ollama/ollama:latest
+    ports: ["11434:11434"]
+    volumes: [ollama_data:/root/.ollama]
+    profiles: ["llm"]  # facultatif : Ollama peut aussi tourner directement sur l'hôte
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+volumes:
+  postgres_data:
+  qdrant_data:
+  ollama_data:
