@@ -14,6 +14,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from orientai.core.config import Settings, get_settings
 from orientai.core.errors import AuthenticationError, PermissionDeniedError
 from orientai.db.session import get_session
+from orientai.domain.family import FamilyService
 from orientai.domain.profiles import ProfileService
 from orientai.domain.users import AuthService, Role, User
 
@@ -63,3 +64,10 @@ def get_profile_service(session: SessionDep) -> ProfileService:
 
 
 ProfileServiceDep = Annotated[ProfileService, Depends(get_profile_service)]
+
+
+def get_family_service(session: SessionDep) -> FamilyService:
+    return FamilyService(session)
+
+
+FamilyServiceDep = Annotated[FamilyService, Depends(get_family_service)]
