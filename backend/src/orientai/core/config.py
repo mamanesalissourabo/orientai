@@ -91,6 +91,10 @@ class Settings(BaseSettings):
     exchange_rate_cache_seconds: PositiveInt = 3600
     cost_of_living_path: str = "knowledge_base/datasets/cost_of_living.json"
 
+    # --- Catalogue ---
+    catalog_dataset_path: str = "knowledge_base/datasets/catalog"
+    catalog_stale_after_days: PositiveInt = 365  # au-delà : fiche signalée « à vérifier »
+
     # --- Guardrails ---
     guardrails_enabled: bool = True
     scope_enabled: bool = True
@@ -110,6 +114,10 @@ class Settings(BaseSettings):
     @property
     def knowledge_base_dir(self) -> Path:
         return resolve_path(self.knowledge_base_path)
+
+    @property
+    def catalog_dataset_dir(self) -> Path:
+        return resolve_path(self.catalog_dataset_path)
 
     @property
     def cost_of_living_file(self) -> Path:

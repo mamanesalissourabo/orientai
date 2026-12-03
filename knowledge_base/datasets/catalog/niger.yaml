@@ -1,0 +1,296 @@
+# Catalogue — établissements d'enseignement supérieur au Niger.
+#
+# RÈGLE : uniquement des informations présentes dans une source citée ci-dessous
+# (reprises des fiches knowledge_base/bourses/niger_concours_grandes_ecoles.md et
+# knowledge_base/procedures/filieres_par_serie_niger.md). Une information non donnée
+# par la source reste vide (liste de séries vide = non précisé) ou est notée « à confirmer ».
+# verified_on = date de consultation de la source. Import : make seed-catalog.
+
+sources:
+  - key: emig-admission
+    title: "EMIG — Admission, filières et concours"
+    url: https://www.emig-niger.org/index.php/formations/admission
+    publisher: École des Mines, de l'Industrie et de la Géologie
+    consulted_on: 2026-07-02
+  - key: enam-cycles
+    title: "ENAM — Cycles, filières, conditions et frais"
+    url: http://enam.ne/articles.php?pg=art5
+    publisher: École Nationale d'Administration et de Magistrature
+    consulted_on: 2026-07-02
+  - key: uam-facultes
+    title: "Université Abdou Moumouni — facultés"
+    url: https://www.uam.edu.ne/
+    publisher: Université Abdou Moumouni de Niamey
+    consulted_on: 2026-07-14
+  - key: wikipedia-uam
+    title: "Abdou Moumouni University (ENS, IUT, ENSP)"
+    url: https://en.wikipedia.org/wiki/Abdou_Moumouni_University
+    publisher: Wikipedia
+    consulted_on: 2026-07-02
+  - key: escep-site
+    title: "ESCEP-Niger — filières et concours"
+    url: https://escep-niger.net/
+    publisher: ESCEP-Niger
+    consulted_on: 2026-07-02
+
+institutions:
+  # --- EMIG ------------------------------------------------------------------
+  - slug: emig
+    name: École des Mines, de l'Industrie et de la Géologie
+    acronym: EMIG
+    type: public
+    country: Niger
+    city: Niamey
+    website: https://www.emig-niger.org/
+    description: >-
+      École publique d'enseignement supérieur créée en 1990. Six départements :
+      Enseignements Généraux, Génie Électrique, Génie Minier et Environnement,
+      Génie Mécanique, Génie Informatique, Géosciences. Cycle Technicien Supérieur
+      (DTS/BTS, grade Licence) et cycle Ingénieur (grade Master).
+    source: emig-admission
+    verified_on: 2026-07-02
+    programs:
+      - &emig_ts
+        name: Cycle Technicien Supérieur — Génie Électrique
+        level: bts_dts
+        domain: Génie électrique
+        access_mode: concours
+        series: [C, D, E, F]
+        admission_notes: >-
+          Concours d'entrée en 1re année, typiquement en août (date exacte à confirmer
+          chaque année via l'avis officiel). Admission sur dossier possible pour les
+          professionnels actifs et les candidats étrangers.
+        careers: [Énergie et électricité, Industrie, Mines]
+      - <<: *emig_ts
+        name: Cycle Technicien Supérieur — Génie Mécanique
+        domain: Génie mécanique
+        careers: [Mécanique, Industrie, Mines]
+      - <<: *emig_ts
+        name: Cycle Technicien Supérieur — Génie Informatique
+        domain: Génie informatique
+        careers: [Informatique, Industrie]
+      - <<: *emig_ts
+        name: Cycle Technicien Supérieur — Géosciences
+        domain: Géosciences
+        careers: [Géologie, Mines, Environnement]
+      - <<: *emig_ts
+        name: BTS — Maintenance Industrielle
+        domain: Maintenance industrielle
+        careers: [Industrie, Mines]
+      - <<: *emig_ts
+        name: BTS — Conception des Produits Industriels
+        domain: Conception de produits industriels
+        careers: [Industrie]
+      - <<: *emig_ts
+        name: BTS — Électrotechnique
+        domain: Électrotechnique
+        careers: [Énergie et électricité, Industrie]
+      - <<: *emig_ts
+        name: BTS — Énergies Renouvelables / Photovoltaïque
+        domain: Énergies renouvelables
+        careers: [Énergie et électricité]
+      - <<: *emig_ts
+        name: BTS — Génie Civil
+        domain: Génie civil
+        careers: [Bâtiment et travaux publics]
+      - <<: *emig_ts
+        name: BTS — Logistique
+        domain: Logistique
+        careers: [Logistique, Industrie]
+      - name: Cycle Ingénieur
+        level: ingenieur
+        domain: Ingénierie
+        access_mode: concours
+        series: []
+        admission_notes: >-
+          Pas accessible directement après le bac : réservé aux titulaires d'un DUES 2,
+          d'un DUT ou d'un BTS industriel d'État. Concours en fin d'année (date à
+          confirmer chaque année).
+        careers: [Mines, Géologie, Industrie, Énergie et électricité, Mécanique, Informatique, Environnement]
+
+  # --- ENAM ------------------------------------------------------------------
+  - slug: enam
+    name: École Nationale d'Administration et de Magistrature
+    acronym: ENAM
+    type: public
+    country: Niger
+    website: http://enam.ne/
+    description: >-
+      Établissement public formant les cadres de l'administration et de la justice,
+      en trois cycles. Le Cycle II est celui accessible avec le baccalauréat.
+    source: enam-cycles
+    verified_on: 2026-07-02
+    programs:
+      - &enam_c2
+        name: Cycle II — Administration Générale
+        level: autre
+        domain: Administration générale
+        access_mode: concours
+        series: []
+        admission_notes: >-
+          Cycle II accessible avec le baccalauréat (ou la catégorie B de la fonction
+          publique). Nationalité nigérienne requise. Concours direct ou professionnel ;
+          dates de dépôt fixées chaque année par l'avis de concours.
+        careers: [Fonction publique — administration générale]
+      - <<: *enam_c2
+        name: Cycle II — Douane et Régies
+        domain: Douane
+        careers: [Fonction publique — douanes]
+      - <<: *enam_c2
+        name: Cycle II — Fiscalité et Domaines
+        domain: Fiscalité
+        careers: [Fonction publique — impôts et domaines]
+      - <<: *enam_c2
+        name: Cycle II — Finances publiques et Trésor
+        domain: Finances publiques
+        careers: [Fonction publique — trésor et finances publiques]
+      - <<: *enam_c2
+        name: Cycle II — Travail et Sécurité Sociale
+        domain: Travail et sécurité sociale
+        careers: [Fonction publique — travail et sécurité sociale]
+      - <<: *enam_c2
+        name: Cycle II — Section Judiciaire (greffiers)
+        domain: Justice
+        careers: [Greffe et justice]
+      - <<: *enam_c2
+        name: Cycle II — Secrétariat et Bureautique
+        domain: Secrétariat
+        careers: [Fonction publique — secrétariat]
+      - <<: *enam_c2
+        name: Cycle II — Gestion et Comptabilité
+        domain: Gestion et comptabilité
+        careers: [Fonction publique — gestion et comptabilité]
+
+  # --- Université Abdou Moumouni ---------------------------------------------
+  - slug: uam
+    name: Université Abdou Moumouni de Niamey
+    acronym: UAM
+    type: public
+    country: Niger
+    city: Niamey
+    website: https://www.uam.edu.ne/
+    description: >-
+      Université publique principale du Niger. Admission par baccalauréat ou examen
+      d'entrée spécial selon la filière. D'autres universités publiques régionales
+      existent (Maradi, Zinder, Tahoua, Dosso, Agadez, Diffa, Tillabéri).
+    source: uam-facultes
+    verified_on: 2026-07-14
+    programs:
+      - &uam_fac
+        name: Faculté des Sciences et Techniques (FAST)
+        level: autre
+        domain: Sciences et techniques
+        access_mode: non_precise
+        series: []
+        admission_notes: >-
+          Admission par baccalauréat ou examen d'entrée spécial selon la filière ;
+          diplômes et séries admises à confirmer auprès de l'université.
+      - <<: *uam_fac
+        name: Faculté des Sciences de la Santé (FSS)
+        domain: Santé
+      - <<: *uam_fac
+        name: Faculté d'Agronomie (FA)
+        domain: Agronomie
+      - <<: *uam_fac
+        name: Faculté des Sciences Économiques et de Gestion (FSEG)
+        domain: Économie et gestion
+      - <<: *uam_fac
+        name: Faculté des Sciences Juridiques et Politiques (FSJP)
+        domain: Droit et sciences politiques
+      - <<: *uam_fac
+        name: Faculté des Lettres et Sciences Humaines (FLSH)
+        domain: Lettres et sciences humaines
+      - <<: *uam_fac
+        name: École Normale Supérieure (ENS)
+        domain: Enseignement
+        source: wikipedia-uam
+
+  # --- IUT ---------------------------------------------------------------------
+  - &iut
+    slug: iut-tahoua
+    name: Institut Universitaire de Technologie de Tahoua
+    acronym: IUT Tahoua
+    type: public
+    country: Niger
+    city: Tahoua
+    description: >-
+      Créé en 2006, opérationnel depuis 2007-2008 ; relève de l'Université Djibo Hamani.
+    source: wikipedia-uam
+    verified_on: 2026-07-02
+    programs:
+      - name: Diplôme Universitaire de Technologie (DUT)
+        level: dut
+        domain: Technologie (spécialités à confirmer)
+        access_mode: non_precise
+        series: []
+        admission_notes: >-
+          Accessible aux titulaires du baccalauréat ou d'un diplôme équivalent ;
+          durée de 1 à 2 ans selon la source. Spécialités à confirmer auprès de l'IUT.
+  - <<: *iut
+    slug: iut-maradi
+    name: Institut Universitaire de Technologie de Maradi
+    acronym: IUT Maradi
+    city: Maradi
+    description: Créé en 2006, opérationnel depuis 2007-2008.
+  - <<: *iut
+    slug: iut-zinder
+    name: Institut Universitaire de Technologie de Zinder
+    acronym: IUT Zinder
+    city: Zinder
+    description: Créé en 2006, opérationnel depuis 2007-2008.
+
+  # --- ENSP --------------------------------------------------------------------
+  - slug: ensp
+    name: École Nationale de Santé Publique
+    acronym: ENSP
+    type: public
+    country: Niger
+    city: Niamey
+    description: >-
+      Forme les personnels de santé (filières paramédicales). Conditions et calendrier
+      du concours peu documentés en ligne : à confirmer auprès de l'école.
+    source: wikipedia-uam
+    verified_on: 2026-07-02
+    programs:
+      - name: Formations paramédicales et de santé
+        level: autre
+        domain: Santé
+        access_mode: concours
+        series: []
+        admission_notes: Conditions d'accès et calendrier à confirmer auprès de l'école.
+
+  # --- ESCEP-Niger (privé, à concours) -----------------------------------------
+  - slug: escep-niger
+    name: ESCEP-Niger
+    acronym: ESCEP
+    type: prive
+    country: Niger
+    website: https://escep-niger.net/
+    description: >-
+      Établissement privé à concours d'entrée (session 2025-2026 : 2 avril). Séries
+      admises selon les filières : C, D, E, F3 et séries littéraires.
+    source: escep-site
+    verified_on: 2026-07-02
+    programs:
+      - name: Cycle Préparatoire Intégré (CPI)
+        level: autre
+        domain: Ingénierie
+        access_mode: concours
+        series: []
+        admission_notes: Séries admises selon la filière (C, D, E, F3 ou littéraires) — à confirmer.
+      - name: DTS technique et technico-commercial
+        level: bts_dts
+        domain: Technique et technico-commercial
+        access_mode: concours
+        series: []
+        admission_notes: Séries admises selon la filière (C, D, E, F3 ou littéraires) — à confirmer.
+      - name: Licence professionnelle Télécoms / Informatique
+        level: licence
+        domain: Télécommunications et informatique
+        access_mode: concours
+        series: []
+      - name: Licence professionnelle Management / Économie numérique
+        level: licence
+        domain: Management et économie numérique
+        access_mode: concours
+        series: []

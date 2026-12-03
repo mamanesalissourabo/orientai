@@ -19,6 +19,7 @@ from orientai.core.errors import (
     ServiceUnavailableError,
 )
 from orientai.db.session import get_session, get_sessionmaker
+from orientai.domain.catalog import CatalogService
 from orientai.domain.conversations import ChatAgent, ConversationService
 from orientai.domain.family import FamilyService
 from orientai.domain.profiles import ProfileService
@@ -99,3 +100,10 @@ def get_conversation_service(session: SessionDep, settings: SettingsDep) -> Conv
 
 
 ConversationServiceDep = Annotated[ConversationService, Depends(get_conversation_service)]
+
+
+def get_catalog_service(session: SessionDep, settings: SettingsDep) -> CatalogService:
+    return CatalogService(session, stale_after_days=settings.catalog_stale_after_days)
+
+
+CatalogServiceDep = Annotated[CatalogService, Depends(get_catalog_service)]

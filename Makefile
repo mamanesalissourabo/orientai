@@ -2,7 +2,7 @@
 BACKEND := backend
 UV := uv --directory $(BACKEND)
 
-.PHONY: install install-ml up down dev test lint format migrate revision ingest chat eval eval-smoke
+.PHONY: install install-ml up down dev test lint format migrate revision ingest seed-catalog chat eval eval-smoke
 
 install:            ## Installe les dépendances backend (et dev)
 	$(UV) sync
@@ -42,6 +42,9 @@ ingest:             ## Reconstruit l'index Qdrant depuis knowledge_base/
 
 chat:               ## Converse avec l'agent dans le terminal
 	$(UV) run orientai chat
+
+seed-catalog:       ## Importe le catalogue des établissements dans PostgreSQL
+	$(UV) run orientai seed-catalog
 
 eval:               ## Rejoue le jeu d'évaluation (vrai LLM) : make eval [only=id]
 	$(UV) run orientai eval $(if $(only),--only $(only))

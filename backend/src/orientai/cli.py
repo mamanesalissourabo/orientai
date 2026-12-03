@@ -41,6 +41,21 @@ async def _ingest() -> int:
     return 0
 
 
+async def _seed_catalog() -> int:
+    from orientai.db.session import get_sessionmaker
+    from orientai.domain.catalog import CatalogService, load_dataset
+
+    settings = get_settings()
+    dataset = load_dataset(settings.catalog_dataset_dir)
+    async with get_sessionmaker()() as session:
+        report = await CatalogService(session).import_dataset(dataset)
+    print(
+        f"Catalogue importé : {report.sources} sources, {report.institutions} établissements, "
+        f"{report.programs} formations."
+    )
+    return 0
+
+
 async def _chat() -> int:
     settings = get_settings()
     history: list[ChatMessage] = []
@@ -79,6 +94,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("ingest", help="Reconstruit l'index de la base de connaissances")
     sub.add_parser("chat", help="Converse avec l'agent dans le terminal")
+    sub.add_parser("seed-catalog", help="Importe le catalogue (knowledge_base/datasets/catalog)")
     eval_parser = sub.add_parser("eval", help="Rejoue le jeu d'évaluation")
     eval_parser.add_argument("--only", help="Identifiant d'un cas à rejouer")
     eval_parser.add_argument(
@@ -91,6 +107,8 @@ def main(argv: list[str] | None = None) -> int:
         return asyncio.run(_ingest())
     if args.command == "chat":
         return asyncio.run(_chat())
+    if args.command == "seed-catalog":
+        return asyncio.run(_seed_catalog())
     from orientai.evaluation import run_evaluation
 
     return asyncio.run(run_evaluation(only=args.only, smoke=args.smoke))
