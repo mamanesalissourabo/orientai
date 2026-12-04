@@ -16,6 +16,8 @@ export const router = createBrowserRouter([
       // Segment facultatif : une seule route, donc la page n'est pas remontée quand une
       // nouvelle conversation reçoit son identifiant (la réponse continue de s'afficher).
       { path: 'chat/:conversationId?', lazy: () => import('@/features/chat/ChatPage').then((m) => ({ Component: m.ChatPage })) },
+      { path: 'bourses', lazy: () => import('@/features/opportunities/OpportunitiesPage').then((m) => ({ Component: m.OpportunitiesPage })) },
+      { path: 'bourses/:slug', lazy: () => import('@/features/opportunities/OpportunityDetailPage').then((m) => ({ Component: m.OpportunityDetailPage })) },
       { path: 'profil', lazy: () => import('@/features/profile/ProfilePage').then((m) => ({ Component: m.ProfilePage })) },
       { path: 'bienvenue', lazy: () => import('@/features/profile/OnboardingPage').then((m) => ({ Component: m.OnboardingPage })) },
       { path: '*', element: <Navigate to="/chat" replace /> },

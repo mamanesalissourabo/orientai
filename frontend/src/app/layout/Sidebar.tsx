@@ -1,4 +1,4 @@
-import { History, LogOut, MessageSquare, Moon, PanelLeft, PanelRight, Sparkles, Sun, Trash2, UserRound, X } from 'lucide-react';
+import { History, LogOut, MessageSquare, Moon, PanelLeft, PanelRight, Sparkles, Sun, Trash2, Trophy, UserRound, X } from 'lucide-react';
 import { useRef, useState, type RefObject } from 'react';
 import { Link, NavLink, useNavigate, useParams } from 'react-router';
 
@@ -65,6 +65,19 @@ function ConversationHistory({ onNavigate }: { onNavigate: () => void }) {
   );
 }
 
+/** Liens vers les espaces de l'application (hors conversations). */
+function MainNav({ onNavigate }: { onNavigate: () => void }) {
+  return (
+    <nav className="d-flex flex-column mb-6" aria-label="Espaces">
+      <NavLink to="/bourses" className={({ isActive }) => `kt-ai-history-item mb-1 ${isActive ? 'active' : ''}`} onClick={onNavigate}>
+        <Trophy size={18} strokeWidth={1.8} />
+        <span className="flex-grow-1 fw-semibold">Bourses & concours</span>
+      </NavLink>
+      <ProfileLink onNavigate={onNavigate} />
+    </nav>
+  );
+}
+
 /** Lien vers le profil ; pour un bachelier, rappelle ce qu'il reste à compléter. */
 function ProfileLink({ onNavigate }: { onNavigate: () => void }) {
   const user = useCurrentUser();
@@ -72,7 +85,7 @@ function ProfileLink({ onNavigate }: { onNavigate: () => void }) {
   const completion = profile.data?.completion;
 
   return (
-    <NavLink to="/profil" className={({ isActive }) => `kt-ai-history-item mb-6 ${isActive ? 'active' : ''}`} onClick={onNavigate}>
+    <NavLink to="/profil" className={({ isActive }) => `kt-ai-history-item mb-1 ${isActive ? 'active' : ''}`} onClick={onNavigate}>
       <UserRound size={18} strokeWidth={1.8} />
       <span className="flex-grow-1 fw-semibold">Mon profil</span>
       {completion !== undefined && completion < 100 && (
@@ -177,7 +190,7 @@ export function Sidebar({ open, onClose, collapsed, onCollapse }: SidebarProps) 
             Nouvelle conversation
             <Sparkles size={22} strokeWidth={1.8} />
           </NavLink>
-          <ProfileLink onNavigate={onClose} />
+          <MainNav onNavigate={onClose} />
           <ConversationHistory onNavigate={onClose} />
         </div>
 
@@ -206,6 +219,9 @@ export function Rail({ onExpand }: { onExpand: () => void }) {
         <button type="button" className={iconBtn} title="Conversations" aria-label="Afficher les conversations" onClick={onExpand}>
           <History size={20} strokeWidth={1.8} />
         </button>
+        <NavLink to="/bourses" className={iconBtn} title="Bourses & concours" aria-label="Bourses & concours">
+          <Trophy size={20} strokeWidth={1.8} />
+        </NavLink>
         <NavLink to="/profil" className={iconBtn} title="Mon profil" aria-label="Mon profil">
           <UserRound size={20} strokeWidth={1.8} />
         </NavLink>

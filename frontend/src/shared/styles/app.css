@@ -380,3 +380,16 @@ button.kt-ai-persona { cursor: pointer; }
 .kt-step.current .kt-step-bar { background: linear-gradient(90deg, #3e7bfa 0%, #a238ff 100%); }
 .kt-nudge { border-style: dashed; height: auto; }
 .kt-nudge:hover { border-color: var(--bs-primary); }
+.kt-page-inner-wide { max-width: 1100px; margin: 0 auto; }
+
+/* ---------- Bourses & concours ---------- */
+.kt-opp-card {
+	padding: 1.1rem 1.25rem;
+	border: 1px solid var(--bs-gray-200);
+	border-radius: .85rem;
+	background: var(--bs-body-bg);
+	transition: border-color .15s ease, box-shadow .15s ease;
+}
+.kt-opp-card:hover { border-color: var(--bs-gray-300); box-shadow: 0 4px 14px rgba(0, 0, 0, .05); }
+.kt-prewrap { white-space: pre-line; }
+.kt-page .nav-line-tabs .nav-link { border-bottom-width: 2px; }

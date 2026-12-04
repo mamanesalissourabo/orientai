@@ -1,6 +1,6 @@
 import { ArrowRight, Compass, GraduationCap, Landmark, UserRound, Wallet } from 'lucide-react';
 import { useEffect, useRef } from 'react';
-import { Link, Navigate, useParams } from 'react-router';
+import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router';
 
 import { useCurrentUser } from '@/features/auth/AuthProvider';
 import { useStudentProfile } from '@/features/profile/api';
@@ -54,6 +54,16 @@ export function ChatPage() {
     const el = threadRef.current;
     if (el) el.scrollTop = el.scrollHeight;
   }, [messages.length, lastContent]);
+
+  // Question préparée depuis une autre page (ex. fiche d'une bourse) : proposée, jamais envoyée d'office.
+  const location = useLocation();
+  const navigate = useNavigate();
+  const preset = (location.state as { prompt?: string } | null)?.prompt;
+  useEffect(() => {
+    if (!preset) return;
+    composerRef.current?.setText(preset);
+    navigate(location.pathname, { replace: true, state: null });
+  }, [preset, location.pathname, navigate]);
 
   useEffect(() => {
     if (notFound) notify('warning', 'Cette conversation est introuvable.');

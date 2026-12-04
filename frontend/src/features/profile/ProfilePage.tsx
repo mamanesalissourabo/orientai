@@ -1,8 +1,9 @@
 import { MessageSquare } from 'lucide-react';
-import type { FormEvent, ReactNode } from 'react';
+import type { FormEvent } from 'react';
 import { Link } from 'react-router';
 
 import { useCurrentUser } from '@/features/auth/AuthProvider';
+import { Loading, LoadError, PageShell } from '@/shared/ui/Page';
 import { Spinner } from '@/shared/ui/Spinner';
 import { useToast } from '@/shared/ui/Toasts';
 
@@ -17,22 +18,6 @@ export function CompletionBar({ value }: { value: number }) {
         <div className="progress-bar kt-ai-gradient" style={{ width: `${value}%` }} />
       </div>
       <span className="fw-bold text-gray-800 fs-6">{value} %</span>
-    </div>
-  );
-}
-
-function PageShell({ title, subtitle, children }: { title: string; subtitle: string; children: ReactNode }) {
-  return (
-    <div className="card kt-ai-card flex-grow-1 kt-page">
-      <div className="card-header border-0 pt-6">
-        <div className="card-title flex-column align-items-start">
-          <h1 className="fs-2 fw-bold text-gray-900 mb-1">{title}</h1>
-          <span className="text-gray-600 fs-6 fw-normal">{subtitle}</span>
-        </div>
-      </div>
-      <div className="card-body pt-4">
-        <div className="kt-page-inner">{children}</div>
-      </div>
     </div>
   );
 }
@@ -92,7 +77,7 @@ function ParentForm() {
   const profile = useParentProfile();
   const save = useSaveParentProfile();
   const notify = useToast();
-  if (profile.isPending) return <Loading />;
+  if (profile.isPending) return <Loading label="Chargement du profil" />;
   if (profile.isError) return <LoadError />;
 
   const change = (lien: LienParental | '') =>
@@ -111,17 +96,10 @@ function ParentForm() {
   );
 }
 
-const Loading = () => (
-  <div className="d-flex justify-content-center py-10">
-    <span className="spinner-border text-primary" role="status" aria-label="Chargement du profil" />
-  </div>
-);
-const LoadError = () => <div className="alert alert-danger">Impossible de charger ton profil. Réessaie dans un instant.</div>;
-
 function StudentProfileLoader() {
   const profile = useStudentProfile();
-  if (profile.isPending) return <Loading />;
-  if (profile.isError) return <LoadError />;
+  if (profile.isPending) return <Loading label="Chargement du profil" />;
+  if (profile.isError) return <LoadError message="Impossible de charger ton profil. Réessaie dans un instant." />;
   return <StudentForm profile={profile.data} />;
 }
 
@@ -135,4 +113,3 @@ export function ProfilePage() {
   );
 }
 
-export { Loading, LoadError, PageShell };

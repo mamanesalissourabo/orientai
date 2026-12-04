@@ -3,11 +3,11 @@ import { useState, type FormEvent } from 'react';
 import { Navigate, useNavigate } from 'react-router';
 
 import { useCurrentUser } from '@/features/auth/AuthProvider';
+import { Loading, LoadError, PageShell } from '@/shared/ui/Page';
 import { Spinner } from '@/shared/ui/Spinner';
 import { useToast } from '@/shared/ui/Toasts';
 
 import { useStudentProfile, type StudentProfile } from './api';
-import { Loading, LoadError, PageShell } from './ProfilePage';
 import { SECTIONS, SectionFields, useProfileForm } from './sections';
 
 function Wizard({ profile }: { profile: StudentProfile }) {
