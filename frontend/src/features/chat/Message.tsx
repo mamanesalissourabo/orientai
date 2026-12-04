@@ -1,4 +1,4 @@
-import { AlertTriangle, Copy, FileText, Wrench } from 'lucide-react';
+import { AlertTriangle, Copy, FileText, RotateCcw, Wrench } from 'lucide-react';
 import type { ReactNode } from 'react';
 import Markdown from 'react-markdown';
 
@@ -42,7 +42,13 @@ function Sources({ sources }: { sources: SourceRef[] }) {
  * Un message. Le Markdown est rendu sans HTML brut (react-markdown n'interprète pas
  * les balises) : une réponse du modèle ne peut pas injecter de script.
  */
-export function Message({ message }: { message: ChatMessage }) {
+/** Ce que fait l'assistant avant le premier mot (sur un petit GPU, cela peut durer une minute). */
+function waitingText(sources: SourceRef[]): string {
+  if (!sources.length) return 'Analyse de ta question…';
+  return `Rédaction à partir de ${sources.length} source${sources.length > 1 ? 's' : ''}…`;
+}
+
+export function Message({ message, onRetry }: { message: ChatMessage; onRetry?: () => void }) {
   const user = useCurrentUser();
   const notify = useToast();
   const { role, content, pending, error, sources, unverified } = message;
@@ -81,16 +87,19 @@ export function Message({ message }: { message: ChatMessage }) {
         </div>
 
         {pending && !content ? (
-          <div className="kt-ai-bubble kt-ai-bubble-bot kt-ai-typing" aria-label="OrientAI rédige sa réponse">
-            <span />
-            <span />
-            <span />
+          <div className="kt-ai-bubble kt-ai-bubble-bot d-flex align-items-center gap-3" role="status">
+            <span className="kt-ai-typing" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
+            <span className="fs-7 text-muted">{waitingText(sources)}</span>
           </div>
         ) : (
           <div className={`kt-ai-bubble kt-ai-bubble-bot kt-ai-markdown ${error ? 'kt-ai-bubble-error' : ''}`}>
             <Markdown components={MARKDOWN_COMPONENTS}>{content}</Markdown>
             {pending && <span className="kt-ai-caret" />}
-            {!pending && <Sources sources={sources} />}
+            {!pending && !error && <Sources sources={sources} />}
           </div>
         )}
 
@@ -99,6 +108,11 @@ export function Message({ message }: { message: ChatMessage }) {
             <button type="button" className="btn btn-sm btn-icon btn-active-light-primary w-30px h-30px" title="Copier la réponse" onClick={copy}>
               <Copy size={15} />
             </button>
+            {error && onRetry && (
+              <button type="button" className="btn btn-sm btn-light-primary py-1 px-3 d-inline-flex align-items-center gap-1" onClick={onRetry}>
+                <RotateCcw size={14} /> Reprendre ma question
+              </button>
+            )}
             {unverified && (
               <span className="badge badge-light-warning d-inline-flex align-items-center gap-1" title="Certaines informations n'ont pas pu être rapprochées des sources : vérifie-les auprès de l'organisme concerné.">
                 <AlertTriangle size={12} /> À vérifier

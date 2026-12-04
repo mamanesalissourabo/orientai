@@ -61,7 +61,9 @@ class Settings(BaseSettings):
     # Un modèle plus gros est servi par vLLM en production.
     llm_model: str = "qwen3:4b-instruct"
     llm_api_key: SecretStr | None = None  # vLLM / Azure en production
-    llm_timeout_seconds: PositiveFloat = 120
+    # Délai de lecture : sur un petit GPU (4 Go), lire un prompt de ~4 000 tokens prend
+    # 40 à 60 s, davantage si une autre requête est en cours.
+    llm_timeout_seconds: PositiveFloat = 300
     llm_temperature: float = 0.3
     llm_history_turns: PositiveInt = 6  # derniers échanges transmis au LLM
     # Fenêtre de contexte demandée à Ollama (défaut Ollama : 4096, trop court pour

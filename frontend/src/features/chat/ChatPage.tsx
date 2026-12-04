@@ -19,7 +19,7 @@ const STARTERS = [
 
 export function ChatPage() {
   const { conversationId } = useParams();
-  const { conversation, loading, notFound, messages, step, busy, send, stop } = useChat(conversationId);
+  const { conversation, loading, notFound, messages, step, busy, failedQuestion, send, stop } = useChat(conversationId);
   const notify = useToast();
   const composerRef = useRef<ComposerHandle>(null);
   const threadRef = useRef<HTMLDivElement>(null);
@@ -70,7 +70,11 @@ export function ChatPage() {
             <div className="kt-ai-thread" ref={threadRef} aria-live="polite">
               <div className="kt-ai-thread-inner">
                 {messages.map((m) => (
-                  <Message key={m.id} message={m} />
+                  <Message
+                    key={m.id}
+                    message={m}
+                    onRetry={m.error && failedQuestion ? () => composerRef.current?.setText(failedQuestion) : undefined}
+                  />
                 ))}
               </div>
             </div>
