@@ -1,5 +1,5 @@
-import { LogOut, MessageSquare, Moon, Sparkles, Sun, Trash2, X } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { History, LogOut, MessageSquare, Moon, PanelLeft, PanelRight, Sparkles, Sun, Trash2, X } from 'lucide-react';
+import { useRef, useState, type RefObject } from 'react';
 import { Link, NavLink, useNavigate, useParams } from 'react-router';
 
 import { useAuth, useCurrentUser } from '@/features/auth/AuthProvider';
@@ -7,7 +7,7 @@ import { useConversations, useDeleteConversation } from '@/features/chat/api';
 import { ApiError } from '@/shared/api/client';
 import { useTheme } from '@/shared/hooks/useTheme';
 import { BrandLogo, InitialsAvatar } from '@/shared/ui/Avatar';
-import { Dropdown } from '@/shared/ui/Dropdown';
+import { Dropdown, type Placement } from '@/shared/ui/Dropdown';
 import { ConfirmDialog } from '@/shared/ui/Modal';
 import { useToast } from '@/shared/ui/Toasts';
 
@@ -64,10 +64,36 @@ function ConversationHistory({ onNavigate }: { onNavigate: () => void }) {
   );
 }
 
-function UserFooter() {
+/** Menu du compte (thème, déconnexion) : ouvert depuis le pied de la barre ou le rail. */
+function UserMenu({ open, onClose, anchorRef, placement }: { open: boolean; onClose: () => void; anchorRef: RefObject<HTMLElement | null>; placement: Placement }) {
   const user = useCurrentUser();
   const { logout } = useAuth();
   const { isDark, toggleTheme } = useTheme();
+  return (
+    <Dropdown open={open} onClose={onClose} anchorRef={anchorRef} placement={placement} offset={[0, 10]} className="menu-gray-800 fw-semibold fs-5 py-3 kt-ai-menu kt-ai-user-menu">
+      <div className="menu-item px-3">
+        <div className="menu-content px-3 py-2 fs-7 text-muted fw-normal text-truncate">{user.email}</div>
+      </div>
+      <div className="separator" />
+      <div className="menu-item px-3">
+        <button type="button" className="menu-link px-3 w-100 border-0 bg-transparent text-start" onClick={() => { onClose(); toggleTheme(); }}>
+          <span className="kt-ai-menu-icon">{isDark ? <Sun size={18} strokeWidth={1.8} /> : <Moon size={18} strokeWidth={1.8} />}</span>
+          <span className="menu-title">{isDark ? 'Mode clair' : 'Mode sombre'}</span>
+        </button>
+      </div>
+      <div className="separator" />
+      <div className="menu-item px-3">
+        <button type="button" className="menu-link px-3 w-100 border-0 bg-transparent text-start" onClick={() => { onClose(); void logout(); }}>
+          <span className="kt-ai-menu-icon"><LogOut size={18} strokeWidth={1.8} /></span>
+          <span className="menu-title">Se déconnecter</span>
+        </button>
+      </div>
+    </Dropdown>
+  );
+}
+
+function UserFooter() {
+  const user = useCurrentUser();
   const [open, setOpen] = useState(false);
   const anchorRef = useRef<HTMLDivElement>(null);
   const role = user.roles.map((r) => ROLE_LABELS[r] ?? r).join(' · ');
@@ -90,41 +116,39 @@ function UserFooter() {
           <span className="fs-7 text-muted">{role}</span>
         </div>
       </div>
-      <Dropdown open={open} onClose={() => setOpen(false)} anchorRef={anchorRef} placement="top-start" className="menu-gray-800 fw-semibold fs-5 py-3 kt-ai-menu kt-ai-user-menu">
-        <div className="menu-item px-3">
-          <div className="menu-content px-3 py-2 fs-7 text-muted fw-normal text-truncate">{user.email}</div>
-        </div>
-        <div className="separator" />
-        <div className="menu-item px-3">
-          <button type="button" className="menu-link px-3 w-100 border-0 bg-transparent text-start" onClick={() => { setOpen(false); toggleTheme(); }}>
-            <span className="kt-ai-menu-icon">{isDark ? <Sun size={18} strokeWidth={1.8} /> : <Moon size={18} strokeWidth={1.8} />}</span>
-            <span className="menu-title">{isDark ? 'Mode clair' : 'Mode sombre'}</span>
-          </button>
-        </div>
-        <div className="separator" />
-        <div className="menu-item px-3">
-          <button type="button" className="menu-link px-3 w-100 border-0 bg-transparent text-start" onClick={() => { setOpen(false); void logout(); }}>
-            <span className="kt-ai-menu-icon"><LogOut size={18} strokeWidth={1.8} /></span>
-            <span className="menu-title">Se déconnecter</span>
-          </button>
-        </div>
-      </Dropdown>
+      <UserMenu open={open} onClose={() => setOpen(false)} anchorRef={anchorRef} placement="top-start" />
     </div>
   );
 }
 
-/** Barre latérale : sur mobile, panneau ouvert par le bouton menu de l'en-tête. */
-export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
+type SidebarProps = {
+  /** Mobile : panneau coulissant ouvert. */
+  open: boolean;
+  onClose: () => void;
+  /** Bureau : barre repliée en rail d'icônes. */
+  collapsed: boolean;
+  onCollapse: () => void;
+};
+
+/** Barre latérale : repliable sur ordinateur, panneau coulissant sur mobile. */
+export function Sidebar({ open, onClose, collapsed, onCollapse }: SidebarProps) {
   return (
-    <aside className={`flex-column flex-lg-row-auto w-100 w-lg-300px kt-sidebar ${open ? 'kt-sidebar-open' : ''}`} id="kt_ai_aside" aria-label="Navigation">
+    <aside
+      className={`flex-column flex-lg-row-auto w-100 w-lg-300px kt-sidebar ${open ? 'kt-sidebar-open' : ''} ${collapsed ? 'kt-sidebar-collapsed' : ''}`}
+      id="kt_ai_aside"
+      aria-label="Navigation"
+    >
       <div className="card card-flush kt-ai-card h-100">
         <div className="card-header pt-5 border-0 flex-nowrap kt-ai-aside-head">
           <Link to="/chat" className="card-title d-flex align-items-center" onClick={onClose}>
             <BrandLogo size={40} />
             <span className="fs-3 fw-bold text-gray-900 ms-3">OrientAI</span>
           </Link>
-          <div className="card-toolbar d-lg-none">
-            <button type="button" className="btn btn-sm btn-icon btn-active-light-primary" onClick={onClose} aria-label="Fermer le menu">
+          <div className="card-toolbar">
+            <button type="button" className="btn btn-sm btn-icon btn-active-light-primary text-gray-600 d-none d-lg-inline-flex" title="Masquer le menu" aria-label="Masquer le menu" onClick={onCollapse}>
+              <PanelLeft size={20} strokeWidth={1.8} />
+            </button>
+            <button type="button" className="btn btn-sm btn-icon btn-active-light-primary d-lg-none" onClick={onClose} aria-label="Fermer le menu">
               <X size={20} />
             </button>
           </div>
@@ -141,5 +165,44 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
         <UserFooter />
       </div>
     </aside>
+  );
+}
+
+/** Barre repliée (ordinateur) : rail d'icônes, comme dans le modèle AI Assistant. */
+export function Rail({ onExpand }: { onExpand: () => void }) {
+  const user = useCurrentUser();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const avatarRef = useRef<HTMLButtonElement>(null);
+  const iconBtn = 'btn btn-icon btn-active-light-primary text-gray-700 kt-ai-rail-btn';
+
+  return (
+    <nav className="kt-ai-rail card kt-ai-card d-none d-lg-flex" id="kt_ai_rail" aria-label="Navigation (menu replié)">
+      <div className="d-flex flex-column align-items-center flex-grow-1 py-5 gap-2">
+        <button type="button" className={iconBtn} title="Afficher le menu" aria-label="Afficher le menu" onClick={onExpand}>
+          <PanelRight size={20} strokeWidth={1.8} />
+        </button>
+        <Link to="/chat" className="btn btn-icon kt-ai-gradient text-white rounded-circle kt-ai-rail-new my-6" title="Nouvelle conversation" aria-label="Nouvelle conversation">
+          <Sparkles size={20} strokeWidth={1.8} />
+        </Link>
+        <button type="button" className={iconBtn} title="Conversations" aria-label="Afficher les conversations" onClick={onExpand}>
+          <History size={20} strokeWidth={1.8} />
+        </button>
+
+        <div className="mt-auto">
+          <button
+            ref={avatarRef}
+            type="button"
+            className="btn p-0 border-0 bg-transparent"
+            title={user.full_name}
+            aria-haspopup="menu"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((v) => !v)}
+          >
+            <InitialsAvatar name={user.full_name} size={40} />
+          </button>
+          <UserMenu open={menuOpen} onClose={() => setMenuOpen(false)} anchorRef={avatarRef} placement="right-end" />
+        </div>
+      </div>
+    </nav>
   );
 }

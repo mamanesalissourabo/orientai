@@ -338,3 +338,8 @@ button.kt-ai-persona { cursor: pointer; }
 .kt-ai-markdown th, .kt-ai-markdown td { border: 1px solid var(--bs-gray-300); padding: .35rem .5rem; }
 .kt-ai-markdown code { background: var(--bs-gray-200); padding: .1rem .3rem; border-radius: .25rem; }
 .kt-ai-sources { border-top: 1px dashed var(--bs-gray-300); padding-top: .75rem; }
+
+/* ---------- Barre repliée (ordinateur) : seul le rail reste visible ---------- */
+@media (min-width: 992px) {
+	.kt-sidebar.kt-sidebar-collapsed { display: none !important; }
+}
