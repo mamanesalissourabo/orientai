@@ -101,7 +101,8 @@ export function RegisterPage() {
         password: String(form.get('password')),
         role,
       });
-      navigate('/', { replace: true });
+      // Un nouveau bachelier commence par son profil ; il peut le remettre à plus tard.
+      navigate(role === 'bachelier' ? '/bienvenue' : '/', { replace: true });
     } catch (err) {
       setError(errorMessage(err));
       setBusy(false);

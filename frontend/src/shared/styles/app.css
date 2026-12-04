@@ -343,3 +343,40 @@ button.kt-ai-persona { cursor: pointer; }
 @media (min-width: 992px) {
 	.kt-sidebar.kt-sidebar-collapsed { display: none !important; }
 }
+
+/* ---------- Pages de formulaire (profil, accueil) ---------- */
+.kt-page { min-height: 0; }
+@media (min-width: 992px) { .kt-page > .card-body { overflow-y: auto; } }
+.kt-page-inner { max-width: 760px; margin: 0 auto; }
+.kt-choice {
+	border: 1px solid var(--bs-gray-300) !important;
+	border-radius: 2rem !important;
+	background: var(--bs-body-bg);
+	color: var(--bs-gray-800);
+	font-weight: 500;
+	display: inline-flex;
+	align-items: center;
+	gap: .3rem;
+}
+.kt-choice:hover { border-color: var(--bs-primary) !important; color: var(--bs-primary); }
+.kt-choice.active { background: var(--bs-primary-light); border-color: var(--bs-primary) !important; color: var(--bs-primary); }
+.kt-choice-suggest { border-style: dashed !important; color: var(--bs-gray-600); }
+.kt-tags { min-height: 44px; cursor: text; }
+.kt-tags-input { outline: none; min-width: 8rem; color: var(--bs-gray-800); }
+/* Boutons d'action toujours accessibles en bas de l'écran (mobile surtout). */
+.kt-sticky-actions {
+	position: sticky;
+	bottom: 0;
+	padding: 1rem 0;
+	margin-top: 1rem;
+	background: var(--bs-body-bg);
+	border-top: 1px solid var(--bs-gray-200);
+	z-index: 2;
+}
+.kt-step-bar { display: block; height: 6px; border-radius: 3px; background: var(--bs-gray-200); }
+.kt-step { color: var(--bs-gray-500); }
+.kt-step.done .kt-step-bar { background: var(--bs-primary); opacity: .45; }
+.kt-step.current { color: var(--bs-gray-900); }
+.kt-step.current .kt-step-bar { background: linear-gradient(90deg, #3e7bfa 0%, #a238ff 100%); }
+.kt-nudge { border-style: dashed; height: auto; }
+.kt-nudge:hover { border-color: var(--bs-primary); }

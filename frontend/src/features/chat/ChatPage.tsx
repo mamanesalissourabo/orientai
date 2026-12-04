@@ -1,6 +1,9 @@
-import { Compass, GraduationCap, Landmark, Wallet } from 'lucide-react';
+import { ArrowRight, Compass, GraduationCap, Landmark, UserRound, Wallet } from 'lucide-react';
 import { useEffect, useRef } from 'react';
-import { Navigate, useParams } from 'react-router';
+import { Link, Navigate, useParams } from 'react-router';
+
+import { useCurrentUser } from '@/features/auth/AuthProvider';
+import { useStudentProfile } from '@/features/profile/api';
 
 import { useToast } from '@/shared/ui/Toasts';
 
@@ -16,6 +19,26 @@ const STARTERS = [
   { icon: Wallet, title: 'Trouver une bourse', prompt: 'Quelles bourses existent pour un bachelier nigérien ?' },
   { icon: Landmark, title: 'Les concours au Niger', prompt: 'Quels concours puis-je passer au Niger après le bac ?' },
 ];
+
+/** Invite un bachelier au profil peu rempli à le compléter avant de commencer. */
+function ProfileNudge() {
+  const user = useCurrentUser();
+  const profile = useStudentProfile(user.roles.includes('bachelier'));
+  const completion = profile.data?.completion;
+  if (completion === undefined || completion >= 50) return null;
+  return (
+    <Link to="/profil" className="kt-ai-persona text-start mb-6 kt-nudge">
+      <span className="symbol symbol-40px">
+        <span className="symbol-label bg-light-primary"><UserRound size={20} strokeWidth={1.8} className="text-primary" /></span>
+      </span>
+      <span className="d-flex flex-column flex-grow-1 min-w-0">
+        <span className="fs-6 fw-semibold text-gray-900">Complète ton profil ({completion} %)</span>
+        <span className="fs-7 text-muted">Série, moyenne, matières préférées : l'assistant te conseillera mieux.</span>
+      </span>
+      <ArrowRight size={18} className="text-primary flex-shrink-0" />
+    </Link>
+  );
+}
 
 export function ChatPage() {
   const { conversationId } = useParams();
@@ -56,6 +79,8 @@ export function ChatPage() {
               <span className="spinner-border text-primary" role="status" aria-label="Chargement de la conversation" />
             </div>
           )}
+
+          {!loading && !hasMessages && <ProfileNudge />}
 
           {!loading && !hasMessages && (
             <div className="text-center mb-10">

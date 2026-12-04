@@ -1,9 +1,10 @@
-import { History, LogOut, MessageSquare, Moon, PanelLeft, PanelRight, Sparkles, Sun, Trash2, X } from 'lucide-react';
+import { History, LogOut, MessageSquare, Moon, PanelLeft, PanelRight, Sparkles, Sun, Trash2, UserRound, X } from 'lucide-react';
 import { useRef, useState, type RefObject } from 'react';
 import { Link, NavLink, useNavigate, useParams } from 'react-router';
 
 import { useAuth, useCurrentUser } from '@/features/auth/AuthProvider';
 import { useConversations, useDeleteConversation } from '@/features/chat/api';
+import { useStudentProfile } from '@/features/profile/api';
 import { ApiError } from '@/shared/api/client';
 import { useTheme } from '@/shared/hooks/useTheme';
 import { BrandLogo, InitialsAvatar } from '@/shared/ui/Avatar';
@@ -61,6 +62,23 @@ function ConversationHistory({ onNavigate }: { onNavigate: () => void }) {
         onCancel={() => setToDelete(null)}
       />
     </>
+  );
+}
+
+/** Lien vers le profil ; pour un bachelier, rappelle ce qu'il reste à compléter. */
+function ProfileLink({ onNavigate }: { onNavigate: () => void }) {
+  const user = useCurrentUser();
+  const profile = useStudentProfile(user.roles.includes('bachelier'));
+  const completion = profile.data?.completion;
+
+  return (
+    <NavLink to="/profil" className={({ isActive }) => `kt-ai-history-item mb-6 ${isActive ? 'active' : ''}`} onClick={onNavigate}>
+      <UserRound size={18} strokeWidth={1.8} />
+      <span className="flex-grow-1 fw-semibold">Mon profil</span>
+      {completion !== undefined && completion < 100 && (
+        <span className="badge badge-light-primary" title="Profil complété">{completion} %</span>
+      )}
+    </NavLink>
   );
 }
 
@@ -159,6 +177,7 @@ export function Sidebar({ open, onClose, collapsed, onCollapse }: SidebarProps) 
             Nouvelle conversation
             <Sparkles size={22} strokeWidth={1.8} />
           </NavLink>
+          <ProfileLink onNavigate={onClose} />
           <ConversationHistory onNavigate={onClose} />
         </div>
 
@@ -187,6 +206,9 @@ export function Rail({ onExpand }: { onExpand: () => void }) {
         <button type="button" className={iconBtn} title="Conversations" aria-label="Afficher les conversations" onClick={onExpand}>
           <History size={20} strokeWidth={1.8} />
         </button>
+        <NavLink to="/profil" className={iconBtn} title="Mon profil" aria-label="Mon profil">
+          <UserRound size={20} strokeWidth={1.8} />
+        </NavLink>
 
         <div className="mt-auto">
           <button
