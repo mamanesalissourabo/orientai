@@ -102,12 +102,13 @@ def test_assess_eligible_with_conditions_to_confirm() -> None:
 
 def test_assess_non_eligible_lists_every_failed_criterion() -> None:
     result = assess(
-        _opportunity(min_average=Decimal(14), series=["C", "D"], current_year_bac=True),
-        _profile(moyenne=Decimal("12.5"), serie="A4", annee_bac=TODAY.year - 1),
+        # Valeurs telles que lues en base (Numeric(4, 2)) : zéros de fin compris.
+        _opportunity(min_average=Decimal("14.00"), series=["C", "D"], current_year_bac=True),
+        _profile(moyenne=Decimal("12.50"), serie="A4", annee_bac=TODAY.year - 1),
     )
     assert result.status == EligibilityStatus.NON_ELIGIBLE
     assert len(result.reasons) == 3
-    assert "14/20" in result.reasons[0] and "12.5" in result.reasons[0]
+    assert result.reasons[0] == "Moyenne minimale de 14/20 (la tienne : 12,5)"
 
 
 def test_assess_incomplete_profile() -> None:

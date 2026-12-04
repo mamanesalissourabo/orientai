@@ -6,6 +6,7 @@ le profil permet de vérifier sont tranchés, les autres sont rendus « à confi
 
 from dataclasses import dataclass
 from datetime import date, timedelta
+from decimal import Decimal
 from pathlib import Path
 
 import yaml
@@ -72,6 +73,11 @@ def _serie_admitted(serie: str, admitted: list[str]) -> bool:
     return any(serie == s or (len(s) == 1 and serie.startswith(s)) for s in admitted)
 
 
+def _note(value: Decimal) -> str:
+    """Note à la française, sans zéros inutiles : 14.00 -> « 14 », 12.50 -> « 12,5 »."""
+    return f"{value.normalize():f}".replace(".", ",")
+
+
 def assess(
     opportunity: Opportunity, profile: StudentProfile, today: date | None = None
 ) -> Eligibility:
@@ -84,7 +90,9 @@ def assess(
         if profile.moyenne is None:
             missing.append("moyenne")
         elif profile.moyenne < minimum:
-            reasons.append(f"Moyenne minimale de {minimum:g}/20 (la tienne : {profile.moyenne:g})")
+            reasons.append(
+                f"Moyenne minimale de {_note(minimum)}/20 (la tienne : {_note(profile.moyenne)})"
+            )
     if opportunity.series:
         if profile.serie is None:
             missing.append("serie")
