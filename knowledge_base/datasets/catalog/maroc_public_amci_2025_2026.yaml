@@ -20,6 +20,9 @@ sources:
 - {key: amci-repertoire-2025-2026, title: Répertoire indicatif des établissements publics marocains d'enseignement
     supérieur — 2025/2026, url: 'https://www.amci.ma/sites/default/files/2025-07/repertoire-des-etablissements-2025-2026.pdf',
   publisher: Agence Marocaine de Coopération Internationale (AMCI), consulted_on: 2026-12-05}
+- {key: cnpn-dbt, title: Cahier des normes pédagogiques nationales du cycle du Diplôme de Bachelor en
+    Technologie (en arabe), url: 'https://www.esta.ac.ma/wp-content/uploads/2018/06/CNPN-DBT.pdf', publisher: 'Ministère
+    de l''Enseignement supérieur (Maroc), publié par l''EST d''Agadir', consulted_on: 2026-12-05}
 institutions:
 - slug: ma-fmph
   name: Facultés de Médecine et de Pharmacie
@@ -1151,6 +1154,19 @@ institutions:
       marketing du tourisme, techniques comptables, techniques de réseaux, techniques de vente, administration
       de bases de données, animation et gestion touristique, développement Java et C++, etc. (offre variable
       selon l''école).'
+  - name: Diplôme de Bachelor en Technologie (DBT)
+    level: licence
+    domain: Technologie
+    duration_years: 1
+    access_mode: concours
+    series: []
+    admission_notes: 'Formation d''un an (deux semestres, 60 crédits, stage professionnel obligatoire
+      au second semestre) ouverte aux titulaires d''un DUT ou d''un diplôme équivalent, ou du bac et d''un
+      diplôme national de niveau bac+2 (DEUST, DTS, BTS…), qui remplissent les critères d''admission de
+      la filière : présélection sur dossier puis concours d''accès. Proposé en 2026-2027 au moins par
+      les EST de Fès et d''Agadir (offre et calendrier propres à chaque école). Hors répertoire AMCI :
+      accès des étudiants étrangers via l''AMCI non précisé.'
+    source: cnpn-dbt
 - slug: ma-dar-al-hadith
   name: Dar Al Hadith Al Hassania
   acronym: DHH

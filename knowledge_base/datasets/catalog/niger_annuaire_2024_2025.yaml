@@ -370,15 +370,6 @@ institutions:
     city: Niamey
     source: mesri-annuaire-2024-2025
     verified_on: 2026-12-03
-  - slug: eamac-niamey
-    name: "Ecole Africaine de la Meteorologie et de l’Aviation Civile"
-    acronym: "EAMAC"
-    type: public
-    country: Niger
-    region: Niamey
-    city: Niamey
-    source: mesri-annuaire-2024-2025
-    verified_on: 2026-12-03
   - slug: efjn-niamey
     name: "Ecole de Formation Judiciaire du Niger"
     acronym: "EFJN"

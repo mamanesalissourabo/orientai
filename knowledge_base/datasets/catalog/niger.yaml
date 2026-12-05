@@ -34,6 +34,21 @@ sources:
     url: https://escep-niger.net/
     publisher: ESCEP-Niger
     consulted_on: 2026-07-02
+  - key: eamac-site
+    title: "EAMAC — formations initiales et continues, concours EAMAC 2026"
+    url: https://www.eamac.ne/
+    publisher: École Africaine de la Météorologie et de l'Aviation Civile (ASECNA)
+    consulted_on: 2026-12-05
+  - key: eamac-avis-ingenieur-2026
+    title: "Avis de concours d'entrée à l'EAMAC, session 2026 — cycle Ingénieur"
+    url: https://www.eamac.ne/media/attachments/2026/03/03/avis_concours_ingenieur_2026.pdf
+    publisher: École Africaine de la Météorologie et de l'Aviation Civile (ASECNA)
+    consulted_on: 2026-12-05
+  - key: asecna-eamac
+    title: "ASECNA — Les écoles ASECNA : EAMAC"
+    url: https://www.asecna.aero/index.php/fr/les-ecoles-asecna/eamac-ecole-africaine-de-la-meteorologie-et-de-l-aviation-civile
+    publisher: Agence pour la Sécurité de la Navigation Aérienne en Afrique et à Madagascar (ASECNA)
+    consulted_on: 2026-12-05
 
 institutions:
   # --- EMIG ------------------------------------------------------------------
@@ -309,3 +324,75 @@ institutions:
         domain: Management et économie numérique
         access_mode: concours
         series: []
+
+  # --- EAMAC -----------------------------------------------------------------
+  - slug: eamac-niamey
+    name: École Africaine de la Météorologie et de l'Aviation Civile
+    acronym: EAMAC
+    type: public
+    country: Niger
+    region: Niamey
+    city: Niamey
+    website: https://www.eamac.ne/
+    description: >-
+      Créée en 1963, établissement public à caractère administratif : l'une des trois
+      écoles de l'ASECNA (Agence pour la Sécurité de la Navigation Aérienne en Afrique et
+      à Madagascar), sous la tutelle de sa Direction générale à Dakar. Forme les cadres de
+      la météorologie, de l'aviation civile, de l'électronique et de l'informatique ;
+      élèves de plusieurs pays d'Afrique. Trois divisions : Navigation et Transports
+      Aériens, Électronique Informatique, Météorologie. Admission par un concours d'entrée
+      annuel (inscription en ligne sur www.eamac.ne, dossier déposé auprès du Comité local
+      du concours de l'État de résidence, via l'Autorité de l'Aviation Civile) ; l'EAMAC ne
+      publie les résultats que des cycles pour lesquels les pays ont exprimé des besoins.
+    source: asecna-eamac
+    verified_on: 2026-12-05
+    programs:
+      - name: Cycle Ingénieur (navigation aérienne, électronique-informatique, météorologie)
+        level: ingenieur
+        domain: Aviation civile et météorologie
+        duration_years: 3
+        access_mode: concours
+        series: []
+        admission_notes: >-
+          Concours 2026 (élève, étudiant ou autre) : diplôme ou niveau validé de 2e année
+          universitaire scientifique (DEUG, DUES, L2 ou CPGE) ou technique (BTS, DUT, DTS) à
+          forte connotation en mathématiques et physique ; moins de 27 ans au 1er janvier
+          2026. Inscription en ligne du 9 au 27 mars 2026, dépôt du dossier du 9 au 30 avril
+          2026, épreuves du 20 au 22 mai 2026 (français, physique, mathématiques, anglais ;
+          notes éliminatoires), résultats fin juillet 2026. Agents ASECNA et professionnels
+          de l'aviation civile ou de la météorologie : moins de 45 ans, conditions propres.
+          On ne peut pas présenter la même année le concours et l'admission sur titre.
+        careers: [Ingénieur de la navigation aérienne, Ingénieur météorologiste, Ingénieur électronique-informatique]
+        source: eamac-avis-ingenieur-2026
+      - name: Cycle Exploitation de l'Aéronautique Civile (EAC)
+        level: autre
+        domain: Aviation civile et météorologie
+        duration_years: 2
+        access_mode: concours
+        series: []
+        admission_notes: >-
+          Options navigation aérienne, électronique-informatique et météorologie. Accès par
+          le concours d'entrée annuel ; diplôme exigé et limite d'âge : non précisés ici
+          (voir l'avis de concours du cycle sur www.eamac.ne).
+        source: eamac-site
+      - name: Contrôleur de la Circulation Aérienne (CCA)
+        level: autre
+        domain: Aviation civile
+        duration_years: null
+        access_mode: concours
+        series: []
+        admission_notes: >-
+          Formation de 14 ou 24 mois. Accès par le concours d'entrée ou la sélection CCA ;
+          conditions : non précisées ici (voir www.eamac.ne).
+        careers: [Contrôleur aérien]
+        source: eamac-site
+      - name: Cycle Technicien (navigation aérienne, météorologie)
+        level: autre
+        domain: Aviation civile et météorologie
+        duration_years: null
+        access_mode: concours
+        series: []
+        admission_notes: >-
+          Formation de 9 mois. Accès par le concours d'entrée annuel ; diplôme exigé et
+          limite d'âge : non précisés ici (voir l'avis de concours du cycle sur www.eamac.ne).
+        source: eamac-site
