@@ -2242,6 +2242,11 @@
      "status": {
       "$ref": "#/components/schemas/LinkStatus"
      },
+     "requested_email": {
+      "type": "string",
+      "title": "Requested Email",
+      "description": "E-mail saisi lors de la demande"
+     },
      "student_id": {
       "anyOf": [
        {
@@ -2299,6 +2304,7 @@
     "required": [
      "id",
      "status",
+     "requested_email",
      "student_id",
      "student_name",
      "requested_at",

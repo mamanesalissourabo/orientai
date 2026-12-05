@@ -728,6 +728,11 @@ export interface components {
              */
             id: string;
             status: components["schemas"]["LinkStatus"];
+            /**
+             * Requested Email
+             * @description E-mail saisi lors de la demande
+             */
+            requested_email: string;
             /** Student Id */
             student_id: string | null;
             /** Student Name */

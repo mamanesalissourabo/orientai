@@ -83,14 +83,37 @@ async def test_unknown_email_gives_same_answer(
     )
     assert known.status_code == unknown.status_code == 202
     assert known.json() == unknown.json()
-    # Seule la demande réelle apparaît.
-    assert len((await client.get("/api/v1/family/children", headers=parent)).json()) == 1
+    # Les deux demandes figurent dans la liste, sous la même forme : rien ne trahit
+    # l'existence (ou non) d'un compte.
+    links = (await client.get("/api/v1/family/children", headers=parent)).json()
+    shapes = {
+        link["requested_email"]: {
+            k: v for k, v in link.items() if k not in ("id", "requested_at", "requested_email")
+        }
+        for link in links
+    }
+    assert shapes.keys() == {STUDENT_EMAIL, "personne@example.com"}
+    assert shapes[STUDENT_EMAIL] == shapes["personne@example.com"]
 
 
 async def test_cannot_target_a_parent_account(client: AsyncClient, parent: dict[str, str]) -> None:
-    await _login_as(client, "parent", "autre-parent@example.com")
-    assert await _request(client, parent, "autre-parent@example.com") == 202
-    assert (await client.get("/api/v1/family/children", headers=parent)).json() == []
+    other = await _login_as(client, "parent", "autre-parent@example.com")
+    assert await _request(client, parent, "AUTRE-parent@example.com") == 202
+    [link] = (await client.get("/api/v1/family/children", headers=parent)).json()
+    assert link["status"] == "en_attente" and link["requested_email"] == "autre-parent@example.com"
+    # L'autre parent n'a rien à accepter (et n'y a pas accès).
+    assert (await client.get("/api/v1/family/parents", headers=other)).status_code == 403
+
+
+async def test_request_before_student_signs_up(client: AsyncClient, parent: dict[str, str]) -> None:
+    assert await _request(client, parent, "futur@example.com") == 202
+    # Le bachelier s'inscrit ensuite avec cet e-mail : la demande lui parvient.
+    student = await _login_as(client, "bachelier", "futur@example.com")
+    [incoming] = (await client.get("/api/v1/family/parents", headers=student)).json()
+    assert incoming["parent_email"] == "parent@example.com"
+    await client.post(f"/api/v1/family/parents/{incoming['id']}/accept", headers=student)
+    [link] = (await client.get("/api/v1/family/children", headers=parent)).json()
+    assert link["status"] == "acceptee" and link["student_name"] == "futur@example.com"
 
 
 async def test_request_is_idempotent_and_reopens_after_refusal(
@@ -166,4 +189,6 @@ async def test_pending_requests_are_capped(client: AsyncClient, parent: dict[str
     for index in range(MAX_PENDING_REQUESTS):
         await _login_as(client, "bachelier", f"eleve{index}@example.com")
         assert await _request(client, parent, f"eleve{index}@example.com") == 202
-    assert await _request(client, parent, "eleve0@example.com") == 409
+    assert await _request(client, parent, "inconnu@example.com") == 409
+    # Renvoyer une demande déjà en attente reste sans effet, même au plafond.
+    assert await _request(client, parent, "eleve0@example.com") == 202

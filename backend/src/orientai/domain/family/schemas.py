@@ -3,7 +3,7 @@
 import uuid
 from datetime import datetime
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from orientai.domain.family.models import LinkStatus
 from orientai.domain.users.schemas import Email
@@ -27,6 +27,7 @@ class LinkForParent(BaseModel):
 
     id: uuid.UUID
     status: LinkStatus
+    requested_email: str = Field(description="E-mail saisi lors de la demande")
     student_id: uuid.UUID | None
     student_name: str | None
     requested_at: datetime
