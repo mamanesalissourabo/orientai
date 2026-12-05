@@ -1,0 +1,142 @@
+# Catalogue — Écoles Nationales des Sciences Appliquées (ENSA) et Écoles Nationales
+# Supérieures d'Arts et Métiers (ENSAM), Maroc.
+#
+# Ces écoles ne figurent pas dans le répertoire AMCI 2025-2026 : les conditions ci-dessous
+# sont les conditions GÉNÉRALES d'accès (tous candidats) publiées par les écoles pour
+# l'année 2026-2027. L'accès d'un étudiant étranger via l'AMCI n'est pas précisé.
+#
+# RÈGLES de transcription : uniquement ce que disent les sources ; séries marocaines
+# (sciences mathématiques, expérimentales…) = liste vide, condition recopiée dans
+# admission_notes ; « non précisé » quand la source ne dit rien.
+# Import : orientai seed-catalog (ou bouton « Importer les YAML » du back-office).
+
+sources:
+- key: ensa-avis-acces-2026-2027
+  title: Accès aux Écoles Nationales des Sciences Appliquées — année universitaire 2026-2027 (avis, en arabe)
+  url: 'https://ensah.ma/files/news/19062026124639486662874289.pdf'
+  publisher: ENSA Al Hoceima (avis commun aux ENSA)
+  consulted_on: 2026-12-05
+- key: ensa-safi-annonce-2026-2027
+  title: Annonce — accès aux ENSA 2026-2027 (pôles d'écoles)
+  url: 'https://ensas.uca.ma/Annonce/DetailsCarousel2/2137'
+  publisher: ENSA Safi (Université Cadi Ayyad)
+  consulted_on: 2026-12-05
+- key: ensam-meknes-site
+  title: ENSAM Meknès — Années Préparatoires Intégrées, admission au cycle ingénieur, inscriptions 2026-2027
+  url: 'https://www.ensam-umi.ac.ma/formations/api-2/'
+  publisher: École Nationale Supérieure d'Arts et Métiers de Meknès (Université Moulay Ismaïl)
+  consulted_on: 2026-12-05
+- key: ensam-casablanca-site
+  title: ENSAM Casablanca — classes préparatoires intégrées et concours d'accès au cycle ingénieur 2026-2027
+  url: 'https://www.ensam-casa.ma/'
+  publisher: École Nationale Supérieure d'Arts et Métiers de Casablanca (Université Hassan II)
+  consulted_on: 2026-12-05
+institutions:
+- slug: ma-ensa
+  name: Écoles Nationales des Sciences Appliquées
+  acronym: ENSA
+  type: public
+  country: Maroc
+  cities: [Agadir, Al Hoceima, Beni Mellal, Berrechid, El Jadida, Fès, Kenitra, Khouribga, Marrakech,
+    Oujda, Safi, Tanger, Tétouan]
+  description: 'Réseau de 13 écoles publiques d''ingénieurs rattachées aux universités. Villes : Agadir,
+    Al Hoceima, Beni Mellal, Berrechid, El Jadida, Fès, Kenitra, Khouribga, Marrakech, Oujda, Safi,
+    Tanger, Tétouan. Quatre pôles (annonce ENSA Safi) : Tanger, Tétouan, Kenitra ; Oujda, Fès, Al Hoceima ; El Jadida,
+    Berrechid, Beni Mellal, Khouribga ; Agadir, Marrakech, Safi. Places 2026-2027 : 4 520 en 1re année,
+    1 160 en 3e et 4e années (5 680 au total). Candidature sur www.cursussup.gov.ma ; les vœux d''écoles
+    dépendent du lieu d''obtention du bac. Un bac étranger obtenu hors du Maroc permet de choisir l''un
+    des quatre pôles. Absentes du répertoire AMCI : accès des étudiants étrangers via l''AMCI non précisé.'
+  source: ensa-avis-acces-2026-2027
+  verified_on: 2026-12-05
+  valid_from: 2026-09-01
+  valid_until: 2027-08-31
+  programs:
+  - name: Diplôme d'ingénieur d'État — accès en 1re année
+    level: ingenieur
+    domain: Sciences de l'ingénieur
+    duration_years: 5
+    access_mode: concours
+    series: []
+    admission_notes: 'Élèves de 2e année du bac en 2025-2026 ou bacheliers 2024-2025, séries sciences
+      mathématiques, sciences expérimentales, sciences et technologies, ou bac professionnel (aéronautique,
+      fabrication mécanique, maintenance industrielle, électrotechnique, maintenance informatique et
+      réseaux, systèmes électroniques et numériques, maintenance des véhicules, constructions métalliques,
+      dessin de bâtiment, chantiers de bâtiment, logistique, énergies renouvelables), ou équivalent.
+      Candidature sur www.cursussup.gov.ma du 19 juin au 10 juillet 2026. Présélection au mérite : bac
+      marocain = 75 % de la moyenne de l''examen national + 25 % de l''examen régional ; bac étranger =
+      moyenne générale du bac (téléverser le bac, la décision d''équivalence et le relevé de notes avant le
+      10 juillet 2026). Résultats de la présélection au plus tard le 16 juillet, écrit national le 22
+      juillet, résultats au plus tard le 25 juillet 2026. 2 années préparatoires puis cycle ingénieur de
+      3 ans.'
+    careers: [Ingénieur d'État]
+  - name: Diplôme d'ingénieur d'État — accès en 3e ou 4e année
+    level: ingenieur
+    domain: Sciences de l'ingénieur
+    duration_years: 3
+    access_mode: concours
+    series: []
+    admission_notes: '3e année (1re année du cycle ingénieur) : lauréats du Concours National Commun
+      (classes préparatoires), ou titulaires d''un DEUG, DEUP, DEUST, DUT, d''une licence, licence en
+      sciences et techniques ou bachelor en technologie, ou d''un diplôme reconnu équivalent accompagné du
+      bac, sur concours. 4e année : bac+3 au minimum, sur concours. Chaque école fixe ses conditions et
+      les publie sur son site ; places limitées.'
+    careers: [Ingénieur d'État]
+- slug: ma-ensam
+  name: Écoles Nationales Supérieures d'Arts et Métiers
+  acronym: ENSAM
+  type: public
+  country: Maroc
+  cities: [Casablanca, Meknès]
+  description: 'Écoles publiques d''ingénieurs. Villes : Meknès (Université Moulay Ismaïl), Casablanca
+    (Université Hassan II). ENSAM Rabat : à confirmer (site non consulté). Formation : 2 années
+    préparatoires intégrées (API) puis cycle ingénieur de 3 ans. Absentes du répertoire AMCI : accès des
+    étudiants étrangers via l''AMCI non précisé.'
+  source: ensam-meknes-site
+  verified_on: 2026-12-05
+  valid_from: 2026-09-01
+  valid_until: 2027-08-31
+  programs:
+  - name: Années Préparatoires Intégrées (API) — ENSAM Meknès
+    level: autre
+    domain: Sciences de l'ingénieur
+    duration_years: 2
+    access_mode: non_precise
+    series: []
+    admission_notes: 'Filière « Mathématiques, Physique et Technologies », 500 places. Séries de bac
+      admises et mode de sélection : non précisés par l''école. Inscription des admis 2026-2027 du 28 au
+      31 juillet 2026 (sauf le 30) après préinscription sur my.umi.ac.ma ; pièces : original du bac et
+      relevé de notes du bac, CNI, acte de naissance, photos.'
+    careers: [Cycle ingénieur ENSAM]
+  - name: Années Préparatoires Intégrées (API) — ENSAM Casablanca
+    level: autre
+    domain: Sciences de l'ingénieur
+    duration_years: 2
+    access_mode: non_precise
+    series: []
+    admission_notes: 'Cycle préparatoire « Mathématiques, Physique et Sciences de l''Ingénieur ». Séries de
+      bac admises, mode de sélection et places : non précisés. Rentrée de l''API 1 2026-2027 le
+      7 septembre 2026 ; inscription non ouverte sur le site (contacter l''école).'
+    careers: [Cycle ingénieur ENSAM]
+    source: ensam-casablanca-site
+  - name: Cycle ingénieur — ENSAM Meknès
+    level: ingenieur
+    domain: Sciences de l'ingénieur
+    duration_years: 3
+    access_mode: concours
+    series: []
+    admission_notes: 'Sans concours : élèves ayant validé les deux années préparatoires de l''école, ou
+      admis au Concours National Commun (environ 25 places). Sur concours : titulaires d''un diplôme
+      universitaire (DUT, DEUG, DEUST, DEUP, BTS, DTS) avec une moyenne ≥ 12, présélection sur les
+      résultats universitaires. 11 filières.'
+    careers: [Ingénieur d'État]
+  - name: Cycle ingénieur — ENSAM Casablanca
+    level: ingenieur
+    domain: Sciences de l'ingénieur
+    duration_years: 3
+    access_mode: concours
+    series: []
+    admission_notes: 'Concours d''accès en 1re année du cycle ingénieur pour les titulaires d''un DEUG,
+      DEUST, DEUP, DUT, BTS ou DTS, le 10 septembre 2026 ; épreuves : communication, mathématiques,
+      sciences de l''ingénieur.'
+    careers: [Ingénieur d'État]
+    source: ensam-casablanca-site
