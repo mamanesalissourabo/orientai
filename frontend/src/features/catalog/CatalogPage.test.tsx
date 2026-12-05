@@ -6,9 +6,10 @@ import { CatalogPage } from './CatalogPage';
 const fetchNextPage = vi.fn();
 const useInstitutions = vi.fn();
 const usePrograms = vi.fn();
+const useCities = vi.fn();
 
 const institution = (slug: string) => ({
-  slug, name: `École ${slug}`, acronym: null, type: 'public', country: 'Niger', region: 'Maradi', city: 'Maradi',
+  slug, name: `École ${slug}`, acronym: null, type: 'public', country: 'Niger', region: 'Maradi', city: 'Maradi', cities: ['Maradi'],
   program_count: 0, freshness: { verified_on: '2026-07-02', stale: false },
 });
 
@@ -24,6 +25,7 @@ vi.mock('@/features/profile/api', () => ({ useStudentProfile: () => ({ data: { s
 vi.mock('./api', () => ({
   useInstitutions: (filters: unknown) => useInstitutions(filters),
   usePrograms: (filters: unknown) => usePrograms(filters),
+  useCities: (country: unknown) => useCities(country),
 }));
 
 describe('CatalogPage', () => {
@@ -31,11 +33,12 @@ describe('CatalogPage', () => {
     vi.clearAllMocks();
     useInstitutions.mockReturnValue(infinite([institution('a'), institution('b')], true));
     usePrograms.mockReturnValue(infinite([], false));
+    useCities.mockReturnValue({ data: ['Agadir', 'Fès', 'Rabat'] });
   });
 
   it('applique les filtres de l’URL et charge la page suivante à la demande', () => {
     render(<MemoryRouter initialEntries={['/catalogue?region=Maradi&statut=public&q=ecole']}><CatalogPage /></MemoryRouter>);
-    expect(useInstitutions).toHaveBeenLastCalledWith({ q: 'ecole', country: undefined, region: 'Maradi', type: 'public', with_programs: undefined });
+    expect(useInstitutions).toHaveBeenLastCalledWith({ q: 'ecole', country: undefined, region: 'Maradi', city: undefined, type: 'public', with_programs: undefined });
     expect(screen.getByText('2+ résultats')).toBeTruthy();
     fireEvent.click(screen.getByText('Voir plus'));
     expect(fetchNextPage).toHaveBeenCalledOnce();
@@ -44,8 +47,19 @@ describe('CatalogPage', () => {
   it('choisir le Maroc retire le filtre de région du Niger', () => {
     render(<MemoryRouter initialEntries={['/catalogue?region=Maradi']}><CatalogPage /></MemoryRouter>);
     fireEvent.change(screen.getByLabelText('Pays'), { target: { value: 'Maroc' } });
-    expect(useInstitutions).toHaveBeenLastCalledWith({ q: undefined, country: 'Maroc', region: undefined, type: undefined, with_programs: undefined });
+    expect(useInstitutions).toHaveBeenLastCalledWith({ q: undefined, country: 'Maroc', region: undefined, city: undefined, type: undefined, with_programs: undefined });
     expect(screen.queryByLabelText('Région du Niger')).toBeNull();
+    expect(useCities).toHaveBeenLastCalledWith('Maroc');
+  });
+
+  it('filtre le Maroc par ville, et oublie la ville en changeant de pays', () => {
+    render(<MemoryRouter initialEntries={['/catalogue?pays=Maroc']}><CatalogPage /></MemoryRouter>);
+    fireEvent.change(screen.getByLabelText('Ville'), { target: { value: 'Fès' } });
+    expect(useInstitutions).toHaveBeenLastCalledWith({ q: undefined, country: 'Maroc', region: undefined, city: 'Fès', type: undefined, with_programs: undefined });
+    fireEvent.change(screen.getByLabelText('Pays'), { target: { value: 'Niger' } });
+    expect(useInstitutions).toHaveBeenLastCalledWith({ q: undefined, country: 'Niger', region: undefined, city: undefined, type: undefined, with_programs: undefined });
+    expect(screen.queryByLabelText('Ville')).toBeNull();
+    expect(screen.getByLabelText('Région du Niger')).toBeTruthy();
   });
 
   it("repart de filtres vides en changeant d'onglet", () => {

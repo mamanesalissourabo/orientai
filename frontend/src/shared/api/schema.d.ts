@@ -399,6 +399,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/catalog/cities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Cities
+         * @description Villes des établissements (filtre « ville » du catalogue).
+         */
+        get: operations["list_cities_api_v1_catalog_cities_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/catalog/institutions/{slug}": {
         parameters: {
             query?: never;
@@ -881,6 +901,11 @@ export interface components {
             region: string | null;
             /** City */
             city: string | null;
+            /**
+             * Cities
+             * @description Villes de la fiche (réseau d'écoles : plusieurs)
+             */
+            cities: string[];
             /** Program Count */
             program_count: number;
             freshness: components["schemas"]["Freshness"];
@@ -911,6 +936,11 @@ export interface components {
             region: string | null;
             /** City */
             city: string | null;
+            /**
+             * Cities
+             * @description Villes de la fiche (réseau d'écoles : plusieurs)
+             */
+            cities: string[];
             /** Program Count */
             program_count: number;
             freshness: components["schemas"]["Freshness"];
@@ -2168,6 +2198,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["InstitutionSummary"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_cities_api_v1_catalog_cities_get: {
+        parameters: {
+            query?: {
+                country?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string[];
                 };
             };
             /** @description Validation Error */

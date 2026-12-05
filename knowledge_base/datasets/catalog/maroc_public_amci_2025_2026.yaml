@@ -26,6 +26,8 @@ institutions:
   acronym: FMPh
   type: public
   country: Maroc
+  cities: [Agadir, Beni Mellal, Casablanca, Errachidia, Fès, Guelmim, Laâyoune, Marrakech, Oujda, Rabat,
+    Tanger]
   description: 'Établissements publics (répertoire indicatif AMCI 2025-2026 : conditions d''accès des
     étudiants étrangers). Villes : Agadir, Beni Mellal, Casablanca, Errachidia, Fès, Guelmim, Marrakech,
     Oujda, Rabat, Laâyoune, Tanger.'
@@ -58,6 +60,7 @@ institutions:
   acronym: FMD
   type: public
   country: Maroc
+  cities: [Casablanca, Rabat]
   description: 'Établissements publics (répertoire indicatif AMCI 2025-2026 : conditions d''accès des
     étudiants étrangers). Villes : Casablanca, Rabat.'
   source: amci-repertoire-2025-2026
@@ -79,6 +82,7 @@ institutions:
   acronym: FS
   type: public
   country: Maroc
+  cities: [Agadir, Casablanca, El Jadida, Fès, Kenitra, Marrakech, Meknès, Oujda, Rabat, Tétouan]
   description: 'Établissements publics (répertoire indicatif AMCI 2025-2026 : conditions d''accès des
     étudiants étrangers). Villes : Agadir, Casablanca, El Jadida, Fès, Kenitra, Marrakech, Meknès, Oujda,
     Rabat, Tétouan.'
@@ -140,6 +144,7 @@ institutions:
   acronym: FST
   type: public
   country: Maroc
+  cities: [Al Hoceima, Beni Mellal, Errachidia, Fès, Marrakech, Mohammedia, Settat, Tanger]
   description: 'Établissements publics (répertoire indicatif AMCI 2025-2026 : conditions d''accès des
     étudiants étrangers). Villes : Al Hoceima, Beni Mellal, Errachidia, Fès, Marrakech, Mohammedia, Settat,
     Tanger.'
@@ -189,6 +194,8 @@ institutions:
   acronym: FSJES
   type: public
   country: Maroc
+  cities: [Agadir, Casablanca, El Jadida, Fès, Marrakech, Meknès, Mohammedia, Oujda, Rabat, Salé, Tanger,
+    Tétouan]
   description: 'Établissements publics (répertoire indicatif AMCI 2025-2026 : conditions d''accès des
     étudiants étrangers). Villes : Agadir, Casablanca, El Jadida, Fès, Marrakech, Meknès, Mohammedia,
     Oujda, Rabat, Salé, Tanger, Tétouan.'
@@ -238,6 +245,7 @@ institutions:
   acronym: FSJP
   type: public
   country: Maroc
+  cities: [Kenitra, Settat]
   description: 'Établissements publics (répertoire indicatif AMCI 2025-2026 : conditions d''accès des
     étudiants étrangers). Villes : Kenitra, Settat.'
   source: amci-repertoire-2025-2026
@@ -286,6 +294,7 @@ institutions:
   acronym: FEG
   type: public
   country: Maroc
+  cities: [Beni Mellal, Guelmim, Kenitra, Settat]
   description: 'Établissements publics (répertoire indicatif AMCI 2025-2026 : conditions d''accès des
     étudiants étrangers). Villes : Beni Mellal, Settat, Kenitra, Guelmim.'
   source: amci-repertoire-2025-2026
@@ -334,6 +343,8 @@ institutions:
   acronym: FLSH
   type: public
   country: Maroc
+  cities: [Agadir, Beni Mellal, Casablanca, El Jadida, Fès, Marrakech, Meknès, Mohammedia, Oujda, Rabat,
+    Tétouan]
   description: 'Établissements publics (répertoire indicatif AMCI 2025-2026 : conditions d''accès des
     étudiants étrangers). Villes : Agadir, Beni Mellal, Casablanca, El Jadida, Fès, Marrakech, Meknès,
     Mohammedia, Oujda, Rabat, Tétouan.'
@@ -455,6 +466,7 @@ institutions:
   acronym: FLAL
   type: public
   country: Maroc
+  cities: [Agadir, Kenitra]
   description: 'Établissements publics (répertoire indicatif AMCI 2025-2026 : conditions d''accès des
     étudiants étrangers). Villes : Kenitra, Aït Melloul (Agadir).'
   source: amci-repertoire-2025-2026
@@ -576,6 +588,7 @@ institutions:
   type: public
   country: Maroc
   city: Kenitra
+  cities: [Kenitra]
   description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
     étrangers). Ville : Kenitra.'
   source: amci-repertoire-2025-2026
@@ -697,6 +710,7 @@ institutions:
   type: public
   country: Maroc
   city: Settat
+  cities: [Settat]
   description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
     étrangers). Ville : Settat.'
   source: amci-repertoire-2025-2026
@@ -818,6 +832,7 @@ institutions:
   type: public
   country: Maroc
   city: Marrakech
+  cities: [Marrakech]
   description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
     étrangers). Ville : Marrakech.'
   source: amci-repertoire-2025-2026
@@ -838,6 +853,7 @@ institutions:
   acronym: F.Ch
   type: public
   country: Maroc
+  cities: [Agadir, Fès]
   description: 'Établissements publics (répertoire indicatif AMCI 2025-2026 : conditions d''accès des
     étudiants étrangers). Villes : Agadir, Fès.'
   source: amci-repertoire-2025-2026
@@ -859,6 +875,7 @@ institutions:
   type: public
   country: Maroc
   city: Tétouan
+  cities: [Tétouan]
   description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
     étrangers). Ville : Tétouan.'
   source: amci-repertoire-2025-2026
@@ -879,6 +896,9 @@ institutions:
   acronym: CPGE
   type: public
   country: Maroc
+  cities: [Agadir, Beni Mellal, Casablanca, Dakhla, El Jadida, Errachidia, Fès, Guelmim, Kenitra, Khouribga,
+    Laâyoune, Marrakech, Meknès, Mohammedia, Nador, Ouarzazate, Oujda, Rabat, Safi, Salé, Settat, Tanger,
+    Taza, Tétouan]
   description: 'Établissements publics (répertoire indicatif AMCI 2025-2026 : conditions d''accès des
     étudiants étrangers). Villes : Tanger, Tétouan, Oujda, Nador, Fès, Meknès, Taza, Rabat, Salé, Kenitra,
     Beni Mellal, Khouribga, Casablanca, Mohammedia, El Jadida, Settat, Marrakech, Safi, Errachidia, Ouarzazate,
@@ -938,6 +958,7 @@ institutions:
   type: public
   country: Maroc
   city: Meknès
+  cities: [Meknès]
   description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
     étrangers). Ville : Meknès.'
   source: amci-repertoire-2025-2026
@@ -963,6 +984,7 @@ institutions:
   acronym: ENAr
   type: public
   country: Maroc
+  cities: [Agadir, Fès, Marrakech, Oujda, Rabat, Tétouan]
   description: 'Établissements publics (répertoire indicatif AMCI 2025-2026 : conditions d''accès des
     étudiants étrangers). Villes : Rabat, Fès, Marrakech, Agadir, Oujda, Tétouan.'
   source: amci-repertoire-2025-2026
@@ -985,6 +1007,8 @@ institutions:
   acronym: ENCG
   type: public
   country: Maroc
+  cities: [Agadir, Beni Mellal, Casablanca, Dakhla, El Jadida, Fès, Kenitra, Marrakech, Meknès, Oujda,
+    Settat, Tanger]
   description: 'Établissements publics (répertoire indicatif AMCI 2025-2026 : conditions d''accès des
     étudiants étrangers). Villes : Tanger, Settat, Agadir, Oujda, Marrakech, Kenitra, El Jadida, Fès,
     Casablanca, Dakhla, Beni Mellal, Meknès.'
@@ -1011,6 +1035,7 @@ institutions:
   type: public
   country: Maroc
   city: Mohammedia
+  cities: [Mohammedia]
   description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
     étrangers). Ville : Mohammedia.'
   source: amci-repertoire-2025-2026
@@ -1051,6 +1076,7 @@ institutions:
   type: public
   country: Maroc
   city: Rabat
+  cities: [Rabat]
   description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
     étrangers). Ville : Rabat.'
   source: amci-repertoire-2025-2026
@@ -1075,6 +1101,7 @@ institutions:
   type: public
   country: Maroc
   city: Tanger
+  cities: [Tanger]
   description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
     étrangers). Ville : Tanger.'
   source: amci-repertoire-2025-2026
@@ -1097,6 +1124,8 @@ institutions:
   acronym: EST
   type: public
   country: Maroc
+  cities: [Agadir, Beni Mellal, Casablanca, Dakhla, Essaouira, Fqih Ben Salah, Fès, Guelmim, Kalaa Seraghna,
+    Kenitra, Khénifra, Laâyoune, Meknès, Nador, Oujda, Safi, Salé, Sidi Bennour]
   description: 'Établissements publics (répertoire indicatif AMCI 2025-2026 : conditions d''accès des
     étudiants étrangers). Villes : Agadir, Beni Mellal, Casablanca, Dakhla, Essaouira, Fès, Meknès, Oujda,
     Safi, Salé, Kenitra, Khénifra, Laâyoune, Guelmim, Nador, Sidi Bennour, Kalaa Seraghna, Fqih Ben Salah.'
@@ -1128,6 +1157,7 @@ institutions:
   type: public
   country: Maroc
   city: Rabat
+  cities: [Rabat]
   description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
     étrangers). Ville : Rabat.'
   source: amci-repertoire-2025-2026
@@ -1150,6 +1180,7 @@ institutions:
   type: public
   country: Maroc
   city: Rabat
+  cities: [Rabat]
   description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
     étrangers). Ville : Rabat.'
   source: amci-repertoire-2025-2026
@@ -1183,6 +1214,7 @@ institutions:
   type: public
   country: Maroc
   city: Agadir
+  cities: [Agadir]
   description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
     étrangers). Ville : Agadir.'
   source: amci-repertoire-2025-2026
@@ -1222,6 +1254,9 @@ institutions:
   acronym: ISPITS
   type: public
   country: Maroc
+  cities: [Agadir, Al Hoceima, Beni Mellal, Casablanca, Dakhla, Errachidia, Essaouira, Fès, Guelmim, Kenitra,
+    Khénifra, Laâyoune, Marrakech, Meknès, Nador, Ouarzazate, Oujda, Rabat, Safi, Settat, Tanger, Taza,
+    Tiznit, Tétouan]
   description: 'Établissements publics (répertoire indicatif AMCI 2025-2026 : conditions d''accès des
     étudiants étrangers). Villes : Rabat, Fès, Beni Mellal, Agadir, Al Hoceima, Casablanca, Oujda, Marrakech,
     Tétouan, Meknès, Kenitra, Tanger, Taza, Settat, Safi, Essaouira, Laâyoune, Dakhla, Errachidia, Guelmim,
@@ -1260,6 +1295,7 @@ institutions:
   acronym: ISTP
   type: public
   country: Maroc
+  cities: [Agadir, Fès, Marrakech, Oujda]
   description: 'Établissements publics (répertoire indicatif AMCI 2025-2026 : conditions d''accès des
     étudiants étrangers). Villes : Agadir, Fès, Marrakech, Oujda.'
   source: amci-repertoire-2025-2026
@@ -1297,6 +1333,7 @@ institutions:
   acronym: IM
   type: public
   country: Maroc
+  cities: [Marrakech, Touissit]
   description: 'Établissements publics (répertoire indicatif AMCI 2025-2026 : conditions d''accès des
     étudiants étrangers). Villes : Marrakech, Touissit.'
   source: amci-repertoire-2025-2026
@@ -1364,6 +1401,7 @@ institutions:
   type: public
   country: Maroc
   city: Tanger
+  cities: [Tanger]
   description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
     étrangers). Ville : Tanger.'
   source: amci-repertoire-2025-2026
@@ -1395,6 +1433,7 @@ institutions:
   type: public
   country: Maroc
   city: Rabat
+  cities: [Rabat]
   description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
     étrangers). Ville : Rabat.'
   source: amci-repertoire-2025-2026
@@ -1420,6 +1459,7 @@ institutions:
   type: public
   country: Maroc
   city: Tétouan
+  cities: [Tétouan]
   description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
     étrangers). Ville : Tétouan.'
   source: amci-repertoire-2025-2026
@@ -1457,6 +1497,7 @@ institutions:
   type: public
   country: Maroc
   city: Rabat
+  cities: [Rabat]
   description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
     étrangers). Ville : Rabat.'
   source: amci-repertoire-2025-2026
@@ -1480,6 +1521,7 @@ institutions:
   type: public
   country: Maroc
   city: Salé
+  cities: [Salé]
   description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
     étrangers). Ville : Salé.'
   source: amci-repertoire-2025-2026
@@ -1517,6 +1559,7 @@ institutions:
   type: public
   country: Maroc
   city: Rabat
+  cities: [Rabat]
   description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
     étrangers). Ville : Rabat.'
   source: amci-repertoire-2025-2026
@@ -1539,6 +1582,7 @@ institutions:
   type: public
   country: Maroc
   city: Rabat
+  cities: [Rabat]
   description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
     étrangers). Ville : Rabat.'
   source: amci-repertoire-2025-2026
@@ -1582,6 +1626,7 @@ institutions:
   type: public
   country: Maroc
   city: Tanger
+  cities: [Tanger]
   description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
     étrangers). Ville : Tanger. L''institut propose aussi des licences professionnelles (1 an, après un
     BTS, DTS ou DUT du domaine) et un cycle supérieur (2 ans, après le cycle normal).'
@@ -1614,6 +1659,7 @@ institutions:
   type: public
   country: Maroc
   city: Agadir
+  cities: [Agadir]
   description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
     étrangers). Ville : Agadir.'
   source: amci-repertoire-2025-2026
@@ -1650,6 +1696,7 @@ institutions:
   acronym: ISAT
   type: public
   country: Maroc
+  cities: [Agadir, Fès, Marrakech, Meknès, Ouarzazate]
   description: 'Établissements publics (répertoire indicatif AMCI 2025-2026 : conditions d''accès des
     étudiants étrangers). Villes : Agadir, Meknès, Fès, Marrakech, Ouarzazate.'
   source: amci-repertoire-2025-2026
@@ -1723,6 +1770,7 @@ institutions:
   type: public
   country: Maroc
   city: Mohammedia
+  cities: [Mohammedia]
   description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
     étrangers). Ville : Mohammedia.'
   source: amci-repertoire-2025-2026
@@ -1760,6 +1808,7 @@ institutions:
   type: public
   country: Maroc
   city: Kenitra (Fouarat)
+  cities: [Kenitra]
   description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
     étrangers). Ville : Kenitra (Fouarat).'
   source: amci-repertoire-2025-2026
@@ -1781,6 +1830,7 @@ institutions:
   type: public
   country: Maroc
   city: Salé
+  cities: [Salé]
   description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
     étrangers). Ville : Salé.'
   source: amci-repertoire-2025-2026
@@ -1803,6 +1853,7 @@ institutions:
   type: public
   country: Maroc
   city: Meknès
+  cities: [Meknès]
   description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
     étrangers). Ville : Meknès.'
   source: amci-repertoire-2025-2026
@@ -1832,6 +1883,7 @@ institutions:
   type: public
   country: Maroc
   city: Meknès
+  cities: [Meknès]
   description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
     étrangers). Ville : Meknès.'
   source: amci-repertoire-2025-2026
@@ -1853,6 +1905,7 @@ institutions:
   type: public
   country: Maroc
   city: Marrakech
+  cities: [Marrakech]
   description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
     étrangers). Ville : Marrakech.'
   source: amci-repertoire-2025-2026
@@ -1874,6 +1927,7 @@ institutions:
   type: public
   country: Maroc
   city: Salé (Bouknadel)
+  cities: [Salé]
   description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
     étrangers). Ville : Salé (Bouknadel).'
   source: amci-repertoire-2025-2026

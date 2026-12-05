@@ -1,6 +1,6 @@
 import { todayIso } from '@/shared/format';
 
-import { serieMatch } from './labels';
+import { cityLabel, serieMatch, typeBadge } from './labels';
 
 describe('serieMatch', () => {
   it('reconnaît une série listée, y compris par sa lettre', () => {
@@ -21,4 +21,21 @@ describe('serieMatch', () => {
 
 it('donne la date du jour en heure locale', () => {
   expect(todayIso(new Date(2026, 0, 5, 23, 30))).toBe('2026-01-05');
+});
+
+describe('cityLabel', () => {
+  it('affiche la ville, ou les premières villes du réseau suivies de +N', () => {
+    expect(cityLabel({ city: 'Niamey', cities: ['Niamey'] })).toBe('Niamey');
+    expect(cityLabel({ city: null, cities: ['Agadir', 'Fès'] })).toBe('Agadir, Fès');
+    expect(cityLabel({ city: null, cities: ['A', 'B', 'C', 'D', 'E'] })).toBe('A, B, C +2');
+    expect(cityLabel({ city: null, cities: ['A', 'B', 'C', 'D'] }, Infinity)).toBe('A, B, C, D');
+    expect(cityLabel({ city: null, cities: [] })).toBeNull();
+  });
+});
+
+describe('typeBadge', () => {
+  it('colore le public et le privé différemment', () => {
+    expect(typeBadge('public')).not.toBe(typeBadge('prive'));
+    expect(typeBadge('prive')).not.toBe('badge-light');
+  });
 });

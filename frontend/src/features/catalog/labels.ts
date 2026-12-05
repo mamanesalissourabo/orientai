@@ -23,6 +23,19 @@ export const INSTITUTION_TYPES: { value: InstitutionType; label: string }[] = [
   { value: 'prive', label: 'Privé' },
 ];
 export const typeLabel = (type: InstitutionType) => INSTITUTION_TYPES.find((t) => t.value === type)?.label ?? type;
+/** Pastille colorée du statut : bleu pour le public, violet pour le privé. */
+export const typeBadge = (type: InstitutionType) => (type === 'public' ? 'badge-light-primary' : 'badge-light-info');
+
+/**
+ * Ville(s) d'une fiche : sa ville, ou les premières villes du réseau d'écoles suivies de « +N ».
+ * Sans limite (max = Infinity), toutes les villes.
+ */
+export function cityLabel(i: { city?: string | null; cities: string[] }, max = 3): string | null {
+  if (i.city) return i.city;
+  if (i.cities.length === 0) return null;
+  const shown = i.cities.slice(0, max).join(', ');
+  return i.cities.length > max ? `${shown} +${i.cities.length - max}` : shown;
+}
 
 // Pays couverts par le catalogue.
 export const COUNTRIES = ['Niger', 'Maroc'];

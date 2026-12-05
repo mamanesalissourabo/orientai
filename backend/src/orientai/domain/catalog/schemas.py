@@ -49,6 +49,7 @@ class InstitutionSummary(BaseModel):
     country: str
     region: str | None
     city: str | None
+    cities: list[str] = Field(description="Villes de la fiche (réseau d'écoles : plusieurs)")
     program_count: int
     freshness: Freshness
 
@@ -101,6 +102,7 @@ class InstitutionEntry(BaseModel):
     country: str
     region: str | None = None
     city: str | None = None
+    cities: list[str] = []  # par défaut : [city]
     website: HttpUrl | None = None
     description: str | None = None
     source: Slug

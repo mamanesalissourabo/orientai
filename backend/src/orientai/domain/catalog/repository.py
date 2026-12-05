@@ -1,5 +1,7 @@
 """Requêtes du catalogue (filtres portables PostgreSQL / SQLite)."""
 
+import json
+import unicodedata
 from dataclasses import dataclass
 
 from sqlalchemy import Select, String, cast, exists, func, or_, select
@@ -28,10 +30,26 @@ def _series_contains(serie: str):  # type: ignore[no-untyped-def]
     return cast(Program.series, String).like(f'%"{serie}"%')
 
 
+def _list_contains(column, value: str):  # type: ignore[no-untyped-def]
+    # Liste JSON comparée sous forme de texte, accents échappés (« F\u00e8s », écrit par
+    # SQLAlchemy) ou non (« Fès », écrit par SQL) ; '"Fès"' ne correspond pas à "Fès-Saïss".
+    text = func.lower(cast(column, String))
+    forms = {json.dumps(value).lower(), json.dumps(value, ensure_ascii=False).lower()}
+    return or_(*(text.like(f"%{_escape_like(form)}%", escape="\\") for form in forms))
+
+
+def _escape_like(term: str) -> str:
+    return term.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
+
+def _sort_key(name: str) -> str:
+    # Ordre alphabétique sans accents : « Fès » entre « El Jadida » et « Guelmim ».
+    return unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
+
+
 def _search(term: str, *columns):  # type: ignore[no-untyped-def]
     # Les jokers SQL saisis par l'utilisateur (% et _) sont cherchés littéralement.
-    escaped = term.strip().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
-    pattern = f"%{escaped}%"
+    pattern = f"%{_escape_like(term.strip())}%"
     return or_(*(column.ilike(pattern, escape="\\") for column in columns))
 
 
@@ -62,7 +80,12 @@ class CatalogRepository:
         if region:
             query = query.where(func.lower(Institution.region) == region.lower())
         if city:
-            query = query.where(func.lower(Institution.city) == city.lower())
+            query = query.where(
+                or_(
+                    func.lower(Institution.city) == city.lower(),
+                    _list_contains(Institution.cities, city),
+                )
+            )
         if type_:
             query = query.where(Institution.type == type_)
         if q:
@@ -88,6 +111,14 @@ class CatalogRepository:
             .offset(page.offset)
         )
         return list(await self._session.scalars(query))
+
+    async def list_cities(self, country: str | None = None) -> list[str]:
+        """Villes distinctes des fiches (filtre du catalogue)."""
+        query = select(Institution.cities)
+        if country:
+            query = query.where(func.lower(Institution.country) == country.lower())
+        names = {city for cities in await self._session.scalars(query) for city in cities or []}
+        return sorted(names, key=_sort_key)
 
     async def get_institution(self, slug: str) -> Institution | None:
         return await self._session.scalar(select(Institution).where(Institution.slug == slug))

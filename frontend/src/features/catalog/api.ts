@@ -9,7 +9,7 @@ export type InstitutionType = Schemas['InstitutionType'];
 export type AccessMode = Schemas['AccessMode'];
 export type ProgramLevel = Schemas['ProgramLevel'];
 
-export type InstitutionFilters = { q?: string; country?: string; region?: string; type?: InstitutionType; with_programs?: boolean };
+export type InstitutionFilters = { q?: string; country?: string; region?: string; city?: string; type?: InstitutionType; with_programs?: boolean };
 export type ProgramFilters = { q?: string; country?: string; level?: ProgramLevel };
 
 export const PAGE_SIZE = 30;
@@ -18,6 +18,7 @@ export const catalogKeys = {
   institutions: (filters: InstitutionFilters) => ['catalog', 'institutions', filters] as const,
   institution: (slug: string) => ['catalog', 'institution', slug] as const,
   programs: (filters: ProgramFilters) => ['catalog', 'programs', filters] as const,
+  cities: (country: string) => ['catalog', 'cities', country] as const,
 };
 
 // Page suivante tant que la dernière était pleine.
@@ -30,6 +31,16 @@ export function useInstitutions(filters: InstitutionFilters) {
       unwrap(api.GET('/api/v1/catalog/institutions', { params: { query: { ...filters, limit: PAGE_SIZE, offset: pageParam } } })),
     initialPageParam: 0,
     getNextPageParam: nextOffset,
+  });
+}
+
+/** Villes des établissements d'un pays (filtre « ville »). */
+export function useCities(country: string | undefined) {
+  return useQuery({
+    queryKey: catalogKeys.cities(country ?? ''),
+    queryFn: () => unwrap(api.GET('/api/v1/catalog/cities', { params: { query: { country } } })),
+    enabled: !!country,
+    staleTime: Infinity,
   });
 }
 

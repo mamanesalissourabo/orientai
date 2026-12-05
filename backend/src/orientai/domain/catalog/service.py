@@ -129,6 +129,7 @@ class CatalogService:
             country=institution.country,
             region=institution.region,
             city=institution.city,
+            cities=list(institution.cities or []),
             program_count=len(institution.programs),
             freshness=self._freshness(institution.verified_on),
         )
@@ -166,6 +167,9 @@ class CatalogService:
             with_programs=with_programs,
             page=page,
         )
+
+    async def list_cities(self, country: str | None = None) -> list[str]:
+        return await self._repo.list_cities(country)
 
     async def search_programs(
         self,
@@ -205,6 +209,7 @@ class CatalogService:
             institution.country = entry.country
             institution.region = entry.region
             institution.city = entry.city
+            institution.cities = list(entry.cities) or ([entry.city] if entry.city else [])
             institution.website = str(entry.website) if entry.website else None
             institution.description = entry.description
             institution.source = sources[entry.source]

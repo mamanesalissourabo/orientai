@@ -2,7 +2,7 @@ import { BookOpen, Building2, Clock, DoorOpen, MapPin } from 'lucide-react';
 import { Link } from 'react-router';
 
 import type { InstitutionSummary, Program } from './api';
-import { ACCESS_MODES, LEVELS, serieMatch, typeLabel } from './labels';
+import { ACCESS_MODES, cityLabel, LEVELS, serieMatch, typeBadge, typeLabel } from './labels';
 
 /** Série du bachelier face aux séries admises (affiché seulement si on peut conclure). */
 export function SerieBadge({ admitted, serie }: { admitted: string[]; serie: string | null | undefined }) {
@@ -17,11 +17,12 @@ export function SerieBadge({ admitted, serie }: { admitted: string[]; serie: str
 
 export function InstitutionCard({ institution: i }: { institution: InstitutionSummary }) {
   // Le pays n'est rappelé que hors du Niger (pays de l'élève).
-  const place = [i.city, i.region && i.region !== i.city ? i.region : null, i.country !== 'Niger' || !i.city ? i.country : null].filter(Boolean).join(', ');
+  const city = cityLabel(i);
+  const place = [city, i.region && i.region !== i.city ? i.region : null, i.country !== 'Niger' || !city ? i.country : null].filter(Boolean).join(', ');
   return (
     <Link to={`/catalogue/${i.slug}`} className="kt-opp-card h-100 d-flex flex-column text-reset">
       <div className="d-flex flex-wrap gap-2 mb-2">
-        <span className={`badge fs-8 ${i.type === 'public' ? 'badge-light-primary' : 'badge-light'}`}>{typeLabel(i.type)}</span>
+        <span className={`badge fs-8 ${typeBadge(i.type)}`}>{typeLabel(i.type)}</span>
         {i.program_count > 0 && (
           <span className="badge badge-light-success fs-8">
             {i.program_count} formation{i.program_count > 1 ? 's' : ''} détaillée{i.program_count > 1 ? 's' : ''}

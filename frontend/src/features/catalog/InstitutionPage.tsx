@@ -9,18 +9,18 @@ import { Loading, LoadError, PageShell } from '@/shared/ui/Page';
 
 import { useInstitution, type InstitutionDetail } from './api';
 import { ProgramCard } from './components';
-import { typeLabel } from './labels';
+import { cityLabel, typeBadge, typeLabel } from './labels';
 
 function Detail({ i, serie }: { i: InstitutionDetail; serie?: string | null }) {
   const navigate = useNavigate();
-  const place = [i.city, i.region && i.region !== i.city ? i.region : null, i.country].filter(Boolean).join(', ');
+  const place = [cityLabel(i, Infinity), i.region && i.region !== i.city ? i.region : null, i.country].filter(Boolean).join(', ');
   const expired = i.valid_until !== null && i.valid_until < todayIso();
   const ask = () => navigate('/chat', { state: { prompt: `Que me conseilles-tu de savoir sur ${i.acronym ?? i.name} avant de m'y inscrire ?` } });
 
   return (
     <>
       <div className="d-flex flex-wrap gap-2 mb-3">
-        <span className={`badge fs-7 ${i.type === 'public' ? 'badge-light-primary' : 'badge-light'}`}>Établissement {typeLabel(i.type).toLowerCase()}</span>
+        <span className={`badge fs-7 ${typeBadge(i.type)}`}>Établissement {typeLabel(i.type).toLowerCase()}</span>
       </div>
       <div className="d-inline-flex align-items-center gap-1 text-gray-700 fs-6 mb-6">
         <MapPin size={16} /> {place}

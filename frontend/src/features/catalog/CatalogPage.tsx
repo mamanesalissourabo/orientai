@@ -9,7 +9,7 @@ import { Loading, LoadError, PageShell } from '@/shared/ui/Page';
 import { SearchInput } from '@/shared/ui/SearchInput';
 import { Spinner } from '@/shared/ui/Spinner';
 
-import { useInstitutions, usePrograms, type InstitutionType, type ProgramLevel } from './api';
+import { useCities, useInstitutions, usePrograms, type InstitutionType, type ProgramLevel } from './api';
 import { InstitutionCard, ProgramCard } from './components';
 import { COUNTRIES, INSTITUTION_TYPES, LEVELS, REGIONS } from './labels';
 
@@ -57,13 +57,15 @@ function Institutions() {
   const { text, setText, value: q } = useUrlSearch();
   const country = params.get('pays') ?? undefined;
   const region = params.get('region') ?? undefined;
+  const city = params.get('ville') ?? undefined;
   const type = (params.get('statut') as InstitutionType | null) ?? undefined;
   const documented = params.get('detail') === '1';
-  const query = useInstitutions({ q, country, region, type, with_programs: documented || undefined });
-  // Les régions proposées sont celles du Niger : choisir un autre pays les retire.
+  const query = useInstitutions({ q, country, region, city, type, with_programs: documented || undefined });
+  // Niger : filtre par région ; autres pays : par ville (villes du pays choisi).
   const showRegions = !country || country === 'Niger';
+  const cities = useCities(showRegions ? undefined : country);
   const changeCountry = (value: string | null) =>
-    setParam(value && value !== 'Niger' ? { pays: value, region: null } : { pays: value });
+    setParam(value && value !== 'Niger' ? { pays: value, region: null, ville: null } : { pays: value, ville: null });
 
   return (
     <>
@@ -74,6 +76,13 @@ function Institutions() {
           <select className="form-select form-select-solid w-md-200px" aria-label="Région du Niger" value={region ?? ''} onChange={(e) => setParam('region', e.target.value || null)}>
             <option value="">{country ? 'Toutes les régions' : 'Régions du Niger'}</option>
             {REGIONS.map((r) => <option key={r} value={r}>{r}</option>)}
+          </select>
+        )}
+        {!showRegions && (
+          <select className="form-select form-select-solid w-md-200px" aria-label="Ville" value={city ?? ''} onChange={(e) => setParam('ville', e.target.value || null)}>
+            <option value="">Toutes les villes</option>
+            {/* La ville de l'URL reste proposée même avant le chargement de la liste. */}
+            {[...new Set([...(city ? [city] : []), ...(cities.data ?? [])])].map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
         )}
       </div>

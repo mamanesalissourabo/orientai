@@ -1167,6 +1167,66 @@
     }
    }
   },
+  "/api/v1/catalog/cities": {
+   "get": {
+    "tags": [
+     "catalog"
+    ],
+    "summary": "List Cities",
+    "description": "Villes des établissements (filtre « ville » du catalogue).",
+    "operationId": "list_cities_api_v1_catalog_cities_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "country",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "maxLength": 100
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Country"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "title": "Response List Cities Api V1 Catalog Cities Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/v1/catalog/institutions/{slug}": {
    "get": {
     "tags": [
@@ -2604,6 +2664,14 @@
       ],
       "title": "City"
      },
+     "cities": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Cities",
+      "description": "Villes de la fiche (réseau d'écoles : plusieurs)"
+     },
      "program_count": {
       "type": "integer",
       "title": "Program Count"
@@ -2677,6 +2745,7 @@
      "country",
      "region",
      "city",
+     "cities",
      "program_count",
      "freshness",
      "website",
@@ -2738,6 +2807,14 @@
       ],
       "title": "City"
      },
+     "cities": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Cities",
+      "description": "Villes de la fiche (réseau d'écoles : plusieurs)"
+     },
      "program_count": {
       "type": "integer",
       "title": "Program Count"
@@ -2755,6 +2832,7 @@
      "country",
      "region",
      "city",
+     "cities",
      "program_count",
      "freshness"
     ],

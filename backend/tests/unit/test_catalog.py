@@ -65,6 +65,7 @@ DATASET = {
             "type": "public",
             "country": "Maroc",
             "description": "Villes : Tanger, Settat, Agadir.",
+            "cities": ["Tanger", "Settat", "Agadir", "Fès"],
             "source": "src-a",
             "verified_on": RECENT,
         },
@@ -114,10 +115,16 @@ def test_real_dataset_is_valid_and_sourced() -> None:
     }
     # Annuaire MESRI 2024-2025 : 216 établissements, dont 5 détaillés dans niger.yaml.
     assert len(by_country["Niger"]) == 219
-    # Maroc : 46 types d'établissements publics (AMCI), 12 universités, 123 établissements privés.
-    assert len(by_country["Maroc"]) == 181
-    public = [i for i in by_country["Maroc"] if i.type == "public"]
-    assert len(public) == 46 and all(i.source == "amci-repertoire-2025-2026" for i in public)
+    # Maroc : 46 types d'établissements publics (AMCI), ENSA et ENSAM, 12 universités et
+    # 123 établissements privés.
+    assert len(by_country["Maroc"]) == 183
+    public = [i for i in by_country["Maroc"] if i.source == "amci-repertoire-2025-2026"]
+    assert len(public) == 46 and all(i.type == "public" for i in public)
+    ensa = next(i for i in by_country["Maroc"] if i.slug == "ma-ensa")
+    assert len(ensa.cities) == 13 and ensa.valid_until == date(2027, 8, 31)
+    # Fiche multi-villes : villes propres (sans précision entre parenthèses) pour le filtre.
+    flal = next(i for i in public if i.slug == "ma-flal")
+    assert flal.city is None and flal.cities == ["Agadir", "Kenitra"]
     assert all(i.programs and i.valid_until == date(2026, 8, 31) for i in public)
     medecine = next(p for i in public if i.slug == "ma-fmph" for p in i.programs)
     assert medecine.duration_years == 7 and medecine.series == ["C", "D"]
@@ -201,6 +208,31 @@ async def test_search_by_city_includes_grouped_institutions(
     assert [i["slug"] for i in await _get(client, auth, "institutions", q="maradi")] == [
         "institut-gestion"
     ]
+
+
+@pytest.mark.usefixtures("catalog")
+async def test_city_filter_matches_grouped_institutions(
+    client: AsyncClient, auth: dict[str, str]
+) -> None:
+    assert [i["slug"] for i in await _get(client, auth, "institutions", city="Agadir")] == [
+        "ma-encg"
+    ]
+    # Ville accentuée, casse ignorée ; « Fès » ne correspond pas à une ville qui la contient.
+    found = await _get(client, auth, "institutions", city="fès")
+    assert [i["slug"] for i in found] == ["ma-encg"]
+    assert found[0]["cities"] == ["Tanger", "Settat", "Agadir", "Fès"]
+    assert await _get(client, auth, "institutions", city="Fè") == []
+
+
+@pytest.mark.usefixtures("catalog")
+async def test_list_cities_by_country(client: AsyncClient, auth: dict[str, str]) -> None:
+    assert await _get(client, auth, "cities", country="Maroc") == [
+        "Agadir",
+        "Fès",
+        "Settat",
+        "Tanger",
+    ]
+    assert "Niamey" in await _get(client, auth, "cities")
 
 
 @pytest.mark.usefixtures("catalog")

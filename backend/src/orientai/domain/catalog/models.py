@@ -69,6 +69,8 @@ class Institution(TimestampMixin, Base):
     country: Mapped[str] = mapped_column(String(80), index=True)
     region: Mapped[str | None] = mapped_column(String(80), default=None, index=True)
     city: Mapped[str | None] = mapped_column(String(80), default=None)
+    # Toutes les villes de la fiche (réseau d'écoles : plusieurs) ; sert au filtre par ville.
+    cities: Mapped[list[str]] = mapped_column(JSON, default=list)
     website: Mapped[str | None] = mapped_column(String(255), default=None)
     description: Mapped[str | None] = mapped_column(Text, default=None)
     source_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("sources.id"))
