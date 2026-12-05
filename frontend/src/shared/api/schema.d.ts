@@ -123,6 +123,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/users/me/preferences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Preferences */
+        patch: operations["update_preferences_api_v1_users_me_preferences_patch"];
+        trace?: never;
+    };
     "/api/v1/profiles/me/student": {
         parameters: {
             query?: never;
@@ -981,6 +998,11 @@ export interface components {
         ParentProfileUpdate: {
             lien?: components["schemas"]["LienParental"] | null;
         };
+        /** PreferencesUpdate */
+        PreferencesUpdate: {
+            /** Email Notifications */
+            email_notifications?: boolean | null;
+        };
         /**
          * ProgramLevel
          * @enum {string}
@@ -1188,6 +1210,8 @@ export interface components {
             full_name: string;
             /** Roles */
             roles: components["schemas"]["Role"][];
+            /** Email Notifications */
+            email_notifications: boolean;
             /**
              * Created At
              * Format: date-time
@@ -1376,6 +1400,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["UserRead"];
+                };
+            };
+        };
+    };
+    update_preferences_api_v1_users_me_preferences_patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PreferencesUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

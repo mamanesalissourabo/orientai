@@ -7,6 +7,7 @@ import { Loading, LoadError, PageShell } from '@/shared/ui/Page';
 import { Spinner } from '@/shared/ui/Spinner';
 import { useToast } from '@/shared/ui/Toasts';
 
+import { EmailPreference } from './EmailPreference';
 import { useParentProfile, useSaveParentProfile, useStudentProfile, type LienParental, type StudentProfile } from './api';
 import { ChoiceGroup } from './fields';
 import { SECTIONS, SectionFields, useProfileForm } from './sections';
@@ -109,6 +110,7 @@ export function ProfilePage() {
   const isStudent = user.roles.includes('bachelier');
   return (
     <PageShell title="Mon profil" subtitle={isStudent ? "L'assistant s'en sert pour personnaliser ses conseils." : 'Tes informations de parent.'}>
+      <EmailPreference />
       {isStudent ? <StudentProfileLoader /> : <ParentForm />}
     </PageShell>
   );
