@@ -59,6 +59,16 @@ DATASET = {
                 },
             ],
         },
+        {
+            # Premier par ordre alphabétique, mais sans formation connue.
+            "slug": "academie-alpha",
+            "name": "Académie Alpha",
+            "type": "prive",
+            "country": "Niger",
+            "city": "Niamey",
+            "source": "src-b",
+            "verified_on": RECENT,
+        },
     ],
 }
 
@@ -110,14 +120,21 @@ def test_dataset_rejects_unknown_source(tmp_path: Path) -> None:
 @pytest.mark.usefixtures("catalog")
 async def test_filter_institutions(client: AsyncClient, auth: dict[str, str]) -> None:
     all_ = await _get(client, auth, "institutions")
-    assert [i["slug"] for i in all_] == ["ecole-ingenieurs", "institut-gestion"]
+    # Les établissements dont les formations sont connues passent en tête.
+    assert [i["slug"] for i in all_] == ["ecole-ingenieurs", "institut-gestion", "academie-alpha"]
     assert all_[0]["program_count"] == 2
+    assert [i["slug"] for i in await _get(client, auth, "institutions", with_programs="true")] == [
+        "ecole-ingenieurs",
+        "institut-gestion",
+    ]
 
     assert [i["slug"] for i in await _get(client, auth, "institutions", type="prive")] == [
-        "institut-gestion"
+        "institut-gestion",
+        "academie-alpha",
     ]
     assert [i["slug"] for i in await _get(client, auth, "institutions", city="niamey")] == [
-        "ecole-ingenieurs"
+        "ecole-ingenieurs",
+        "academie-alpha",
     ]
     assert [i["slug"] for i in await _get(client, auth, "institutions", region="maradi")] == [
         "institut-gestion"
@@ -186,8 +203,9 @@ async def test_import_is_idempotent_and_replaces_programs(
         report = await service.import_dataset(CatalogDataset.model_validate(updated))
     assert report.programs == 0
     institutions = await _get(client, auth, "institutions")
-    assert len(institutions) == 2  # pas de doublon
-    assert institutions[0]["program_count"] == 0
+    assert len(institutions) == len(DATASET["institutions"])  # pas de doublon
+    ecole = next(i for i in institutions if i["slug"] == "ecole-ingenieurs")
+    assert ecole["program_count"] == 0
 
 
 async def test_catalog_requires_authentication(client: AsyncClient) -> None:

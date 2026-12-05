@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-from sqlalchemy import Select, String, cast, func, or_, select
+from sqlalchemy import Select, String, cast, exists, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from orientai.domain.catalog.models import (
@@ -50,9 +50,13 @@ class CatalogRepository:
         type_: InstitutionType | None = None,
         q: str | None = None,
         serie: str | None = None,
+        with_programs: bool = False,
         page: Page = DEFAULT_PAGE,
     ) -> list[Institution]:
         query: Select[tuple[Institution]] = select(Institution)
+        has_programs = exists().where(Program.institution_id == Institution.id)
+        if with_programs:
+            query = query.where(has_programs)
         if country:
             query = query.where(func.lower(Institution.country) == country.lower())
         if region:
@@ -67,8 +71,13 @@ class CatalogRepository:
             query = query.where(
                 Institution.id.in_(select(Program.institution_id).where(_series_contains(serie)))
             )
-        # Tri par slug (ASCII) : ordre identique quelle que soit la collation de la base.
-        query = query.order_by(Institution.slug).limit(page.limit).offset(page.offset)
+        # Établissements documentés (formations connues) d'abord, puis tri par slug (ASCII) :
+        # ordre identique quelle que soit la collation de la base.
+        query = (
+            query.order_by(has_programs.desc(), Institution.slug)
+            .limit(page.limit)
+            .offset(page.offset)
+        )
         return list(await self._session.scalars(query))
 
     async def get_institution(self, slug: str) -> Institution | None:

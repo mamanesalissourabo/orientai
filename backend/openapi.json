@@ -1058,6 +1058,18 @@
       "description": "Série du bac"
      },
      {
+      "name": "with_programs",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "description": "Seulement les établissements dont les formations sont connues",
+       "default": false,
+       "title": "With Programs"
+      },
+      "description": "Seulement les établissements dont les formations sont connues"
+     },
+     {
       "name": "limit",
       "in": "query",
       "required": false,

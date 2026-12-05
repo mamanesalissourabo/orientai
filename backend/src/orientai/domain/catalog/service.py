@@ -153,10 +153,18 @@ class CatalogService:
         type_: InstitutionType | None = None,
         q: str | None = None,
         serie: str | None = None,
+        with_programs: bool = False,
         page: Page = DEFAULT_PAGE,
     ) -> list[Institution]:
         return await self._repo.search_institutions(
-            country=country, region=region, city=city, type_=type_, q=q, serie=serie, page=page
+            country=country,
+            region=region,
+            city=city,
+            type_=type_,
+            q=q,
+            serie=serie,
+            with_programs=with_programs,
+            page=page,
         )
 
     async def search_programs(

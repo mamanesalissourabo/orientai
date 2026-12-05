@@ -27,6 +27,9 @@ async def search_institutions(
     type: InstitutionType | None = None,
     q: Text = None,
     serie: Serie = None,
+    with_programs: Annotated[
+        bool, Query(description="Seulement les établissements dont les formations sont connues")
+    ] = False,
     limit: Limit = 20,
     offset: Offset = 0,
 ) -> list[InstitutionSummary]:
@@ -37,6 +40,7 @@ async def search_institutions(
         type_=type,
         q=q,
         serie=serie,
+        with_programs=with_programs,
         page=Page(limit, offset),
     )
     return [catalog.institution_summary(i) for i in institutions]
