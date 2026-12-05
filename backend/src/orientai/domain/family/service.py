@@ -21,6 +21,7 @@ from orientai.core.logging import get_logger
 from orientai.domain.family.models import ACTIVE_STATUSES, LinkStatus, ParentStudentLink
 from orientai.domain.family.repository import FamilyRepository
 from orientai.domain.family.schemas import LinkForParent, LinkForStudent
+from orientai.domain.notifications import NotificationKind, NotificationService
 from orientai.domain.users.models import Role, User
 from orientai.domain.users.repository import UserRepository
 
@@ -61,6 +62,7 @@ class FamilyService:
         self._session = session
         self._links = FamilyRepository(session)
         self._users = UserRepository(session)
+        self._notifications = NotificationService(session)
 
     # --- Côté parent ---------------------------------------------------------
 
@@ -82,6 +84,8 @@ class FamilyService:
             logger.info("family.request_without_student")
             student = None
         now = datetime.now(UTC)
+        if student is not None and reopening:
+            self._notify_student_of_request(parent, student)
         if link is None:
             self._links.add(
                 ParentStudentLink(
@@ -140,6 +144,20 @@ class FamilyService:
             raise ConflictError("Cette demande a déjà été traitée")
         link.status = LinkStatus.ACCEPTEE if accept else LinkStatus.REFUSEE
         link.responded_at = datetime.now(UTC)
+        if accept:
+            self._notifications.push(
+                link.parent_id,
+                NotificationKind.ACCES_ACCEPTE,
+                f"{student.full_name} vous a donné accès à son profil",
+                link=f"/famille/{student.id}",
+            )
+        else:
+            self._notifications.push(
+                link.parent_id,
+                NotificationKind.ACCES_REFUSE,
+                f"Votre demande d'accès ({link.requested_email}) a été refusée",
+                link="/famille",
+            )
         await self._session.commit()
         logger.info("family.request_answered", link_id=str(link.id), accepted=accept)
         return link
@@ -149,11 +167,26 @@ class FamilyService:
         if link.status != LinkStatus.ACCEPTEE:
             raise ConflictError("Seul un accès accepté peut être révoqué")
         self._close(link, LinkStatus.REVOQUEE)
+        self._notifications.push(
+            link.parent_id,
+            NotificationKind.ACCES_RETIRE,
+            f"{student.full_name} a retiré votre accès à son profil",
+            link="/famille",
+        )
         await self._session.commit()
         logger.info("family.access_revoked", link_id=str(link.id))
         return link
 
     # --- Interne -------------------------------------------------------------
+
+    def _notify_student_of_request(self, parent: User, student: User) -> None:
+        self._notifications.push(
+            student.id,
+            NotificationKind.DEMANDE_ACCES,
+            f"{parent.full_name} demande à suivre ton orientation",
+            body="Accepte ou refuse depuis l'espace « Accès parents ».",
+            link="/famille",
+        )
 
     async def _get_owned(
         self,

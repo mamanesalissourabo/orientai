@@ -22,6 +22,7 @@ from orientai.db.session import get_session, get_sessionmaker
 from orientai.domain.catalog import CatalogService
 from orientai.domain.conversations import ChatAgent, ConversationService
 from orientai.domain.family import FamilyService
+from orientai.domain.notifications import NotificationService
 from orientai.domain.opportunities import OpportunityService
 from orientai.domain.profiles import ProfileService
 from orientai.domain.users import AuthService, Role, User
@@ -115,3 +116,10 @@ def get_opportunity_service(session: SessionDep, settings: SettingsDep) -> Oppor
 
 
 OpportunityServiceDep = Annotated[OpportunityService, Depends(get_opportunity_service)]
+
+
+def get_notification_service(session: SessionDep) -> NotificationService:
+    return NotificationService(session)
+
+
+NotificationServiceDep = Annotated[NotificationService, Depends(get_notification_service)]

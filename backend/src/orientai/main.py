@@ -16,6 +16,7 @@ from orientai.api.routers import (
     chat,
     family,
     health,
+    notifications,
     opportunities,
     profiles,
     users,
@@ -98,6 +99,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         chat,
         catalog,
         opportunities,
+        notifications,
     ):
         app.include_router(router_module.router, prefix="/api/v1")
     return app
