@@ -1,4 +1,9 @@
-import type { ApplicationStatus, Eligibility, OpportunityKind, ProgramLevel } from './api';
+import type { ApplicationStatus, Eligibility, OpportunityKind } from './api';
+
+import { daysUntil } from '@/shared/format';
+
+export { LEVELS } from '@/features/catalog/labels';
+export { daysUntil, formatDate } from '@/shared/format';
 
 export const KINDS: { value: OpportunityKind; label: string; plural: string }[] = [
   { value: 'bourse', label: 'Bourse', plural: 'Bourses' },
@@ -6,17 +11,6 @@ export const KINDS: { value: OpportunityKind; label: string; plural: string }[] 
   { value: 'aide', label: 'Aide', plural: 'Aides' },
 ];
 export const kindLabel = (kind: OpportunityKind) => KINDS.find((k) => k.value === kind)?.label ?? kind;
-
-export const LEVELS: Record<ProgramLevel, string> = {
-  bts_dts: 'BTS / DTS',
-  dut: 'DUT',
-  licence: 'Licence',
-  master: 'Master',
-  ingenieur: 'Ingénieur',
-  doctorat: 'Doctorat',
-  diplome_etat: "Diplôme d'État",
-  autre: 'Autre',
-};
 
 // Étapes du suivi d'une candidature, dans l'ordre.
 export const STATUSES: { value: ApplicationStatus; label: string; badge: string }[] = [
@@ -37,21 +31,6 @@ export const ELIGIBILITY: Record<Eligibility['status'], { label: string; badge: 
 // Champs du profil réclamés par le calcul d'éligibilité.
 const MISSING: Record<string, string> = { moyenne: 'ta moyenne au bac', serie: 'ta série', annee_bac: "l'année de ton bac" };
 export const missingLabel = (field: string) => MISSING[field] ?? field;
-
-const DATE_FORMAT = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
-
-/** « 2026-04-02 » → « 2 avril 2026 » (date seule, sans décalage de fuseau). */
-export function formatDate(iso: string): string {
-  const [y, m, d] = iso.split('-').map(Number);
-  return DATE_FORMAT.format(new Date(y!, m! - 1, d!));
-}
-
-/** Nombre de jours entre aujourd'hui et la date (négatif si passée). */
-export function daysUntil(iso: string, today = new Date()): number {
-  const [y, m, d] = iso.split('-').map(Number);
-  const start = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
-  return Math.round((Date.UTC(y!, m! - 1, d!) - start) / 86_400_000);
-}
 
 /** Échéance lisible : « dans 12 jours », « aujourd'hui », ou rien si elle est passée. */
 export function countdown(iso: string, today = new Date()): string | null {

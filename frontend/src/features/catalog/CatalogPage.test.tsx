@@ -1,0 +1,50 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
+
+import { CatalogPage } from './CatalogPage';
+
+const fetchNextPage = vi.fn();
+const useInstitutions = vi.fn();
+const usePrograms = vi.fn();
+
+const institution = (slug: string) => ({
+  slug, name: `École ${slug}`, acronym: null, type: 'public', country: 'Niger', region: 'Maradi', city: 'Maradi',
+  program_count: 0, freshness: { verified_on: '2026-07-02', stale: false },
+});
+
+const infinite = (items: unknown[], hasNextPage: boolean) => ({
+  isPending: false, isError: false, isFetching: false, isFetchingNextPage: false,
+  data: { pages: [items], pageParams: [0] }, hasNextPage, fetchNextPage,
+});
+
+vi.mock('@/features/auth/AuthProvider', () => ({
+  useCurrentUser: () => ({ id: 'u', email: 'e@example.com', full_name: 'Aïcha', roles: ['bachelier'], created_at: '' }),
+}));
+vi.mock('@/features/profile/api', () => ({ useStudentProfile: () => ({ data: { serie: 'D' } }) }));
+vi.mock('./api', () => ({
+  useInstitutions: (filters: unknown) => useInstitutions(filters),
+  usePrograms: (filters: unknown) => usePrograms(filters),
+}));
+
+describe('CatalogPage', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    useInstitutions.mockReturnValue(infinite([institution('a'), institution('b')], true));
+    usePrograms.mockReturnValue(infinite([], false));
+  });
+
+  it('applique les filtres de l’URL et charge la page suivante à la demande', () => {
+    render(<MemoryRouter initialEntries={['/catalogue?region=Maradi&statut=public&q=ecole']}><CatalogPage /></MemoryRouter>);
+    expect(useInstitutions).toHaveBeenLastCalledWith({ q: 'ecole', region: 'Maradi', type: 'public', with_programs: undefined });
+    expect(screen.getByText('2+ résultats')).toBeTruthy();
+    fireEvent.click(screen.getByText('Voir plus'));
+    expect(fetchNextPage).toHaveBeenCalledOnce();
+  });
+
+  it("repart de filtres vides en changeant d'onglet", () => {
+    render(<MemoryRouter initialEntries={['/catalogue?region=Maradi&q=ecole']}><CatalogPage /></MemoryRouter>);
+    fireEvent.click(screen.getByRole('tab', { name: 'Formations' }));
+    expect(usePrograms).toHaveBeenLastCalledWith({ q: undefined, level: undefined });
+    expect(screen.getByText('Aucune formation ne correspond.')).toBeTruthy();
+  });
+});

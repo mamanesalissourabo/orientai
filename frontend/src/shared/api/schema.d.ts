@@ -1800,6 +1800,8 @@ export interface operations {
                 q?: string | null;
                 /** @description Série du bac */
                 serie?: string | null;
+                /** @description Seulement les établissements dont les formations sont connues */
+                with_programs?: boolean;
                 limit?: number;
                 offset?: number;
             };

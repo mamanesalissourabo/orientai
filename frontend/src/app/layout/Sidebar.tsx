@@ -1,4 +1,4 @@
-import { History, LogOut, MessageSquare, Moon, PanelLeft, PanelRight, Sparkles, Sun, Trash2, Trophy, UserRound, X } from 'lucide-react';
+import { Building2, History, LogOut, MessageSquare, Moon, PanelLeft, PanelRight, Sparkles, Sun, Trash2, Trophy, UserRound, X } from 'lucide-react';
 import { useRef, useState, type RefObject } from 'react';
 import { Link, NavLink, useNavigate, useParams } from 'react-router';
 
@@ -72,6 +72,10 @@ function MainNav({ onNavigate }: { onNavigate: () => void }) {
       <NavLink to="/bourses" className={({ isActive }) => `kt-ai-history-item mb-1 ${isActive ? 'active' : ''}`} onClick={onNavigate}>
         <Trophy size={18} strokeWidth={1.8} />
         <span className="flex-grow-1 fw-semibold">Bourses & concours</span>
+      </NavLink>
+      <NavLink to="/catalogue" className={({ isActive }) => `kt-ai-history-item mb-1 ${isActive ? 'active' : ''}`} onClick={onNavigate}>
+        <Building2 size={18} strokeWidth={1.8} />
+        <span className="flex-grow-1 fw-semibold">Établissements</span>
       </NavLink>
       <ProfileLink onNavigate={onNavigate} />
     </nav>
@@ -221,6 +225,9 @@ export function Rail({ onExpand }: { onExpand: () => void }) {
         </button>
         <NavLink to="/bourses" className={iconBtn} title="Bourses & concours" aria-label="Bourses & concours">
           <Trophy size={20} strokeWidth={1.8} />
+        </NavLink>
+        <NavLink to="/catalogue" className={iconBtn} title="Établissements & formations" aria-label="Établissements & formations">
+          <Building2 size={20} strokeWidth={1.8} />
         </NavLink>
         <NavLink to="/profil" className={iconBtn} title="Mon profil" aria-label="Mon profil">
           <UserRound size={20} strokeWidth={1.8} />

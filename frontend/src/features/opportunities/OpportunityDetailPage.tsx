@@ -1,4 +1,4 @@
-import { AlertTriangle, ArrowLeft, CheckCircle2, CircleHelp, ExternalLink, MapPin, MessageSquare, XCircle } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, Building2, CheckCircle2, CircleHelp, ExternalLink, MapPin, MessageSquare, XCircle } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 
@@ -95,6 +95,11 @@ function Detail({ o, isStudent }: { o: OpportunityDetail; isStudent: boolean }) 
           <a href={o.url} target="_blank" rel="noreferrer noopener" className="btn btn-sm btn-light">
             <ExternalLink size={16} /> Site officiel
           </a>
+        )}
+        {o.institution_slug && (
+          <Link to={`/catalogue/${o.institution_slug}`} className="btn btn-sm btn-light">
+            <Building2 size={16} /> Voir l'établissement
+          </Link>
         )}
         <button type="button" className="btn btn-sm btn-light-primary" onClick={askAssistant}>
           <MessageSquare size={16} /> En parler à l'assistant

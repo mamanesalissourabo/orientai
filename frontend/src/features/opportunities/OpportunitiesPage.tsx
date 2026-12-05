@@ -1,11 +1,13 @@
-import { Search, Trash2 } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { Trash2 } from 'lucide-react';
+import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 
 import { useCurrentUser } from '@/features/auth/AuthProvider';
 import { ApiError } from '@/shared/api/client';
+import { useUrlParams, useUrlSearch } from '@/shared/hooks/useUrlParams';
 import { ConfirmDialog } from '@/shared/ui/Modal';
 import { Loading, LoadError, PageShell } from '@/shared/ui/Page';
+import { SearchInput } from '@/shared/ui/SearchInput';
 import { useToast } from '@/shared/ui/Toasts';
 
 import {
@@ -17,35 +19,14 @@ import { KINDS, STATUSES } from './labels';
 
 const DESTINATIONS = ['Niger', 'Maroc', 'Sénégal', 'Tunisie', 'Algérie', 'Turquie', 'Chine', 'France'];
 
-function useDebounced<T>(value: T, delay = 300): T {
-  const [debounced, setDebounced] = useState(value);
-  useEffect(() => {
-    const timer = setTimeout(() => setDebounced(value), delay);
-    return () => clearTimeout(timer);
-  }, [value, delay]);
-  return debounced;
-}
-
 function Explorer({ isStudent, savedSlugs }: { isStudent: boolean; savedSlugs: Set<string> }) {
-  const [params, setParams] = useSearchParams();
+  const [params, setParam] = useUrlParams();
+  const { text, setText, value: q } = useUrlSearch();
   const kind = (params.get('type') as OpportunityKind | null) ?? undefined;
   const destination = params.get('pays') ?? undefined;
   const upcoming = params.get('a_venir') === '1';
   const eligibleOnly = params.get('eligible') === '1';
-  const [text, setText] = useState(params.get('q') ?? '');
-  const q = useDebounced(text.trim());
-
-  const setParam = (name: string, value: string | null) =>
-    setParams((p) => {
-      const next = new URLSearchParams(p);
-      if (value) next.set(name, value);
-      else next.delete(name);
-      return next;
-    }, { replace: true });
-
-  useEffect(() => setParam('q', q || null), [q]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const filters: OpportunityFilters = { kind, destination, upcoming: upcoming || undefined, q: q || undefined };
+  const filters: OpportunityFilters = { kind, destination, upcoming: upcoming || undefined, q };
   const query = useOpportunities(filters);
   // « Éligible » : on garde aussi les profils incomplets, pour ne rien cacher à tort.
   const items = (query.data ?? []).filter((o) => !eligibleOnly || o.eligibility?.status !== 'non_eligible');
@@ -53,18 +34,7 @@ function Explorer({ isStudent, savedSlugs }: { isStudent: boolean; savedSlugs: S
   return (
     <>
       <div className="d-flex flex-column flex-md-row gap-3 mb-4">
-        <div className="position-relative flex-grow-1">
-          <Search size={16} className="position-absolute top-50 translate-middle-y ms-4 text-gray-500" />
-          <input
-            type="search"
-            className="form-control form-control-solid ps-12"
-            placeholder="Rechercher : Maroc, médecine, ANAB…"
-            aria-label="Rechercher une bourse ou un concours"
-            value={text}
-            maxLength={100}
-            onChange={(e) => setText(e.target.value)}
-          />
-        </div>
+        <SearchInput value={text} onChange={setText} placeholder="Rechercher : Maroc, médecine, ANAB…" label="Rechercher une bourse ou un concours" />
         <select className="form-select form-select-solid w-md-200px" aria-label="Pays d'études" value={destination ?? ''} onChange={(e) => setParam('pays', e.target.value || null)}>
           <option value="">Tous les pays</option>
           {DESTINATIONS.map((d) => <option key={d} value={d}>{d}</option>)}
