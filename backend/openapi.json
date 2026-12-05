@@ -190,6 +190,52 @@
     ]
    }
   },
+  "/api/v1/users/me/preferences": {
+   "patch": {
+    "tags": [
+     "users"
+    ],
+    "summary": "Update Preferences",
+    "operationId": "update_preferences_api_v1_users_me_preferences_patch",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PreferencesUpdate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UserRead"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
   "/api/v1/profiles/me/student": {
    "get": {
     "tags": [
@@ -2987,6 +3033,24 @@
     "type": "object",
     "title": "ParentProfileUpdate"
    },
+   "PreferencesUpdate": {
+    "properties": {
+     "email_notifications": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Email Notifications"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "PreferencesUpdate"
+   },
    "ProgramLevel": {
     "type": "string",
     "enum": [
@@ -3707,6 +3771,10 @@
       "type": "array",
       "title": "Roles"
      },
+     "email_notifications": {
+      "type": "boolean",
+      "title": "Email Notifications"
+     },
      "created_at": {
       "type": "string",
       "format": "date-time",
@@ -3719,6 +3787,7 @@
      "email",
      "full_name",
      "roles",
+     "email_notifications",
      "created_at"
     ],
     "title": "UserRead"

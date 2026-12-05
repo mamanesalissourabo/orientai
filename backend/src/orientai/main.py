@@ -44,6 +44,14 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
             runtime = await stack.enter_async_context(open_runtime(settings))
             app.state.agent = runtime.agent
             logger.info("agent.ready", model=settings.llm_model)
+        if settings.scheduler_enabled:
+            from orientai.db.session import get_sessionmaker
+            from orientai.scheduler import build_scheduler
+
+            scheduler = build_scheduler(settings, get_sessionmaker())
+            scheduler.start()
+            stack.callback(scheduler.shutdown, wait=False)
+            logger.info("scheduler.started", jobs=[job.id for job in scheduler.get_jobs()])
         yield
     logger.info("shutdown")
 

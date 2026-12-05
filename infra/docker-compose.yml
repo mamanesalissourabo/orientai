@@ -21,6 +21,11 @@ services:
     ports: ["6333:6333"]
     volumes: [qdrant_data:/qdrant/storage]
 
+  # Capture les e-mails envoyés en dev (rien ne part réellement) : http://localhost:8025
+  mailpit:
+    image: axllent/mailpit:latest
+    ports: ["1025:1025", "8025:8025"]
+
   ollama:
     image: ollama/ollama:latest
     ports: ["11434:11434"]

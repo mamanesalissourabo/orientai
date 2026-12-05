@@ -42,3 +42,5 @@ class Notification(Base):
     dedupe_key: Mapped[str | None] = mapped_column(String(200), default=None)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
     read_at: Mapped[datetime | None] = mapped_column(UTCDateTime, default=None)
+    # Traitée par l'envoi d'e-mails (envoyée, ou écartée : déjà lue, e-mails désactivés…).
+    emailed_at: Mapped[datetime | None] = mapped_column(UTCDateTime, default=None)

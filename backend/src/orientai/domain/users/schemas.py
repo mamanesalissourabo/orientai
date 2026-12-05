@@ -44,4 +44,11 @@ class UserRead(BaseModel):
     email: str
     full_name: str
     roles: list[Role]
+    email_notifications: bool
     created_at: datetime
+
+
+class PreferencesUpdate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    email_notifications: bool | None = None

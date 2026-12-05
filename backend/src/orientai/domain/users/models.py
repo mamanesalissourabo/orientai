@@ -24,6 +24,8 @@ class User(TimestampMixin, Base):
     password_hash: Mapped[str] = mapped_column(String(255))
     full_name: Mapped[str] = mapped_column(String(120))
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")
+    # Recevoir les notifications par e-mail (en plus de l'application).
+    email_notifications: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")
 
     role_links: Mapped[list["UserRole"]] = relationship(
         back_populates="user", cascade="all, delete-orphan", lazy="selectin"

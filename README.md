@@ -12,7 +12,7 @@ backend/         API FastAPI (async), agent IA, RAG, guardrails — package src/
   tests/         unit/ (hermétiques) · integration/ · eval/ (LLM, opt-in)
 frontend/        React + TypeScript + Vite, design system Metronic
 knowledge_base/  fiches sourcées + metadata.yaml
-infra/           docker-compose (PostgreSQL, Qdrant, Ollama)
+infra/           docker-compose (PostgreSQL, Qdrant, Mailpit, Ollama)
 ```
 
 ## Démarrage (développement)
@@ -23,7 +23,7 @@ Prérequis : [uv](https://docs.astral.sh/uv/), Node.js 24, Docker, Ollama (GPU l
 cp .env.example .env
 make install        # dépendances backend (Python 3.12 installé automatiquement par uv)
 make install-ml     # sentence-transformers (embeddings bge-m3)
-make up             # PostgreSQL (port hôte 55432) + Qdrant (6333)
+make up             # PostgreSQL (port hôte 55432) + Qdrant (6333) + Mailpit (8025)
 make migrate
 make seed-catalog   # établissements et formations (knowledge_base/datasets/catalog)
 make seed-opportunities  # bourses et concours (après seed-catalog)
@@ -42,6 +42,19 @@ de fonctionner sans CORS. Après une modification des routes ou des schémas du 
 Le PostgreSQL de Docker est publié sur le port **55432** pour ne pas entrer en conflit
 avec un PostgreSQL installé sur la machine (modifiable via `POSTGRES_PORT`).
 Sans Docker, Qdrant peut tourner en mode embarqué : `QDRANT_PATH=data/qdrant`.
+
+## Notifications, e-mails et tâches planifiées
+
+L'API démarre un planificateur (APScheduler) : rappels d'échéance chaque jour à
+`REMINDERS_HOUR` (heure de Niamey) et envoi groupé des notifications par e-mail toutes les
+`EMAIL_DIGEST_MINUTES`. En dev, Mailpit capture les e-mails : http://localhost:8025
+(`SMTP_HOST=localhost`, `SMTP_PORT=1025`). Sans `SMTP_HOST`, les e-mails sont seulement
+journalisés. En production, n'activer `SCHEDULER_ENABLED` que sur un seul processus.
+
+```bash
+make jobs job=reminders   # crée tout de suite les rappels d'échéance
+make jobs job=emails      # envoie tout de suite les notifications en attente
+```
 
 ## Agent IA en ligne de commande
 

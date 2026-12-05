@@ -6,7 +6,7 @@ elle est nécessaire : aucun singleton global au niveau des modules.
 
 from functools import lru_cache
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import Field, PositiveFloat, PositiveInt, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -97,6 +97,27 @@ class Settings(BaseSettings):
     catalog_dataset_path: str = "knowledge_base/datasets/catalog"
     opportunities_dataset_path: str = "knowledge_base/datasets/opportunities"
     catalog_stale_after_days: PositiveInt = 365  # au-delà : fiche signalée « à vérifier »
+
+    # --- E-mails ---
+    # Sans hôte SMTP, les e-mails sont seulement écrits dans le journal.
+    # En dev : Mailpit (docker compose), SMTP sur 1025, interface sur http://localhost:8025.
+    smtp_host: str | None = None
+    smtp_port: PositiveInt = 1025
+    smtp_username: str | None = None
+    smtp_password: SecretStr | None = None
+    smtp_starttls: bool = False  # STARTTLS (port 587)
+    smtp_use_tls: bool = False  # TLS implicite (port 465)
+    mail_from: str = "OrientAI <no-reply@orientai.local>"
+    app_base_url: str = "http://localhost:5173"  # liens contenus dans les e-mails
+
+    # --- Tâches planifiées ---
+    # Un seul processus doit les exécuter : désactiver sur les autres instances / workers.
+    scheduler_enabled: bool = True
+    scheduler_timezone: str = "Africa/Niamey"
+    reminders_hour: Annotated[int, Field(ge=0, le=23)] = 7  # rappels d'échéance quotidiens
+    email_digest_minutes: PositiveInt = 15  # fréquence d'envoi des notifications par e-mail
+    # Laisse le temps de lire la notification dans l'application avant de l'envoyer.
+    email_min_age_minutes: int = 10
 
     # --- Guardrails ---
     guardrails_enabled: bool = True

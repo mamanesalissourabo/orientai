@@ -22,6 +22,7 @@ def settings() -> Settings:
         database_url="sqlite+aiosqlite://",
         log_level="WARNING",
         agent_enabled=False,  # pas d'embeddings ni de LLM : les tests injectent un faux agent
+        scheduler_enabled=False,
     )
 
 

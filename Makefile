@@ -2,7 +2,7 @@
 BACKEND := backend
 UV := uv --directory $(BACKEND)
 
-.PHONY: install install-ml up down dev test lint format migrate revision ingest seed-catalog seed-opportunities chat eval eval-smoke \n        front-install front-dev front-test front-lint front-build api-types
+.PHONY: install install-ml up down dev test lint format migrate revision ingest seed-catalog seed-opportunities jobs chat eval eval-smoke \n        front-install front-dev front-test front-lint front-build api-types
 
 install:            ## Installe les dépendances backend (et dev)
 	$(UV) sync
@@ -10,7 +10,7 @@ install:            ## Installe les dépendances backend (et dev)
 install-ml:         ## Ajoute le modèle d'embeddings local (sentence-transformers, torch)
 	$(UV) sync --extra ml
 
-up:                 ## Démarre PostgreSQL et Qdrant
+up:                 ## Démarre PostgreSQL, Qdrant et Mailpit
 	docker compose -f infra/docker-compose.yml up -d
 
 down:
@@ -48,6 +48,9 @@ seed-catalog:       ## Importe le catalogue des établissements dans PostgreSQL
 
 seed-opportunities: ## Importe bourses et concours (après seed-catalog)
 	$(UV) run orientai seed-opportunities
+
+jobs:               ## Exécute une tâche planifiée : make jobs job=reminders|emails
+	$(UV) run orientai jobs $(job)
 
 eval:               ## Rejoue le jeu d'évaluation (vrai LLM) : make eval [only=id]
 	$(UV) run orientai eval $(if $(only),--only $(only))

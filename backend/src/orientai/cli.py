@@ -5,6 +5,8 @@ orientai seed-catalog    importe le catalogue des établissements
 orientai seed-opportunities  importe bourses et concours (après seed-catalog)
 orientai chat            converse avec l'agent (vrai LLM + vraie base)
 orientai eval [--only X] rejoue le jeu d'évaluation (tests/eval/cases.yaml)
+orientai jobs reminders  crée les rappels d'échéance (tâche quotidienne du planificateur)
+orientai jobs emails     envoie les notifications en attente par e-mail
 """
 
 import argparse
@@ -70,6 +72,22 @@ async def _seed_opportunities() -> int:
     return 0
 
 
+async def _jobs(name: str) -> int:
+    from orientai.core.mail import build_mailer
+    from orientai.db.session import get_sessionmaker
+    from orientai.domain.notifications.delivery import refresh_all_deadlines, send_email_digests
+
+    settings = get_settings()
+    sessions = get_sessionmaker()
+    if name == "reminders":
+        users = await refresh_all_deadlines(sessions)
+        print(f"Rappels d'échéance vérifiés pour {users} compte(s).")
+    else:
+        report = await send_email_digests(sessions, build_mailer(settings), settings)
+        print(f"E-mails envoyés : {report.sent} ; notifications écartées : {report.skipped}.")
+    return 0
+
+
 def _openapi(output: str) -> int:
     """Écrit le schéma OpenAPI (source des types TypeScript du frontend)."""
     import json
@@ -78,7 +96,7 @@ def _openapi(output: str) -> int:
     from orientai.core.config import Settings
     from orientai.main import create_app
 
-    app = create_app(Settings(app_env="test", agent_enabled=False))
+    app = create_app(Settings(app_env="test", agent_enabled=False, scheduler_enabled=False))
     Path(output).write_text(
         json.dumps(app.openapi(), ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8",
@@ -138,6 +156,8 @@ def main(argv: list[str] | None = None) -> int:
     eval_parser.add_argument(
         "--smoke", action="store_true", help="Sous-ensemble rapide (≈ 8 cas) pour le développement"
     )
+    jobs_parser = sub.add_parser("jobs", help="Exécute une tâche planifiée immédiatement")
+    jobs_parser.add_argument("job", choices=["reminders", "emails"])
     args = parser.parse_args(argv)
 
     configure_logging(get_settings().model_copy(update={"log_level": "WARNING"}))
@@ -151,6 +171,8 @@ def main(argv: list[str] | None = None) -> int:
         return _openapi(args.output)
     if args.command == "seed-opportunities":
         return asyncio.run(_seed_opportunities())
+    if args.command == "jobs":
+        return asyncio.run(_jobs(args.job))
     from orientai.evaluation import run_evaluation
 
     return asyncio.run(run_evaluation(only=args.only, smoke=args.smoke))
