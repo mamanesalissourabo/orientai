@@ -7,6 +7,7 @@ const fetchNextPage = vi.fn();
 const useInstitutions = vi.fn();
 const usePrograms = vi.fn();
 const useCities = vi.fn();
+const useRegions = vi.fn();
 
 const institution = (slug: string) => ({
   slug, name: `École ${slug}`, acronym: null, type: 'public', country: 'Niger', region: 'Maradi', city: 'Maradi', cities: ['Maradi'],
@@ -26,6 +27,7 @@ vi.mock('./api', () => ({
   useInstitutions: (filters: unknown) => useInstitutions(filters),
   usePrograms: (filters: unknown) => usePrograms(filters),
   useCities: (country: unknown) => useCities(country),
+  useRegions: (country: unknown) => useRegions(country),
 }));
 
 describe('CatalogPage', () => {
@@ -34,6 +36,7 @@ describe('CatalogPage', () => {
     useInstitutions.mockReturnValue(infinite([institution('a'), institution('b')], true));
     usePrograms.mockReturnValue(infinite([], false));
     useCities.mockReturnValue({ data: ['Agadir', 'Fès', 'Rabat'] });
+    useRegions.mockReturnValue({ data: ['Bretagne', 'Île-de-France'] });
   });
 
   it('applique les filtres de l’URL et charge la page suivante à la demande', () => {
@@ -60,6 +63,15 @@ describe('CatalogPage', () => {
     expect(useInstitutions).toHaveBeenLastCalledWith({ q: undefined, country: 'Niger', region: undefined, city: undefined, type: undefined, with_programs: undefined });
     expect(screen.queryByLabelText('Ville')).toBeNull();
     expect(screen.getByLabelText('Région du Niger')).toBeTruthy();
+  });
+
+  it('filtre la France par région, avec les régions fournies par le serveur', () => {
+    render(<MemoryRouter initialEntries={['/catalogue?pays=Maroc&ville=Fès']}><CatalogPage /></MemoryRouter>);
+    fireEvent.change(screen.getByLabelText('Pays'), { target: { value: 'France' } });
+    expect(useRegions).toHaveBeenLastCalledWith('France');
+    expect(screen.queryByLabelText('Ville')).toBeNull();
+    fireEvent.change(screen.getByLabelText('Région'), { target: { value: 'Bretagne' } });
+    expect(useInstitutions).toHaveBeenLastCalledWith({ q: undefined, country: 'France', region: 'Bretagne', city: undefined, type: undefined, with_programs: undefined });
   });
 
   it("repart de filtres vides en changeant d'onglet", () => {

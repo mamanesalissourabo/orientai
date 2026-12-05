@@ -19,6 +19,7 @@ export const catalogKeys = {
   institution: (slug: string) => ['catalog', 'institution', slug] as const,
   programs: (filters: ProgramFilters) => ['catalog', 'programs', filters] as const,
   cities: (country: string) => ['catalog', 'cities', country] as const,
+  regions: (country: string) => ['catalog', 'regions', country] as const,
 };
 
 // Page suivante tant que la dernière était pleine.
@@ -39,6 +40,16 @@ export function useCities(country: string | undefined) {
   return useQuery({
     queryKey: catalogKeys.cities(country ?? ''),
     queryFn: () => unwrap(api.GET('/api/v1/catalog/cities', { params: { query: { country } } })),
+    enabled: !!country,
+    staleTime: Infinity,
+  });
+}
+
+/** Régions des établissements d'un pays (filtre « région »). */
+export function useRegions(country: string | undefined) {
+  return useQuery({
+    queryKey: catalogKeys.regions(country ?? ''),
+    queryFn: () => unwrap(api.GET('/api/v1/catalog/regions', { params: { query: { country } } })),
     enabled: !!country,
     staleTime: Infinity,
   });

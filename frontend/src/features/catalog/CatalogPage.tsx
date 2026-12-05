@@ -9,9 +9,9 @@ import { Loading, LoadError, PageShell } from '@/shared/ui/Page';
 import { SearchInput } from '@/shared/ui/SearchInput';
 import { Spinner } from '@/shared/ui/Spinner';
 
-import { useCities, useInstitutions, usePrograms, type InstitutionType, type ProgramLevel } from './api';
+import { useCities, useInstitutions, usePrograms, useRegions, type InstitutionType, type ProgramLevel } from './api';
 import { InstitutionCard, ProgramCard } from './components';
-import { COUNTRIES, INSTITUTION_TYPES, LEVELS, REGIONS } from './labels';
+import { COUNTRIES, GEO_FILTER, INSTITUTION_TYPES, LEVELS, REGIONS } from './labels';
 
 /** Liste paginée : résultats, puis « Voir plus » tant que le serveur en renvoie. */
 function PagedGrid<T>({ query, render, empty }: { query: UseInfiniteQueryResult<InfiniteData<T[]>>; render: (item: T) => ReactNode; empty: string }) {
@@ -44,6 +44,11 @@ function CountrySelect({ value, onChange }: { value?: string; onChange: (country
   );
 }
 
+/** Options d'une liste chargée par l'API ; la valeur de l'URL reste proposée avant le chargement. */
+function withCurrent(current: string | undefined, options: string[] | undefined): string[] {
+  return [...new Set([...(current ? [current] : []), ...(options ?? [])])];
+}
+
 function Pill({ active, onClick, children }: { active: boolean; onClick: () => void; children: ReactNode }) {
   return (
     <button type="button" aria-pressed={active} className={`btn btn-sm kt-choice ${active ? 'active' : ''}`} onClick={onClick}>
@@ -61,28 +66,32 @@ function Institutions() {
   const type = (params.get('statut') as InstitutionType | null) ?? undefined;
   const documented = params.get('detail') === '1';
   const query = useInstitutions({ q, country, region, city, type, with_programs: documented || undefined });
-  // Niger : filtre par région ; autres pays : par ville (villes du pays choisi).
-  const showRegions = !country || country === 'Niger';
-  const cities = useCities(showRegions ? undefined : country);
+  // Sans pays choisi : régions du Niger (pays de l'élève). Sinon, le filtre propre au pays.
+  const isNiger = !country || country === 'Niger';
+  const geo = country ? (GEO_FILTER[country] ?? 'region') : 'region';
+  const regions = useRegions(!isNiger && geo === 'region' ? country : undefined);
+  const cities = useCities(geo === 'ville' ? country : undefined);
+  const regionOptions = isNiger ? REGIONS : withCurrent(region, regions.data);
+  // Les régions et villes dépendent du pays : on les oublie en changeant de pays
+  // (sauf entre « tous les pays » et Niger, qui proposent les mêmes régions).
   const changeCountry = (value: string | null) =>
-    setParam(value && value !== 'Niger' ? { pays: value, region: null, ville: null } : { pays: value, ville: null });
+    setParam(!value || value === 'Niger' ? { pays: value, ville: null } : { pays: value, region: null, ville: null });
 
   return (
     <>
       <div className="d-flex flex-column flex-md-row gap-3 mb-4">
         <SearchInput value={text} onChange={setText} placeholder="Nom, sigle ou ville : EMIG, ENCG, Agadir…" label="Rechercher un établissement" />
         <CountrySelect value={country} onChange={changeCountry} />
-        {showRegions && (
-          <select className="form-select form-select-solid w-md-200px" aria-label="Région du Niger" value={region ?? ''} onChange={(e) => setParam('region', e.target.value || null)}>
+        {geo === 'region' && (
+          <select className="form-select form-select-solid w-md-200px" aria-label={isNiger ? 'Région du Niger' : 'Région'} value={region ?? ''} onChange={(e) => setParam('region', e.target.value || null)}>
             <option value="">{country ? 'Toutes les régions' : 'Régions du Niger'}</option>
-            {REGIONS.map((r) => <option key={r} value={r}>{r}</option>)}
+            {regionOptions.map((r) => <option key={r} value={r}>{r}</option>)}
           </select>
         )}
-        {!showRegions && (
+        {geo === 'ville' && (
           <select className="form-select form-select-solid w-md-200px" aria-label="Ville" value={city ?? ''} onChange={(e) => setParam('ville', e.target.value || null)}>
             <option value="">Toutes les villes</option>
-            {/* La ville de l'URL reste proposée même avant le chargement de la liste. */}
-            {[...new Set([...(city ? [city] : []), ...(cities.data ?? [])])].map((c) => <option key={c} value={c}>{c}</option>)}
+            {withCurrent(city, cities.data).map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
         )}
       </div>
@@ -150,7 +159,7 @@ export function CatalogPage() {
   ] as const;
 
   return (
-    <PageShell title="Établissements & formations" subtitle="Enseignement supérieur au Niger et au Maroc, d'après les listes officielles et les sites des écoles." wide>
+    <PageShell title="Établissements & formations" subtitle="Enseignement supérieur au Niger, au Maroc et en France, d'après les listes officielles et les sites des écoles." wide>
       <ul className="nav nav-tabs nav-line-tabs fs-6 fw-semibold mb-6" role="tablist">
         {tabs.map((t) => (
           <li className="nav-item" key={t.id}>

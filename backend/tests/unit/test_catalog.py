@@ -118,6 +118,11 @@ def test_real_dataset_is_valid_and_sourced() -> None:
     # Maroc : 46 types d'établissements publics (AMCI), ENSA et ENSAM, 12 universités et
     # 123 établissements privés.
     assert len(by_country["Maroc"]) == 183
+    # France : liste MESR des principaux établissements, hors 4 écoles situées à l'étranger.
+    france = [i for i in dataset.institutions if i.country == "France"]
+    assert len(france) == 241 and all(i.region for i in france)
+    universities = [i for i in france if i.programs]
+    assert len(universities) == 70 and all(i.type == "public" for i in universities)
     public = [i for i in by_country["Maroc"] if i.source == "amci-repertoire-2025-2026"]
     assert len(public) == 46 and all(i.type == "public" for i in public)
     ensa = next(i for i in by_country["Maroc"] if i.slug == "ma-ensa")
@@ -233,6 +238,12 @@ async def test_list_cities_by_country(client: AsyncClient, auth: dict[str, str])
         "Tanger",
     ]
     assert "Niamey" in await _get(client, auth, "cities")
+
+
+@pytest.mark.usefixtures("catalog")
+async def test_list_regions_by_country(client: AsyncClient, auth: dict[str, str]) -> None:
+    assert await _get(client, auth, "regions", country="Niger") == ["Maradi"]
+    assert await _get(client, auth, "regions", country="Maroc") == []
 
 
 @pytest.mark.usefixtures("catalog")

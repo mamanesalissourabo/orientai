@@ -1227,6 +1227,66 @@
     }
    }
   },
+  "/api/v1/catalog/regions": {
+   "get": {
+    "tags": [
+     "catalog"
+    ],
+    "summary": "List Regions",
+    "description": "Régions des établissements (filtre « région » du catalogue).",
+    "operationId": "list_regions_api_v1_catalog_regions_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "country",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "maxLength": 100
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Country"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "title": "Response List Regions Api V1 Catalog Regions Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/v1/catalog/institutions/{slug}": {
    "get": {
     "tags": [

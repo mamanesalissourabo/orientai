@@ -171,6 +171,9 @@ class CatalogService:
     async def list_cities(self, country: str | None = None) -> list[str]:
         return await self._repo.list_cities(country)
 
+    async def list_regions(self, country: str | None = None) -> list[str]:
+        return await self._repo.list_regions(country)
+
     async def search_programs(
         self,
         *,

@@ -37,8 +37,9 @@ export function cityLabel(i: { city?: string | null; cities: string[] }, max = 3
   return i.cities.length > max ? `${shown} +${i.cities.length - max}` : shown;
 }
 
-// Pays couverts par le catalogue.
-export const COUNTRIES = ['Niger', 'Maroc'];
+// Pays couverts par le catalogue, et filtre géographique de chacun.
+export const COUNTRIES = ['Niger', 'Maroc', 'France'];
+export const GEO_FILTER: Record<string, 'region' | 'ville'> = { Niger: 'region', Maroc: 'ville', France: 'region' };
 
 // Les huit régions du Niger.
 export const REGIONS = ['Agadez', 'Diffa', 'Dosso', 'Maradi', 'Niamey', 'Tahoua', 'Tillabéri', 'Zinder'];

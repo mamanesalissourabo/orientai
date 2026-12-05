@@ -54,6 +54,14 @@ async def list_cities(
     return await catalog.list_cities(country)
 
 
+@router.get("/regions")
+async def list_regions(
+    _: CurrentUserDep, catalog: CatalogServiceDep, country: Text = None
+) -> list[str]:
+    """Régions des établissements (filtre « région » du catalogue)."""
+    return await catalog.list_regions(country)
+
+
 @router.get("/institutions/{slug}")
 async def read_institution(
     slug: str, _: CurrentUserDep, catalog: CatalogServiceDep

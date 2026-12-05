@@ -120,6 +120,13 @@ class CatalogRepository:
         names = {city for cities in await self._session.scalars(query) for city in cities or []}
         return sorted(names, key=_sort_key)
 
+    async def list_regions(self, country: str | None = None) -> list[str]:
+        """Régions distinctes des fiches (filtre du catalogue)."""
+        query = select(Institution.region).where(Institution.region.is_not(None)).distinct()
+        if country:
+            query = query.where(func.lower(Institution.country) == country.lower())
+        return sorted((r for r in await self._session.scalars(query) if r), key=_sort_key)
+
     async def get_institution(self, slug: str) -> Institution | None:
         return await self._session.scalar(select(Institution).where(Institution.slug == slug))
 
