@@ -5,6 +5,7 @@ import { Link, NavLink, useNavigate, useParams } from 'react-router';
 import { useAuth, useCurrentUser } from '@/features/auth/AuthProvider';
 import { useConversations, useDeleteConversation } from '@/features/chat/api';
 import { useParents } from '@/features/family/api';
+import { NotificationBell, NotificationsNavItem } from '@/features/notifications/NotificationBell';
 import { useStudentProfile } from '@/features/profile/api';
 import { ApiError } from '@/shared/api/client';
 import { useTheme } from '@/shared/hooks/useTheme';
@@ -70,6 +71,7 @@ function ConversationHistory({ onNavigate }: { onNavigate: () => void }) {
 function MainNav({ onNavigate }: { onNavigate: () => void }) {
   return (
     <nav className="d-flex flex-column mb-6" aria-label="Espaces">
+      <NotificationsNavItem onNavigate={onNavigate} />
       <NavLink to="/bourses" className={({ isActive }) => `kt-ai-history-item mb-1 ${isActive ? 'active' : ''}`} onClick={onNavigate}>
         <Trophy size={18} strokeWidth={1.8} />
         <span className="flex-grow-1 fw-semibold">Bourses & concours</span>
@@ -244,6 +246,7 @@ export function Rail({ onExpand }: { onExpand: () => void }) {
         <button type="button" className={iconBtn} title="Conversations" aria-label="Afficher les conversations" onClick={onExpand}>
           <History size={20} strokeWidth={1.8} />
         </button>
+        <NotificationBell className={iconBtn} />
         <NavLink to="/bourses" className={iconBtn} title="Bourses & concours" aria-label="Bourses & concours">
           <Trophy size={20} strokeWidth={1.8} />
         </NavLink>

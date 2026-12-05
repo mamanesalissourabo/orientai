@@ -23,3 +23,15 @@ export function daysUntil(iso: string, today = new Date()): number {
 
 /** Horodatage ISO (« 2026-12-05T01:19:19Z ») → jour local, « 5 décembre 2026 ». */
 export const formatDay = (isoDateTime: string): string => DATE_FORMAT.format(new Date(isoDateTime));
+
+/** Ancienneté lisible : « à l'instant », « il y a 5 min », « il y a 3 h », « hier », puis la date. */
+export function formatRelative(isoDateTime: string, now = new Date()): string {
+  const then = new Date(isoDateTime);
+  const minutes = Math.floor((now.getTime() - then.getTime()) / 60_000);
+  if (minutes < 1) return "à l'instant";
+  if (minutes < 60) return `il y a ${minutes} min`;
+  const days = daysUntil(todayIso(then), now) * -1;
+  if (days === 0) return `il y a ${Math.floor(minutes / 60)} h`;
+  if (days === 1) return 'hier';
+  return `le ${DATE_FORMAT.format(then)}`;
+}

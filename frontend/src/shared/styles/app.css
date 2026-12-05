@@ -393,3 +393,30 @@ button.kt-ai-persona { cursor: pointer; }
 .kt-opp-card:hover { border-color: var(--bs-gray-300); box-shadow: 0 4px 14px rgba(0, 0, 0, .05); }
 .kt-prewrap { white-space: pre-line; }
 .kt-page .nav-line-tabs .nav-link { border-bottom-width: 2px; }
+
+/* ---------- Notifications ---------- */
+.kt-notif {
+	padding: .9rem 1rem;
+	border: 1px solid var(--bs-gray-200);
+	border-radius: .85rem;
+	background: var(--bs-body-bg);
+	transition: border-color .15s ease, background .15s ease;
+}
+.kt-notif:hover { border-color: var(--bs-gray-300); background: var(--bs-gray-100); }
+.kt-notif-unread { background: var(--bs-primary-light); border-color: transparent; }
+.kt-notif-dot { width: 9px; height: 9px; margin-top: .4rem; border-radius: 50%; background: var(--bs-primary); }
+.kt-bell-count {
+	position: absolute;
+	top: 2px;
+	right: 2px;
+	min-width: 17px;
+	height: 17px;
+	padding: 0 4px;
+	border-radius: 9px;
+	background: var(--bs-danger);
+	color: #fff;
+	font-size: .7rem;
+	font-weight: 700;
+	line-height: 17px;
+	text-align: center;
+}

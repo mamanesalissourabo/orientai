@@ -2,6 +2,7 @@ import { Menu } from 'lucide-react';
 import { useCallback, useState } from 'react';
 import { Outlet } from 'react-router';
 
+import { NotificationBell } from '@/features/notifications/NotificationBell';
 import { BrandLogo } from '@/shared/ui/Avatar';
 
 import { Rail, Sidebar } from './Sidebar';
@@ -40,9 +41,12 @@ export function AppLayout() {
           <BrandLogo size={35} />
           <span className="fs-4 fw-bold text-gray-900">OrientAI</span>
         </span>
-        <button type="button" className="btn btn-icon btn-light" onClick={() => setNavOpen(true)} aria-label="Ouvrir le menu" aria-expanded={navOpen}>
-          <Menu size={20} />
-        </button>
+        <span className="d-flex gap-2">
+          <NotificationBell className="btn btn-icon btn-light" />
+          <button type="button" className="btn btn-icon btn-light" onClick={() => setNavOpen(true)} aria-label="Ouvrir le menu" aria-expanded={navOpen}>
+            <Menu size={20} />
+          </button>
+        </span>
       </div>
 
       <div className="d-flex flex-column flex-lg-row gap-4 h-100" id="kt_ai_layout">
