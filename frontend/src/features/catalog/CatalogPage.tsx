@@ -35,10 +35,11 @@ function PagedGrid<T>({ query, render, empty }: { query: UseInfiniteQueryResult<
   );
 }
 
-function CountrySelect({ value, onChange }: { value?: string; onChange: (country: string | null) => void }) {
+/** « allValue » : valeur de l'option « Tous les pays » (vide par défaut). */
+function CountrySelect({ value, onChange, allValue = '' }: { value?: string; onChange: (country: string | null) => void; allValue?: string }) {
   return (
-    <select className="form-select form-select-solid w-md-175px" aria-label="Pays" value={value ?? ''} onChange={(e) => onChange(e.target.value || null)}>
-      <option value="">Tous les pays</option>
+    <select className="form-select form-select-solid w-md-175px" aria-label="Pays" value={value ?? allValue} onChange={(e) => onChange(e.target.value || null)}>
+      <option value={allValue}>Tous les pays</option>
       {COUNTRIES.map((c) => <option key={c} value={c}>{c}</option>)}
     </select>
   );
@@ -48,6 +49,8 @@ function CountrySelect({ value, onChange }: { value?: string; onChange: (country
 function withCurrent(current: string | undefined, options: string[] | undefined): string[] {
   return [...new Set([...(current ? [current] : []), ...(options ?? [])])];
 }
+
+const ALL_COUNTRIES = 'tous';
 
 function Pill({ active, onClick, children }: { active: boolean; onClick: () => void; children: ReactNode }) {
   return (
@@ -60,7 +63,9 @@ function Pill({ active, onClick, children }: { active: boolean; onClick: () => v
 function Institutions() {
   const [params, setParam] = useUrlParams();
   const { text, setText, value: q } = useUrlSearch();
-  const country = params.get('pays') ?? undefined;
+  // Établissements du Niger par défaut (pays de l'élève) ; « tous » = tous les pays.
+  const countryParam = params.get('pays') ?? 'Niger';
+  const country = countryParam === ALL_COUNTRIES ? undefined : countryParam;
   const region = params.get('region') ?? undefined;
   const city = params.get('ville') ?? undefined;
   const type = (params.get('statut') as InstitutionType | null) ?? undefined;
@@ -74,14 +79,16 @@ function Institutions() {
   const regionOptions = isNiger ? REGIONS : withCurrent(region, regions.data);
   // Les régions et villes dépendent du pays : on les oublie en changeant de pays
   // (sauf entre « tous les pays » et Niger, qui proposent les mêmes régions).
-  const changeCountry = (value: string | null) =>
-    setParam(!value || value === 'Niger' ? { pays: value, ville: null } : { pays: value, region: null, ville: null });
+  const changeCountry = (value: string | null) => {
+    const pays = value === 'Niger' ? null : value; // Niger : valeur par défaut, absente de l'URL
+    setParam(!value || value === 'Niger' || value === ALL_COUNTRIES ? { pays, ville: null } : { pays, region: null, ville: null });
+  };
 
   return (
     <>
       <div className="d-flex flex-column flex-md-row gap-3 mb-4">
         <SearchInput value={text} onChange={setText} placeholder="Nom, sigle ou ville : EMIG, ENCG, Agadir…" label="Rechercher un établissement" />
-        <CountrySelect value={country} onChange={changeCountry} />
+        <CountrySelect value={countryParam} onChange={changeCountry} allValue={ALL_COUNTRIES} />
         {geo === 'region' && (
           <select className="form-select form-select-solid w-md-200px" aria-label={isNiger ? 'Région du Niger' : 'Région'} value={region ?? ''} onChange={(e) => setParam('region', e.target.value || null)}>
             <option value="">{country ? 'Toutes les régions' : 'Régions du Niger'}</option>
@@ -101,7 +108,7 @@ function Institutions() {
           <Pill key={t.value} active={type === t.value} onClick={() => setParam('statut', t.value)}>{t.label}</Pill>
         ))}
         <span className="vr mx-1 d-none d-sm-inline-block" />
-        <Pill active={documented} onClick={() => setParam('detail', documented ? null : '1')}>Avec formations détaillées</Pill>
+        <Pill active={documented} onClick={() => setParam('detail', documented ? null : '1')}>Avec formations</Pill>
       </div>
       <PagedGrid
         query={query}
@@ -179,7 +186,7 @@ export function CatalogPage() {
       {/* key : la recherche saisie ne passe pas d'un onglet à l'autre */}
       {tab === 'etablissements' ? <Institutions key="i" /> : <Programs key="p" serie={profile.data?.serie} />}
       <div className="text-gray-600 fs-7 mt-8">
-        Les formations détaillées ne concernent pour l'instant qu'une partie des établissements. Vérifie toujours les conditions d'admission auprès de l'école.
+        Les formations ne sont pour l'instant renseignées que pour une partie des établissements. Vérifie toujours les conditions d'admission auprès de l'école.
       </div>
     </PageShell>
   );

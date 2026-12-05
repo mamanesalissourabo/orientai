@@ -41,7 +41,8 @@ describe('CatalogPage', () => {
 
   it('applique les filtres de l’URL et charge la page suivante à la demande', () => {
     render(<MemoryRouter initialEntries={['/catalogue?region=Maradi&statut=public&q=ecole']}><CatalogPage /></MemoryRouter>);
-    expect(useInstitutions).toHaveBeenLastCalledWith({ q: 'ecole', country: undefined, region: 'Maradi', city: undefined, type: 'public', with_programs: undefined });
+    // Niger par défaut (pays de l'élève).
+    expect(useInstitutions).toHaveBeenLastCalledWith({ q: 'ecole', country: 'Niger', region: 'Maradi', city: undefined, type: 'public', with_programs: undefined });
     expect(screen.getByText('2+ résultats')).toBeTruthy();
     fireEvent.click(screen.getByText('Voir plus'));
     expect(fetchNextPage).toHaveBeenCalledOnce();
@@ -72,6 +73,15 @@ describe('CatalogPage', () => {
     expect(screen.queryByLabelText('Ville')).toBeNull();
     fireEvent.change(screen.getByLabelText('Région'), { target: { value: 'Bretagne' } });
     expect(useInstitutions).toHaveBeenLastCalledWith({ q: undefined, country: 'France', region: 'Bretagne', city: undefined, type: undefined, with_programs: undefined });
+  });
+
+  it('propose « Tous les pays » malgré le Niger par défaut', () => {
+    render(<MemoryRouter initialEntries={['/catalogue']}><CatalogPage /></MemoryRouter>);
+    expect((screen.getByLabelText('Pays') as HTMLSelectElement).value).toBe('Niger');
+    fireEvent.change(screen.getByLabelText('Pays'), { target: { value: 'tous' } });
+    expect(useInstitutions).toHaveBeenLastCalledWith({ q: undefined, country: undefined, region: undefined, city: undefined, type: undefined, with_programs: undefined });
+    fireEvent.change(screen.getByLabelText('Pays'), { target: { value: 'Niger' } });
+    expect(useInstitutions).toHaveBeenLastCalledWith({ q: undefined, country: 'Niger', region: undefined, city: undefined, type: undefined, with_programs: undefined });
   });
 
   it("repart de filtres vides en changeant d'onglet", () => {

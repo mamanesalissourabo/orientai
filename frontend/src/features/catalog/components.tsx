@@ -25,7 +25,7 @@ export function InstitutionCard({ institution: i }: { institution: InstitutionSu
         <span className={`badge fs-8 ${typeBadge(i.type)}`}>{typeLabel(i.type)}</span>
         {i.program_count > 0 && (
           <span className="badge badge-light-success fs-8">
-            {i.program_count} formation{i.program_count > 1 ? 's' : ''} détaillée{i.program_count > 1 ? 's' : ''}
+            {i.program_count} formation{i.program_count > 1 ? 's' : ''}
           </span>
         )}
       </div>

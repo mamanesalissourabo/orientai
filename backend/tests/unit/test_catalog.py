@@ -125,6 +125,16 @@ def test_real_dataset_is_valid_and_sourced() -> None:
     assert len(universities) == 70 and all(i.type == "public" for i in universities)
     public = [i for i in by_country["Maroc"] if i.source == "amci-repertoire-2025-2026"]
     assert len(public) == 46 and all(i.type == "public" for i in public)
+    # Privé : filières accréditées (liste 2024-2025) rattachées aux établissements autorisés.
+    accredited = [
+        p
+        for i in by_country["Maroc"]
+        if i.type == "prive"
+        for p in i.programs
+        if p.source == "mesrsi-filieres-accreditees-2024-2025"
+    ]
+    assert len(accredited) > 400
+    assert all("accréditation jusqu'à la fin" in (p.admission_notes or "") for p in accredited)
     ensa = next(i for i in by_country["Maroc"] if i.slug == "ma-ensa")
     assert len(ensa.cities) == 13 and ensa.valid_until == date(2027, 8, 31)
     # Fiche multi-villes : villes propres (sans précision entre parenthèses) pour le filtre.

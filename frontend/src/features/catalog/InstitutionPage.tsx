@@ -57,7 +57,7 @@ function Detail({ i, serie }: { i: InstitutionDetail; serie?: string | null }) {
         <h2 className="fs-5 fw-bold text-gray-900 mb-3">Formations{i.programs.length > 0 && ` (${i.programs.length})`}</h2>
         {i.programs.length === 0 ? (
           <div className="text-gray-600">
-            Les formations de cet établissement ne sont pas encore détaillées ici. Consulte son site ou contacte-le directement.
+            Les formations de cet établissement ne sont pas encore renseignées ici. Consulte son site ou contacte-le directement.
           </div>
         ) : (
           <div className="row g-4">
