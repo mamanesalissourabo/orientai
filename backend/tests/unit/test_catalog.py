@@ -147,6 +147,15 @@ def test_real_dataset_is_valid_and_sourced() -> None:
     assert escep.type == "public"
     emig = next(i for i in dataset.institutions if i.slug == "emig")
     assert all(p.series == ["C", "D", "E", "F"] for p in emig.programs if p.level == "bts_dts")
+    # Privé nigérien : offres de la liste MESRI de décembre 2017, signalées comme à vérifier.
+    listed = {
+        i.slug: [p for p in i.programs if p.source == "mesri-liste-esp-2017"]
+        for i in by_country["Niger"]
+    }
+    assert sum(1 for ps in listed.values() if ps) > 100
+    assert all("à vérifier" in (p.admission_notes or "") for ps in listed.values() for p in ps)
+    escae = {(p.level, p.name) for p in listed["escae-niamey"]}
+    assert ("master", "Master professionnel en Assurance") in escae
 
 
 def test_dataset_rejects_unknown_source(tmp_path: Path) -> None:
