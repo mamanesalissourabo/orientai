@@ -24,6 +24,7 @@ export const router = createBrowserRouter([
       { path: 'famille/:studentId', lazy: () => import('@/features/family/ChildProfilePage').then((m) => ({ Component: m.ChildProfilePage })) },
       { path: 'notifications', lazy: () => import('@/features/notifications/NotificationsPage').then((m) => ({ Component: m.NotificationsPage })) },
       { path: 'profil', lazy: () => import('@/features/profile/ProfilePage').then((m) => ({ Component: m.ProfilePage })) },
+      { path: 'admin', lazy: () => import('@/features/admin/AdminPage').then((m) => ({ Component: m.AdminPage })) },
       { path: 'bienvenue', lazy: () => import('@/features/profile/OnboardingPage').then((m) => ({ Component: m.OnboardingPage })) },
       { path: '*', element: <Navigate to="/chat" replace /> },
     ],

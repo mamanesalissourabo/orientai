@@ -1,4 +1,4 @@
-import { Building2, History, HeartHandshake, LogOut, MessageSquare, Moon, PanelLeft, PanelRight, Sparkles, Sun, Trash2, Trophy, UserRound, X } from 'lucide-react';
+import { Building2, History, HeartHandshake, LogOut, MessageSquare, Moon, PanelLeft, PanelRight, ShieldCheck, Sparkles, Sun, Trash2, Trophy, UserRound, X } from 'lucide-react';
 import { useRef, useState, type RefObject } from 'react';
 import { Link, NavLink, useNavigate, useParams } from 'react-router';
 
@@ -82,6 +82,7 @@ function MainNav({ onNavigate }: { onNavigate: () => void }) {
       </NavLink>
       <FamilyLink onNavigate={onNavigate} />
       <ProfileLink onNavigate={onNavigate} />
+      <AdminLink onNavigate={onNavigate} />
     </nav>
   );
 }
@@ -118,6 +119,18 @@ function ProfileLink({ onNavigate }: { onNavigate: () => void }) {
       {completion !== undefined && completion < 100 && (
         <span className="badge badge-light-primary" title="Profil complété">{completion} %</span>
       )}
+    </NavLink>
+  );
+}
+
+/** Back-office : visible des seuls administrateurs. */
+function AdminLink({ onNavigate }: { onNavigate: () => void }) {
+  const user = useCurrentUser();
+  if (!user.roles.includes('admin')) return null;
+  return (
+    <NavLink to="/admin" className={({ isActive }) => `kt-ai-history-item mb-1 ${isActive ? 'active' : ''}`} onClick={onNavigate}>
+      <ShieldCheck size={18} strokeWidth={1.8} />
+      <span className="flex-grow-1 fw-semibold">Back-office</span>
     </NavLink>
   );
 }
@@ -259,6 +272,11 @@ export function Rail({ onExpand }: { onExpand: () => void }) {
         <NavLink to="/profil" className={iconBtn} title="Mon profil" aria-label="Mon profil">
           <UserRound size={20} strokeWidth={1.8} />
         </NavLink>
+        {user.roles.includes('admin') && (
+          <NavLink to="/admin" className={iconBtn} title="Back-office" aria-label="Back-office">
+            <ShieldCheck size={20} strokeWidth={1.8} />
+          </NavLink>
+        )}
 
         <div className="mt-auto">
           <button

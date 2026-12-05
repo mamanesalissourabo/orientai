@@ -570,6 +570,91 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Overview */
+        get: operations["overview_api_v1_admin_overview_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/freshness": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Freshness */
+        get: operations["freshness_api_v1_admin_freshness_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/imports/{kind}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Run Import */
+        post: operations["run_import_api_v1_admin_imports__kind__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/ingestion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start Ingestion */
+        post: operations["start_ingestion_api_v1_admin_ingestion_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Runs */
+        get: operations["runs_api_v1_admin_runs_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -680,6 +765,14 @@ export interface components {
             /** Other Conditions */
             other_conditions: string[];
         };
+        /** DatasetState */
+        DatasetState: {
+            kind: components["schemas"]["RunKind"];
+            last_run: components["schemas"]["RunRead"] | null;
+            /** Changed */
+            changed: boolean;
+            progress?: components["schemas"]["IngestionProgressRead"] | null;
+        };
         /** Eligibility */
         Eligibility: {
             status: components["schemas"]["EligibilityStatus"];
@@ -717,6 +810,41 @@ export interface components {
              */
             stale: boolean;
         };
+        /** FreshnessCount */
+        FreshnessCount: {
+            kind: components["schemas"]["ItemKind"];
+            /** Total */
+            total: number;
+            /** A Verifier */
+            a_verifier: number;
+            /** Bientot */
+            bientot: number;
+        };
+        /** FreshnessItemRead */
+        FreshnessItemRead: {
+            kind: components["schemas"]["ItemKind"];
+            /** Key */
+            key: string;
+            /** Name */
+            name: string;
+            /**
+             * Verified On
+             * Format: date
+             */
+            verified_on: string;
+            /** Age Days */
+            age_days: number;
+            status: components["schemas"]["FreshnessStatus"];
+            /** File */
+            file: string;
+            /** Url */
+            url: string | null;
+        };
+        /**
+         * FreshnessStatus
+         * @enum {string}
+         */
+        FreshnessStatus: "a_verifier" | "bientot" | "ok";
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -730,6 +858,13 @@ export interface components {
             version: string;
             /** Environment */
             environment: string;
+        };
+        /** IngestionProgressRead */
+        IngestionProgressRead: {
+            /** Embedded */
+            embedded: number;
+            /** Total */
+            total: number;
         };
         /** InstitutionDetail */
         InstitutionDetail: {
@@ -785,6 +920,11 @@ export interface components {
          * @enum {string}
          */
         InstitutionType: "public" | "prive";
+        /**
+         * ItemKind
+         * @enum {string}
+         */
+        ItemKind: "etablissement" | "opportunite" | "source" | "document";
         /** KeyDate */
         KeyDate: {
             /**
@@ -990,6 +1130,21 @@ export interface components {
             /** @description Calculée pour un bachelier d'après son profil */
             eligibility?: components["schemas"]["Eligibility"] | null;
         };
+        /** Overview */
+        Overview: {
+            /** Stats */
+            stats: {
+                [key: string]: number;
+            };
+            /** Datasets */
+            datasets: components["schemas"]["DatasetState"][];
+            /** Freshness */
+            freshness: components["schemas"]["FreshnessCount"][];
+            /** Stale After Days */
+            stale_after_days: number;
+            /** Errors */
+            errors: string[];
+        };
         /** ParentProfileRead */
         ParentProfileRead: {
             lien: components["schemas"]["LienParental"] | null;
@@ -1066,6 +1221,39 @@ export interface components {
          * @enum {string}
          */
         Role: "bachelier" | "parent" | "admin";
+        /**
+         * RunKind
+         * @enum {string}
+         */
+        RunKind: "catalogue" | "opportunites" | "ingestion";
+        /** RunRead */
+        RunRead: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            kind: components["schemas"]["RunKind"];
+            status: components["schemas"]["RunStatus"];
+            /**
+             * Started At
+             * Format: date-time
+             */
+            started_at: string;
+            /** Finished At */
+            finished_at: string | null;
+            /** Summary */
+            summary: {
+                [key: string]: unknown;
+            };
+            /** Error */
+            error: string | null;
+        };
+        /**
+         * RunStatus
+         * @enum {string}
+         */
+        RunStatus: "en_cours" | "reussi" | "echec";
         /** SaveRequest */
         SaveRequest: {
             /** @default interesse */
@@ -2314,6 +2502,141 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    overview_api_v1_admin_overview_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Overview"];
+                };
+            };
+        };
+    };
+    freshness_api_v1_admin_freshness_get: {
+        parameters: {
+            query?: {
+                kind?: components["schemas"]["ItemKind"] | null;
+                status?: components["schemas"]["FreshnessStatus"] | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FreshnessItemRead"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    run_import_api_v1_admin_imports__kind__post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                kind: components["schemas"]["RunKind"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    start_ingestion_api_v1_admin_ingestion_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunRead"];
+                };
+            };
+        };
+    };
+    runs_api_v1_admin_runs_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunRead"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
             };
         };
     };
