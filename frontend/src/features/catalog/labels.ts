@@ -24,6 +24,9 @@ export const INSTITUTION_TYPES: { value: InstitutionType; label: string }[] = [
 ];
 export const typeLabel = (type: InstitutionType) => INSTITUTION_TYPES.find((t) => t.value === type)?.label ?? type;
 
+// Pays couverts par le catalogue.
+export const COUNTRIES = ['Niger', 'Maroc'];
+
 // Les huit régions du Niger.
 export const REGIONS = ['Agadez', 'Diffa', 'Dosso', 'Maradi', 'Niamey', 'Tahoua', 'Tillabéri', 'Zinder'];
 

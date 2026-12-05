@@ -11,7 +11,7 @@ import { Spinner } from '@/shared/ui/Spinner';
 
 import { useInstitutions, usePrograms, type InstitutionType, type ProgramLevel } from './api';
 import { InstitutionCard, ProgramCard } from './components';
-import { INSTITUTION_TYPES, LEVELS, REGIONS } from './labels';
+import { COUNTRIES, INSTITUTION_TYPES, LEVELS, REGIONS } from './labels';
 
 /** Liste paginée : résultats, puis « Voir plus » tant que le serveur en renvoie. */
 function PagedGrid<T>({ query, render, empty }: { query: UseInfiniteQueryResult<InfiniteData<T[]>>; render: (item: T) => ReactNode; empty: string }) {
@@ -35,6 +35,15 @@ function PagedGrid<T>({ query, render, empty }: { query: UseInfiniteQueryResult<
   );
 }
 
+function CountrySelect({ value, onChange }: { value?: string; onChange: (country: string | null) => void }) {
+  return (
+    <select className="form-select form-select-solid w-md-175px" aria-label="Pays" value={value ?? ''} onChange={(e) => onChange(e.target.value || null)}>
+      <option value="">Tous les pays</option>
+      {COUNTRIES.map((c) => <option key={c} value={c}>{c}</option>)}
+    </select>
+  );
+}
+
 function Pill({ active, onClick, children }: { active: boolean; onClick: () => void; children: ReactNode }) {
   return (
     <button type="button" aria-pressed={active} className={`btn btn-sm kt-choice ${active ? 'active' : ''}`} onClick={onClick}>
@@ -46,19 +55,27 @@ function Pill({ active, onClick, children }: { active: boolean; onClick: () => v
 function Institutions() {
   const [params, setParam] = useUrlParams();
   const { text, setText, value: q } = useUrlSearch();
+  const country = params.get('pays') ?? undefined;
   const region = params.get('region') ?? undefined;
   const type = (params.get('statut') as InstitutionType | null) ?? undefined;
   const documented = params.get('detail') === '1';
-  const query = useInstitutions({ q, region, type, with_programs: documented || undefined });
+  const query = useInstitutions({ q, country, region, type, with_programs: documented || undefined });
+  // Les régions proposées sont celles du Niger : choisir un autre pays les retire.
+  const showRegions = !country || country === 'Niger';
+  const changeCountry = (value: string | null) =>
+    setParam(value && value !== 'Niger' ? { pays: value, region: null } : { pays: value });
 
   return (
     <>
       <div className="d-flex flex-column flex-md-row gap-3 mb-4">
-        <SearchInput value={text} onChange={setText} placeholder="Nom ou sigle : EMIG, université…" label="Rechercher un établissement" />
-        <select className="form-select form-select-solid w-md-200px" aria-label="Région" value={region ?? ''} onChange={(e) => setParam('region', e.target.value || null)}>
-          <option value="">Toutes les régions</option>
-          {REGIONS.map((r) => <option key={r} value={r}>{r}</option>)}
-        </select>
+        <SearchInput value={text} onChange={setText} placeholder="Nom, sigle ou ville : EMIG, ENCG, Agadir…" label="Rechercher un établissement" />
+        <CountrySelect value={country} onChange={changeCountry} />
+        {showRegions && (
+          <select className="form-select form-select-solid w-md-200px" aria-label="Région du Niger" value={region ?? ''} onChange={(e) => setParam('region', e.target.value || null)}>
+            <option value="">{country ? 'Toutes les régions' : 'Régions du Niger'}</option>
+            {REGIONS.map((r) => <option key={r} value={r}>{r}</option>)}
+          </select>
+        )}
       </div>
       <div className="d-flex flex-wrap gap-2 mb-6">
         <Pill active={!type} onClick={() => setParam('statut', null)}>Tous</Pill>
@@ -84,13 +101,15 @@ function Institutions() {
 function Programs({ serie }: { serie?: string | null }) {
   const [params, setParam] = useUrlParams();
   const { text, setText, value: q } = useUrlSearch();
+  const country = params.get('pays') ?? undefined;
   const level = (params.get('niveau') as ProgramLevel | null) ?? undefined;
-  const query = usePrograms({ q, level });
+  const query = usePrograms({ q, country, level });
 
   return (
     <>
       <div className="d-flex flex-column flex-md-row gap-3 mb-6">
         <SearchInput value={text} onChange={setText} placeholder="Domaine, formation, école : génie civil, santé…" label="Rechercher une formation" />
+        <CountrySelect value={country} onChange={(value) => setParam('pays', value)} />
         <select className="form-select form-select-solid w-md-200px" aria-label="Niveau" value={level ?? ''} onChange={(e) => setParam('niveau', e.target.value || null)}>
           <option value="">Tous les niveaux</option>
           {Object.entries(LEVELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
@@ -122,7 +141,7 @@ export function CatalogPage() {
   ] as const;
 
   return (
-    <PageShell title="Établissements & formations" subtitle="Enseignement supérieur au Niger, d'après l'annuaire officiel et les sites des écoles." wide>
+    <PageShell title="Établissements & formations" subtitle="Enseignement supérieur au Niger et au Maroc, d'après les listes officielles et les sites des écoles." wide>
       <ul className="nav nav-tabs nav-line-tabs fs-6 fw-semibold mb-6" role="tablist">
         {tabs.map((t) => (
           <li className="nav-item" key={t.id}>

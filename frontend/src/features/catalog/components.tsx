@@ -16,7 +16,8 @@ export function SerieBadge({ admitted, serie }: { admitted: string[]; serie: str
 }
 
 export function InstitutionCard({ institution: i }: { institution: InstitutionSummary }) {
-  const place = [i.city, i.region && i.region !== i.city ? i.region : null].filter(Boolean).join(', ') || i.country;
+  // Le pays n'est rappelé que hors du Niger (pays de l'élève).
+  const place = [i.city, i.region && i.region !== i.city ? i.region : null, i.country !== 'Niger' || !i.city ? i.country : null].filter(Boolean).join(', ');
   return (
     <Link to={`/catalogue/${i.slug}`} className="kt-opp-card h-100 d-flex flex-column text-reset">
       <div className="d-flex flex-wrap gap-2 mb-2">

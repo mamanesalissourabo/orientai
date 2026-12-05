@@ -9,8 +9,8 @@ export type InstitutionType = Schemas['InstitutionType'];
 export type AccessMode = Schemas['AccessMode'];
 export type ProgramLevel = Schemas['ProgramLevel'];
 
-export type InstitutionFilters = { q?: string; region?: string; type?: InstitutionType; with_programs?: boolean };
-export type ProgramFilters = { q?: string; level?: ProgramLevel };
+export type InstitutionFilters = { q?: string; country?: string; region?: string; type?: InstitutionType; with_programs?: boolean };
+export type ProgramFilters = { q?: string; country?: string; level?: ProgramLevel };
 
 export const PAGE_SIZE = 30;
 

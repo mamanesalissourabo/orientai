@@ -35,16 +35,23 @@ describe('CatalogPage', () => {
 
   it('applique les filtres de l’URL et charge la page suivante à la demande', () => {
     render(<MemoryRouter initialEntries={['/catalogue?region=Maradi&statut=public&q=ecole']}><CatalogPage /></MemoryRouter>);
-    expect(useInstitutions).toHaveBeenLastCalledWith({ q: 'ecole', region: 'Maradi', type: 'public', with_programs: undefined });
+    expect(useInstitutions).toHaveBeenLastCalledWith({ q: 'ecole', country: undefined, region: 'Maradi', type: 'public', with_programs: undefined });
     expect(screen.getByText('2+ résultats')).toBeTruthy();
     fireEvent.click(screen.getByText('Voir plus'));
     expect(fetchNextPage).toHaveBeenCalledOnce();
   });
 
+  it('choisir le Maroc retire le filtre de région du Niger', () => {
+    render(<MemoryRouter initialEntries={['/catalogue?region=Maradi']}><CatalogPage /></MemoryRouter>);
+    fireEvent.change(screen.getByLabelText('Pays'), { target: { value: 'Maroc' } });
+    expect(useInstitutions).toHaveBeenLastCalledWith({ q: undefined, country: 'Maroc', region: undefined, type: undefined, with_programs: undefined });
+    expect(screen.queryByLabelText('Région du Niger')).toBeNull();
+  });
+
   it("repart de filtres vides en changeant d'onglet", () => {
     render(<MemoryRouter initialEntries={['/catalogue?region=Maradi&q=ecole']}><CatalogPage /></MemoryRouter>);
     fireEvent.click(screen.getByRole('tab', { name: 'Formations' }));
-    expect(usePrograms).toHaveBeenLastCalledWith({ q: undefined, level: undefined });
+    expect(usePrograms).toHaveBeenLastCalledWith({ q: undefined, country: undefined, level: undefined });
     expect(screen.getByText('Aucune formation ne correspond.')).toBeTruthy();
   });
 });

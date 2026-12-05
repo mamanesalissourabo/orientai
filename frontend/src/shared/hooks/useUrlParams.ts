@@ -3,16 +3,23 @@ import { useSearchParams } from 'react-router';
 
 import { useDebounced } from './useDebounced';
 
-/** Filtres gardés dans l'URL : partageables, et retrouvés en revenant en arrière. */
+/**
+ * Filtres gardés dans l'URL : partageables, et retrouvés en revenant en arrière.
+ * `set('pays', 'Maroc')` ou, pour changer plusieurs filtres à la fois (deux appels successifs
+ * ne se cumulent pas), `set({ pays: 'Maroc', region: null })`.
+ */
 export function useUrlParams() {
   const [params, setParams] = useSearchParams();
   const set = useCallback(
-    (name: string, value: string | null) =>
+    (nameOrValues: string | Record<string, string | null>, value: string | null = null) =>
       setParams(
         (current) => {
           const next = new URLSearchParams(current);
-          if (value) next.set(name, value);
-          else next.delete(name);
+          const values = typeof nameOrValues === 'string' ? { [nameOrValues]: value } : nameOrValues;
+          for (const [name, v] of Object.entries(values)) {
+            if (v) next.set(name, v);
+            else next.delete(name);
+          }
           return next;
         },
         { replace: true },
