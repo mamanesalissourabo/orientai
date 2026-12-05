@@ -43,11 +43,11 @@ sources:
   country: Maroc
   source: MESRSI Maroc — Universités/établissements privés reconnus par l'État
   date: '2025-09-01'
-- file: pdf/Répertoire des établissements au Maroc 2024-2025.pdf
+- file: pdf/Répertoire des établissements au Maroc 2025-2026.pdf
   type: université
   country: Maroc
-  source: AMCI / MESRSI Maroc — Répertoire des établissements
-  date: '2024-09-01'
+  source: "AMCI — Répertoire indicatif des établissements publics marocains 2025/2026, https://www.amci.ma/sites/default/files/2025-07/repertoire-des-etablissements-2025-2026.pdf"
+  date: '2025-04-01'
 
 # --- Bourses d'études (fiches sourcées, recherche web du 2026-07-02) ---
 # Bourses ouvertes aux bacheliers nigériens par destination. Chaque fiche cite

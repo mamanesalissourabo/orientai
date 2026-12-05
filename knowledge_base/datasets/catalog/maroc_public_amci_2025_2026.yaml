@@ -1,0 +1,1899 @@
+# Catalogue — établissements publics marocains ouverts aux étudiants étrangers.
+#
+# Source unique : répertoire indicatif AMCI des établissements publics marocains
+# d'enseignement supérieur, année académique 2025-2026 (édition d'avril 2025, la plus
+# récente publiée au 2026-12-05). Une fiche par TYPE d'établissement, comme dans le
+# répertoire (ex. « Écoles Nationales de Commerce et de Gestion » et ses villes).
+#
+# RÈGLES de transcription :
+# - séries : seulement les lettres écrites dans le répertoire (C, D) ; « toutes séries »
+#   = [A, C, D, E, F, G] ; séries marocaines (sciences mathématiques, expérimentales…)
+#   = liste vide, condition recopiée dans admission_notes ;
+# - access_mode : « concours » si le répertoire mentionne concours ou test d'admission,
+#   sinon « dossier » (candidature AMCI) ;
+# - années (bac 2025, âge au 31/12/2025) : celles de l'édition 2025-2026, à mettre à
+#   jour avec l'édition suivante (valid_until marque la fin de l'année académique).
+# Candidature d'un bachelier nigérien : ANAB → AMCI (voir knowledge_base/bourses/maroc_bourses.md).
+# Import : make seed-catalog (ou bouton « Importer les YAML » du back-office).
+
+sources:
+- {key: amci-repertoire-2025-2026, title: Répertoire indicatif des établissements publics marocains d'enseignement
+    supérieur — 2025/2026, url: 'https://www.amci.ma/sites/default/files/2025-07/repertoire-des-etablissements-2025-2026.pdf',
+  publisher: Agence Marocaine de Coopération Internationale (AMCI), consulted_on: 2026-12-05}
+institutions:
+- slug: ma-fmph
+  name: Facultés de Médecine et de Pharmacie
+  acronym: FMPh
+  type: public
+  country: Maroc
+  description: 'Établissements publics (répertoire indicatif AMCI 2025-2026 : conditions d''accès des
+    étudiants étrangers). Villes : Agadir, Beni Mellal, Casablanca, Errachidia, Fès, Guelmim, Marrakech,
+    Oujda, Rabat, Laâyoune, Tanger.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Médecine générale
+    level: doctorat
+    domain: Médecine
+    duration_years: 7
+    access_mode: dossier
+    series: [C, D]
+    admission_notes: 'Bac C, D ou sciences agronomiques obtenu en 2025, mention Excellent, TB ou B ; moyenne
+      ≥ 16/20 dans les matières de base. Âge maximal : 20 ans au 31/12/2025.'
+    careers: [Médecine]
+  - name: Pharmacie
+    level: doctorat
+    domain: Pharmacie
+    duration_years: 6
+    access_mode: dossier
+    series: [C, D]
+    admission_notes: 'Bac C, D ou sciences agronomiques obtenu en 2025, mention Excellent, TB ou B ; moyenne
+      ≥ 16/20 dans les matières de base. Âge maximal : 20 ans au 31/12/2025. Option proposée à Rabat,
+      Casablanca, Fès, Marrakech et Tanger.'
+    careers: [Pharmacie]
+- slug: ma-fmd
+  name: Facultés de Médecine Dentaire
+  acronym: FMD
+  type: public
+  country: Maroc
+  description: 'Établissements publics (répertoire indicatif AMCI 2025-2026 : conditions d''accès des
+    étudiants étrangers). Villes : Casablanca, Rabat.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Médecine dentaire
+    level: doctorat
+    domain: Médecine dentaire
+    duration_years: 6
+    access_mode: dossier
+    series: [C, D]
+    admission_notes: 'Bac C ou D obtenu en 2025, mention Excellent, TB ou B ; moyenne ≥ 16/20 dans les
+      matières de base. Âge maximal : 20 ans au 31/12/2025.'
+    careers: [Chirurgie dentaire]
+- slug: ma-fs
+  name: Facultés des Sciences
+  acronym: FS
+  type: public
+  country: Maroc
+  description: 'Établissements publics (répertoire indicatif AMCI 2025-2026 : conditions d''accès des
+    étudiants étrangers). Villes : Agadir, Casablanca, El Jadida, Fès, Kenitra, Marrakech, Meknès, Oujda,
+    Rabat, Tétouan.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Mathématiques et Applications
+    level: licence
+    domain: Mathématiques
+    duration_years: 3
+    access_mode: dossier
+    series: [C, D]
+    admission_notes: 'Bac C ou D obtenu en 2025, mention TB, B ou AB ; moyenne ≥ 12/20 dans les matières
+      de base. Âge maximal : 23 ans au 31/12/2025.'
+  - name: Mathématiques et Informatique
+    level: licence
+    domain: Informatique
+    duration_years: 3
+    access_mode: dossier
+    series: [C, D]
+    admission_notes: 'Bac C ou D obtenu en 2025, mention TB, B ou AB ; moyenne ≥ 12/20 dans les matières
+      de base. Âge maximal : 23 ans au 31/12/2025.'
+  - name: Physique
+    level: licence
+    domain: Physique
+    duration_years: 3
+    access_mode: dossier
+    series: [C, D]
+    admission_notes: 'Bac C ou D obtenu en 2025, mention TB, B ou AB ; moyenne ≥ 12/20 dans les matières
+      de base. Âge maximal : 23 ans au 31/12/2025.'
+  - name: Chimie
+    level: licence
+    domain: Chimie
+    duration_years: 3
+    access_mode: dossier
+    series: [C, D]
+    admission_notes: 'Bac C ou D obtenu en 2025, mention TB, B ou AB ; moyenne ≥ 12/20 dans les matières
+      de base. Âge maximal : 23 ans au 31/12/2025.'
+  - name: Sciences de la Vie
+    level: licence
+    domain: Biologie
+    duration_years: 3
+    access_mode: dossier
+    series: [C, D]
+    admission_notes: 'Bac C ou D obtenu en 2025, mention TB, B ou AB ; moyenne ≥ 12/20 dans les matières
+      de base. Âge maximal : 23 ans au 31/12/2025.'
+  - name: Sciences de la Terre et de l'Univers
+    level: licence
+    domain: Géologie
+    duration_years: 3
+    access_mode: dossier
+    series: [C, D]
+    admission_notes: 'Bac C ou D obtenu en 2025, mention TB, B ou AB ; moyenne ≥ 12/20 dans les matières
+      de base. Âge maximal : 23 ans au 31/12/2025.'
+- slug: ma-fst
+  name: Facultés des Sciences et Techniques
+  acronym: FST
+  type: public
+  country: Maroc
+  description: 'Établissements publics (répertoire indicatif AMCI 2025-2026 : conditions d''accès des
+    étudiants étrangers). Villes : Al Hoceima, Beni Mellal, Errachidia, Fès, Marrakech, Mohammedia, Settat,
+    Tanger.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Mathématiques – Informatique – Physique
+    level: licence
+    domain: Sciences et techniques
+    duration_years: 3
+    access_mode: dossier
+    series: [C, D]
+    admission_notes: 'Bac C, D, physique, sciences de la vie et de la terre, sciences agronomiques, sciences
+      et technologies électriques ou mécaniques obtenu en 2025, mention TB, B ou AB ; moyenne ≥ 13/20
+      dans les matières de base. Âge maximal : 22 ans au 31/12/2025.'
+  - name: Mathématiques – Informatique – Physique – Chimie
+    level: licence
+    domain: Sciences et techniques
+    duration_years: 3
+    access_mode: dossier
+    series: [C, D]
+    admission_notes: 'Bac C, D, physique, sciences de la vie et de la terre, sciences agronomiques, sciences
+      et technologies électriques ou mécaniques obtenu en 2025, mention TB, B ou AB ; moyenne ≥ 13/20
+      dans les matières de base. Âge maximal : 22 ans au 31/12/2025.'
+  - name: Biologie – Chimie – Géologie
+    level: licence
+    domain: Sciences et techniques
+    duration_years: 3
+    access_mode: dossier
+    series: [C, D]
+    admission_notes: 'Bac C, D, physique, sciences de la vie et de la terre, sciences agronomiques, sciences
+      et technologies électriques ou mécaniques obtenu en 2025, mention TB, B ou AB ; moyenne ≥ 13/20
+      dans les matières de base. Âge maximal : 22 ans au 31/12/2025.'
+  - name: Génie électrique – Génie mécanique
+    level: licence
+    domain: Génie électrique et mécanique
+    duration_years: 3
+    access_mode: dossier
+    series: [C, D]
+    admission_notes: 'Bac C, D, physique, sciences de la vie et de la terre, sciences agronomiques, sciences
+      et technologies électriques ou mécaniques obtenu en 2025, mention TB, B ou AB ; moyenne ≥ 13/20
+      dans les matières de base. Âge maximal : 22 ans au 31/12/2025.'
+- slug: ma-fsjes
+  name: Facultés des Sciences Juridiques, Économiques et Sociales
+  acronym: FSJES
+  type: public
+  country: Maroc
+  description: 'Établissements publics (répertoire indicatif AMCI 2025-2026 : conditions d''accès des
+    étudiants étrangers). Villes : Agadir, Casablanca, El Jadida, Fès, Marrakech, Meknès, Mohammedia,
+    Oujda, Rabat, Salé, Tanger, Tétouan.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Droit public
+    level: licence
+    domain: Droit
+    duration_years: 3
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac économique, scientifique ou littéraire obtenu en 2024 ou 2025, mention TB, B
+      ou AB. Âge maximal : 23 ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FSJES,
+      FSJP et FEG : vérifier l''offre de chaque faculté.'
+  - name: Droit privé
+    level: licence
+    domain: Droit
+    duration_years: 3
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac économique, scientifique ou littéraire obtenu en 2024 ou 2025, mention TB, B
+      ou AB. Âge maximal : 23 ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FSJES,
+      FSJP et FEG : vérifier l''offre de chaque faculté.'
+  - name: Sciences économiques
+    level: licence
+    domain: Économie
+    duration_years: 3
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac économique, scientifique ou littéraire obtenu en 2024 ou 2025, mention TB, B
+      ou AB. Âge maximal : 23 ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FSJES,
+      FSJP et FEG : vérifier l''offre de chaque faculté.'
+  - name: Gestion
+    level: licence
+    domain: Gestion
+    duration_years: 3
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac économique, scientifique ou littéraire obtenu en 2024 ou 2025, mention TB, B
+      ou AB. Âge maximal : 23 ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FSJES,
+      FSJP et FEG : vérifier l''offre de chaque faculté.'
+- slug: ma-fsjp
+  name: Facultés des Sciences Juridiques et Politiques
+  acronym: FSJP
+  type: public
+  country: Maroc
+  description: 'Établissements publics (répertoire indicatif AMCI 2025-2026 : conditions d''accès des
+    étudiants étrangers). Villes : Kenitra, Settat.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Droit public
+    level: licence
+    domain: Droit
+    duration_years: 3
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac économique, scientifique ou littéraire obtenu en 2024 ou 2025, mention TB, B
+      ou AB. Âge maximal : 23 ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FSJES,
+      FSJP et FEG : vérifier l''offre de chaque faculté.'
+  - name: Droit privé
+    level: licence
+    domain: Droit
+    duration_years: 3
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac économique, scientifique ou littéraire obtenu en 2024 ou 2025, mention TB, B
+      ou AB. Âge maximal : 23 ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FSJES,
+      FSJP et FEG : vérifier l''offre de chaque faculté.'
+  - name: Sciences économiques
+    level: licence
+    domain: Économie
+    duration_years: 3
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac économique, scientifique ou littéraire obtenu en 2024 ou 2025, mention TB, B
+      ou AB. Âge maximal : 23 ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FSJES,
+      FSJP et FEG : vérifier l''offre de chaque faculté.'
+  - name: Gestion
+    level: licence
+    domain: Gestion
+    duration_years: 3
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac économique, scientifique ou littéraire obtenu en 2024 ou 2025, mention TB, B
+      ou AB. Âge maximal : 23 ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FSJES,
+      FSJP et FEG : vérifier l''offre de chaque faculté.'
+- slug: ma-feg
+  name: Facultés d'Économie et de Gestion
+  acronym: FEG
+  type: public
+  country: Maroc
+  description: 'Établissements publics (répertoire indicatif AMCI 2025-2026 : conditions d''accès des
+    étudiants étrangers). Villes : Beni Mellal, Settat, Kenitra, Guelmim.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Droit public
+    level: licence
+    domain: Droit
+    duration_years: 3
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac économique, scientifique ou littéraire obtenu en 2024 ou 2025, mention TB, B
+      ou AB. Âge maximal : 23 ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FSJES,
+      FSJP et FEG : vérifier l''offre de chaque faculté.'
+  - name: Droit privé
+    level: licence
+    domain: Droit
+    duration_years: 3
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac économique, scientifique ou littéraire obtenu en 2024 ou 2025, mention TB, B
+      ou AB. Âge maximal : 23 ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FSJES,
+      FSJP et FEG : vérifier l''offre de chaque faculté.'
+  - name: Sciences économiques
+    level: licence
+    domain: Économie
+    duration_years: 3
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac économique, scientifique ou littéraire obtenu en 2024 ou 2025, mention TB, B
+      ou AB. Âge maximal : 23 ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FSJES,
+      FSJP et FEG : vérifier l''offre de chaque faculté.'
+  - name: Gestion
+    level: licence
+    domain: Gestion
+    duration_years: 3
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac économique, scientifique ou littéraire obtenu en 2024 ou 2025, mention TB, B
+      ou AB. Âge maximal : 23 ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FSJES,
+      FSJP et FEG : vérifier l''offre de chaque faculté.'
+- slug: ma-flsh
+  name: Facultés des Lettres et des Sciences Humaines
+  acronym: FLSH
+  type: public
+  country: Maroc
+  description: 'Établissements publics (répertoire indicatif AMCI 2025-2026 : conditions d''accès des
+    étudiants étrangers). Villes : Agadir, Beni Mellal, Casablanca, El Jadida, Fès, Marrakech, Meknès,
+    Mohammedia, Oujda, Rabat, Tétouan.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Études arabes
+    level: licence
+    domain: Langues et lettres
+    duration_years: 3
+    access_mode: dossier
+    series: &id001 [A, C, D, E, F, G]
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Études françaises
+    level: licence
+    domain: Langues et lettres
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Études anglaises
+    level: licence
+    domain: Langues et lettres
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Études hispaniques
+    level: licence
+    domain: Langues et lettres
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Études allemandes
+    level: licence
+    domain: Langues et lettres
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Études italiennes
+    level: licence
+    domain: Langues et lettres
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Études islamiques
+    level: licence
+    domain: Études islamiques
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Histoire et civilisation
+    level: licence
+    domain: Histoire
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Géographie
+    level: licence
+    domain: Géographie
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Philosophie
+    level: licence
+    domain: Philosophie
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Sociologie
+    level: licence
+    domain: Sociologie
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Psychologie
+    level: licence
+    domain: Psychologie
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+- slug: ma-flal
+  name: Facultés des Langues, des Arts et des Lettres
+  acronym: FLAL
+  type: public
+  country: Maroc
+  description: 'Établissements publics (répertoire indicatif AMCI 2025-2026 : conditions d''accès des
+    étudiants étrangers). Villes : Kenitra, Aït Melloul (Agadir).'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Études arabes
+    level: licence
+    domain: Langues et lettres
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Études françaises
+    level: licence
+    domain: Langues et lettres
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Études anglaises
+    level: licence
+    domain: Langues et lettres
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Études hispaniques
+    level: licence
+    domain: Langues et lettres
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Études allemandes
+    level: licence
+    domain: Langues et lettres
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Études italiennes
+    level: licence
+    domain: Langues et lettres
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Études islamiques
+    level: licence
+    domain: Études islamiques
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Histoire et civilisation
+    level: licence
+    domain: Histoire
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Géographie
+    level: licence
+    domain: Géographie
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Philosophie
+    level: licence
+    domain: Philosophie
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Sociologie
+    level: licence
+    domain: Sociologie
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Psychologie
+    level: licence
+    domain: Psychologie
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+- slug: ma-fshs-kenitra
+  name: Faculté des Sciences Humaines et Sociales de Kenitra
+  acronym: FSHS
+  type: public
+  country: Maroc
+  city: Kenitra
+  description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
+    étrangers). Ville : Kenitra.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Études arabes
+    level: licence
+    domain: Langues et lettres
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Études françaises
+    level: licence
+    domain: Langues et lettres
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Études anglaises
+    level: licence
+    domain: Langues et lettres
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Études hispaniques
+    level: licence
+    domain: Langues et lettres
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Études allemandes
+    level: licence
+    domain: Langues et lettres
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Études italiennes
+    level: licence
+    domain: Langues et lettres
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Études islamiques
+    level: licence
+    domain: Études islamiques
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Histoire et civilisation
+    level: licence
+    domain: Histoire
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Géographie
+    level: licence
+    domain: Géographie
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Philosophie
+    level: licence
+    domain: Philosophie
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Sociologie
+    level: licence
+    domain: Sociologie
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Psychologie
+    level: licence
+    domain: Psychologie
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+- slug: ma-flash-settat
+  name: Faculté des Langues, Arts et Sciences Humaines de Settat
+  acronym: FLASH
+  type: public
+  country: Maroc
+  city: Settat
+  description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
+    étrangers). Ville : Settat.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Études arabes
+    level: licence
+    domain: Langues et lettres
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Études françaises
+    level: licence
+    domain: Langues et lettres
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Études anglaises
+    level: licence
+    domain: Langues et lettres
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Études hispaniques
+    level: licence
+    domain: Langues et lettres
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Études allemandes
+    level: licence
+    domain: Langues et lettres
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Études italiennes
+    level: licence
+    domain: Langues et lettres
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Études islamiques
+    level: licence
+    domain: Études islamiques
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Histoire et civilisation
+    level: licence
+    domain: Histoire
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Géographie
+    level: licence
+    domain: Géographie
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Philosophie
+    level: licence
+    domain: Philosophie
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Sociologie
+    level: licence
+    domain: Sociologie
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+  - name: Psychologie
+    level: licence
+    domain: Psychologie
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2024 ou 2025, mention TB, B ou AB. Âge maximal : 23
+      ans au 31/12/2025. Le répertoire donne ces filières pour l''ensemble FLSH, FLAL, FSHS et FLASH :
+      vérifier l''offre de chaque faculté.'
+- slug: ma-fla-marrakech
+  name: Faculté Allogha Al Arabia de Marrakech
+  acronym: FLA
+  type: public
+  country: Maroc
+  city: Marrakech
+  description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
+    étrangers). Ville : Marrakech.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Études arabes
+    level: licence
+    domain: Langue arabe
+    duration_years: 3
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac série lettres arabes obtenu en 2024 ou 2025, mention TB, B ou AB ; maîtrise
+      de la langue arabe. Âge maximal : 23 ans au 31/12/2025.'
+- slug: ma-fch
+  name: Facultés de la Chariaa
+  acronym: F.Ch
+  type: public
+  country: Maroc
+  description: 'Établissements publics (répertoire indicatif AMCI 2025-2026 : conditions d''accès des
+    étudiants étrangers). Villes : Agadir, Fès.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Chariaa et droit
+    level: licence
+    domain: Études islamiques
+    duration_years: 3
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac série lettres arabes obtenu en 2024 ou 2025, mention TB, B ou AB ; maîtrise
+      de la langue arabe. Âge maximal : 23 ans au 31/12/2025.'
+- slug: ma-foa-tetouan
+  name: Faculté Ossoul Addine de Tétouan
+  acronym: FOA
+  type: public
+  country: Maroc
+  city: Tétouan
+  description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
+    étrangers). Ville : Tétouan.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Ossoul Addine
+    level: licence
+    domain: Études islamiques
+    duration_years: 3
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac série lettres arabes obtenu en 2024 ou 2025, mention TB, B ou AB ; maîtrise
+      de la langue arabe. Âge maximal : 23 ans au 31/12/2025.'
+- slug: ma-cpge
+  name: Classes Préparatoires aux Grandes Écoles d'Ingénieurs
+  acronym: CPGE
+  type: public
+  country: Maroc
+  description: 'Établissements publics (répertoire indicatif AMCI 2025-2026 : conditions d''accès des
+    étudiants étrangers). Villes : Tanger, Tétouan, Oujda, Nador, Fès, Meknès, Taza, Rabat, Salé, Kenitra,
+    Beni Mellal, Khouribga, Casablanca, Mohammedia, El Jadida, Settat, Marrakech, Safi, Errachidia, Ouarzazate,
+    Agadir, Guelmim, Laâyoune, Dakhla.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: CPGE — Mathématiques, Physique et Sciences de l'Ingénieur
+    level: autre
+    domain: Classes préparatoires
+    duration_years: 2
+    access_mode: dossier
+    series: [C]
+    admission_notes: 'Bac C, physique, sciences de la vie et de la terre, sciences agronomiques, sciences
+      et technologies électriques ou mécaniques obtenu en 2025, mention Excellent, TB ou B ; moyenne des
+      matières de base ≥ 16/20 ; maîtrise de l''arabe vivement recommandée. Âge maximal : 20 ans au 31/12/2025.
+      Prépare au Concours National Commun (CNC) d''accès aux grandes écoles d''ingénieurs d''État.'
+    careers: [Écoles d'ingénieurs]
+  - name: CPGE — Physique, Chimie et Sciences de l'Ingénieur
+    level: autre
+    domain: Classes préparatoires
+    duration_years: 2
+    access_mode: dossier
+    series: [C]
+    admission_notes: 'Bac C, physique, sciences de la vie et de la terre, sciences agronomiques, sciences
+      et technologies électriques ou mécaniques obtenu en 2025, mention Excellent, TB ou B ; moyenne des
+      matières de base ≥ 16/20 ; maîtrise de l''arabe vivement recommandée. Âge maximal : 20 ans au 31/12/2025.
+      Prépare au Concours National Commun (CNC) d''accès aux grandes écoles d''ingénieurs d''État.'
+    careers: [Écoles d'ingénieurs]
+  - name: CPGE — Technologie et Sciences Industrielles (TSI)
+    level: autre
+    domain: Classes préparatoires
+    duration_years: 2
+    access_mode: dossier
+    series: [C]
+    admission_notes: 'Bac C, physique, sciences de la vie et de la terre, sciences agronomiques, sciences
+      et technologies électriques ou mécaniques obtenu en 2025, mention Excellent, TB ou B ; moyenne des
+      matières de base ≥ 16/20 ; maîtrise de l''arabe vivement recommandée. Âge maximal : 20 ans au 31/12/2025.
+      Prépare au Concours National Commun (CNC) d''accès aux grandes écoles d''ingénieurs d''État.'
+    careers: [Écoles d'ingénieurs]
+  - name: CPGE — Économie et Commerce
+    level: autre
+    domain: Classes préparatoires
+    duration_years: 2
+    access_mode: dossier
+    series: [C]
+    admission_notes: 'Bac C, physique, sciences de la vie et de la terre, sciences agronomiques, sciences
+      et technologies électriques ou mécaniques obtenu en 2025, mention Excellent, TB ou B ; moyenne des
+      matières de base ≥ 16/20 ; maîtrise de l''arabe vivement recommandée. Âge maximal : 20 ans au 31/12/2025.
+      Prépare au Concours National Commun (CNC) d''accès aux grandes écoles d''ingénieurs d''État.'
+    careers: [Écoles d'ingénieurs]
+- slug: ma-ena-meknes
+  name: École Nationale d'Agriculture de Meknès
+  acronym: ENAg
+  type: public
+  country: Maroc
+  city: Meknès
+  description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
+    étrangers). Ville : Meknès.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Ingénieur agronome
+    level: ingenieur
+    domain: Agronomie
+    duration_years: 5
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac sciences mathématiques, sciences expérimentales ou sciences agronomiques (ou
+      diplôme reconnu équivalent) obtenu en 2025, mention TB ou B ; moyenne des matières de base ≥ 14/20.
+      Âge maximal : 20 ans au 31/12/2025. Tronc commun puis spécialisation : arboriculture fruitière,
+      oléiculture et viticulture ; ingénierie de développement ; protection des plantes et environnement
+      ; ingénierie agro-économique ; productions animales et pastoralisme ; sciences et techniques des
+      productions végétales.'
+    careers: [Agriculture, Agro-économie]
+- slug: ma-ena-architecture
+  name: Écoles Nationales d'Architecture
+  acronym: ENAr
+  type: public
+  country: Maroc
+  description: 'Établissements publics (répertoire indicatif AMCI 2025-2026 : conditions d''accès des
+    étudiants étrangers). Villes : Rabat, Fès, Marrakech, Agadir, Oujda, Tétouan.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Architecte
+    level: autre
+    domain: Architecture
+    duration_years: 6
+    access_mode: dossier
+    series: [C, D]
+    admission_notes: 'Bac C, D, techniques ou conception et bâtiment (ou diplôme reconnu équivalent) obtenu
+      en 2025, mention TB ou B ; moyenne des matières de base ≥ 15/20 ; bonne maîtrise du français. Âge
+      maximal : 20 ans au 31/12/2025.'
+    careers: [Architecture]
+- slug: ma-encg
+  name: Écoles Nationales de Commerce et de Gestion
+  acronym: ENCG
+  type: public
+  country: Maroc
+  description: 'Établissements publics (répertoire indicatif AMCI 2025-2026 : conditions d''accès des
+    étudiants étrangers). Villes : Tanger, Settat, Agadir, Oujda, Marrakech, Kenitra, El Jadida, Fès,
+    Casablanca, Dakhla, Beni Mellal, Meknès.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Diplôme des ENCG
+    level: autre
+    domain: Commerce et gestion
+    duration_years: 5
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac sciences économiques, sciences de gestion comptable, sciences mathématiques
+      ou sciences expérimentales obtenu en 2025, mention TB ou B ; moyenne des matières de base ≥ 14/20.
+      Âge maximal : 20 ans au 31/12/2025. Tronc commun puis option Commerce (commerce international, publicité
+      commerciale et communication, marketing et audit de gestion) ou option Gestion (gestion financière
+      et comptable, gestion des ressources humaines, contrôle de gestion).'
+    careers: [Commerce, Gestion, Finance]
+- slug: ma-enset-mohammedia
+  name: École Normale Supérieure de l'Enseignement Technique de Mohammedia
+  acronym: ENSET
+  type: public
+  country: Maroc
+  city: Mohammedia
+  description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
+    étrangers). Ville : Mohammedia.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Génie électrique et informatique industrielle
+    level: dut
+    domain: Génie électrique
+    duration_years: 2
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac sciences et technologies électriques ou mécaniques, sciences mathématiques,
+      physique-chimie, sciences économiques, sciences de gestion comptable ou sciences de la vie et de
+      la terre (selon la filière) obtenu en 2025, mention TB, B ou AB. Âge maximal : 22 ans au 31/12/2025.'
+  - name: Administration et organisation de l'entreprise
+    level: dut
+    domain: Gestion
+    duration_years: 2
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac sciences et technologies électriques ou mécaniques, sciences mathématiques,
+      physique-chimie, sciences économiques, sciences de gestion comptable ou sciences de la vie et de
+      la terre (selon la filière) obtenu en 2025, mention TB, B ou AB. Âge maximal : 22 ans au 31/12/2025.'
+  - name: Finance et comptabilité
+    level: dut
+    domain: Finance
+    duration_years: 2
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac sciences et technologies électriques ou mécaniques, sciences mathématiques,
+      physique-chimie, sciences économiques, sciences de gestion comptable ou sciences de la vie et de
+      la terre (selon la filière) obtenu en 2025, mention TB, B ou AB. Âge maximal : 22 ans au 31/12/2025.'
+- slug: ma-ensp-rabat
+  name: École Nationale de la Santé Publique
+  acronym: ENSP
+  type: public
+  country: Maroc
+  city: Rabat
+  description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
+    étrangers). Ville : Rabat.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Master en santé publique et administration sanitaire
+    level: master
+    domain: Santé publique
+    duration_years: 2
+    access_mode: dossier
+    series: []
+    admission_notes: 'Après études : doctorat en médecine, médecine dentaire ou pharmacie et au moins
+      3 ans de service, ou licence et au moins 5 ans de service (fonctionnaires ou agents d''organismes)
+      ; examen et acceptation du dossier par l''école. Filières : management hospitalier, gestion des
+      programmes sanitaires, épidémiologie et santé publique, santé de famille et santé communautaire.
+      Ne s''adresse pas aux nouveaux bacheliers.'
+- slug: ma-esrft-tanger
+  name: École Supérieure Roi Fahd de Traduction
+  acronym: ESRFT
+  type: public
+  country: Maroc
+  city: Tanger
+  description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
+    étrangers). Ville : Tanger.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Diplôme de traducteur / rédacteur
+    level: autre
+    domain: Traduction
+    duration_years: 2
+    access_mode: concours
+    series: []
+    admission_notes: 'Après une licence (études françaises, arabes, anglaises, espagnoles, allemandes
+      ou droit en langue française) + maîtrise des langues de la combinaison + concours. Combinaisons
+      : arabe-français-anglais, arabe-anglais-français, arabe-espagnol-français, arabe-allemand-français.
+      Ne s''adresse pas aux nouveaux bacheliers.'
+- slug: ma-est
+  name: Écoles Supérieures de Technologie
+  acronym: EST
+  type: public
+  country: Maroc
+  description: 'Établissements publics (répertoire indicatif AMCI 2025-2026 : conditions d''accès des
+    étudiants étrangers). Villes : Agadir, Beni Mellal, Casablanca, Dakhla, Essaouira, Fès, Meknès, Oujda,
+    Safi, Salé, Kenitra, Khénifra, Laâyoune, Guelmim, Nador, Sidi Bennour, Kalaa Seraghna, Fqih Ben Salah.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Diplôme Universitaire de Technologie (DUT)
+    level: dut
+    domain: Technologie
+    duration_years: 2
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac sciences et technologies électriques ou mécaniques, sciences mathématiques,
+      sciences de la vie et de la terre, sciences physiques, sciences agronomiques, sciences économiques
+      ou sciences de gestion comptable obtenu en 2025, mention TB, B ou AB. Âge maximal : 22 ans au 31/12/2025.
+      Filières citées : génie électrique, génie mécanique et productique, génie des procédés, gestion
+      logistique et transport, génie biologique, maintenance industrielle, techniques instrumentales et
+      contrôle qualité, techniques de management, techniques de communication et de commercialisation,
+      génie informatique, environnement et techniques de l''eau, comptabilité en normes françaises et
+      internationales, génie industriel alimentaire, industries agro-alimentaires, génie bio-industriel,
+      marketing du tourisme, techniques comptables, techniques de réseaux, techniques de vente, administration
+      de bases de données, animation et gestion touristique, développement Java et C++, etc. (offre variable
+      selon l''école).'
+- slug: ma-dar-al-hadith
+  name: Dar Al Hadith Al Hassania
+  acronym: DHH
+  type: public
+  country: Maroc
+  city: Rabat
+  description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
+    étrangers). Ville : Rabat.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Cycle de formation fondamentale spécialisée
+    level: licence
+    domain: Études islamiques
+    duration_years: 3
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac obtenu en 2025, mention TB, B ou AB ; maîtrise de l''arabe, bon niveau en français
+      et en anglais ; sélection du dossier et test d''admission. Âge maximal : 21 ans au 31/12/2025. Enseignement
+      en arabe. Cycles supérieurs (2 ans) et doctorat (3 ans) après licence ou master en études islamiques.'
+- slug: ma-iav-hassan-ii
+  name: Institut Agronomique et Vétérinaire Hassan II
+  acronym: IAV
+  type: public
+  country: Maroc
+  city: Rabat
+  description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
+    étrangers). Ville : Rabat.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Docteur vétérinaire
+    level: doctorat
+    domain: Médecine vétérinaire
+    duration_years: 6
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac série scientifique obtenu en 2025, mention TB ou B ; moyenne des matières de
+      base ≥ 15/20. Âge maximal : 20 ans au 31/12/2025. Première année préparatoire en études agronomiques,
+      puis orientation selon les résultats.'
+    careers: [Médecine vétérinaire]
+  - name: Ingénieur agronome
+    level: ingenieur
+    domain: Agronomie
+    duration_years: 5
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac série scientifique obtenu en 2025, mention TB ou B ; moyenne des matières de
+      base ≥ 15/20. Âge maximal : 20 ans au 31/12/2025. Première année préparatoire en études agronomiques,
+      puis orientation selon les résultats.'
+    careers: [Agronomie]
+- slug: ma-complexe-horticole-agadir
+  name: Complexe Horticole d'Agadir
+  acronym: CH
+  type: public
+  country: Maroc
+  city: Agadir
+  description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
+    étrangers). Ville : Agadir.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Technico-commercial en productions horticoles
+    level: autre
+    domain: Horticulture
+    duration_years: 2
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac sciences mathématiques, sciences expérimentales ou agricoles obtenu en 2025,
+      mention TB, B ou AB ; sélection du dossier. Âge maximal : 22 ans au 31/12/2025. Diplôme : technicien
+      spécialisé.'
+  - name: Cultures ornementales et aménagement des espaces verts
+    level: autre
+    domain: Horticulture
+    duration_years: 2
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac sciences mathématiques, sciences expérimentales ou agricoles obtenu en 2025,
+      mention TB, B ou AB ; sélection du dossier. Âge maximal : 22 ans au 31/12/2025. Diplôme : technicien
+      spécialisé.'
+  - name: Conditionnement et valorisation des produits agricoles
+    level: autre
+    domain: Horticulture
+    duration_years: 2
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac sciences mathématiques, sciences expérimentales ou agricoles obtenu en 2025,
+      mention TB, B ou AB ; sélection du dossier. Âge maximal : 22 ans au 31/12/2025. Diplôme : technicien
+      spécialisé.'
+- slug: ma-ispits
+  name: Instituts Supérieurs des Professions Infirmières et Techniques de Santé
+  acronym: ISPITS
+  type: public
+  country: Maroc
+  description: 'Établissements publics (répertoire indicatif AMCI 2025-2026 : conditions d''accès des
+    étudiants étrangers). Villes : Rabat, Fès, Beni Mellal, Agadir, Al Hoceima, Casablanca, Oujda, Marrakech,
+    Tétouan, Meknès, Kenitra, Tanger, Taza, Settat, Safi, Essaouira, Laâyoune, Dakhla, Errachidia, Guelmim,
+    Khénifra, Nador, Ouarzazate, Tiznit.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Licence professionnelle — professions infirmières et techniques de santé
+    level: licence
+    domain: Santé
+    duration_years: 3
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac séries scientifiques ou techniques obtenu en 2025 ; le bac A est aussi accepté
+      pour orthophonie, psychomotricité et assistant social. Âge maximal : 22 ans au 31/12/2025. Filières
+      : assistant social, diététique-nutrition, ergothérapie, infirmier (bloc opératoire, anesthésie-réanimation,
+      gériatrie, néonatologie et pédiatrie, néphro-dialyse, santé de famille et communautaire, santé mentale,
+      urgences et soins intensifs, polyvalent), kinésithérapie, laboratoire, maintenance biomédicale,
+      orthophonie, orthoprothésie, orthoptie, préparateur en pharmacie, psychomotricité, radiologie, sage-femme,
+      santé environnement, statistiques sanitaires.'
+    careers: [Soins infirmiers, Paramédical]
+  - name: Master spécialisé — sciences infirmières et techniques de santé
+    level: master
+    domain: Santé
+    duration_years: 2
+    access_mode: concours
+    series: []
+    admission_notes: 'Après une licence en professions infirmières et techniques de santé (ou équivalent)
+      + concours. Filières : management et qualité des services de soins, pédagogie, pratiques avancées
+      en oncologie et soins palliatifs, pratiques avancées en urgentologie, leadership et management en
+      santé sexuelle et reproductive.'
+- slug: ma-istp
+  name: Instituts Spécialisés des Travaux Publics
+  acronym: ISTP
+  type: public
+  country: Maroc
+  description: 'Établissements publics (répertoire indicatif AMCI 2025-2026 : conditions d''accès des
+    étudiants étrangers). Villes : Agadir, Fès, Marrakech, Oujda.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Génie civil
+    level: autre
+    domain: Génie civil
+    duration_years: 2
+    access_mode: dossier
+    series: [C, D]
+    admission_notes: 'Bac C, D ou technique (bâtiment et innovation) obtenu en 2025, mention TB, B ou
+      AB. Âge maximal : 22 ans au 31/12/2025. Diplôme : technicien spécialisé. Proposé dans les quatre
+      villes.'
+  - name: Hydraulique
+    level: autre
+    domain: Hydraulique
+    duration_years: 2
+    access_mode: dossier
+    series: [C, D]
+    admission_notes: 'Bac C, D ou technique (bâtiment et innovation) obtenu en 2025, mention TB, B ou
+      AB. Âge maximal : 22 ans au 31/12/2025. Diplôme : technicien spécialisé. Proposé à Marrakech.'
+  - name: Gestion de la logistique et des transports
+    level: autre
+    domain: Logistique
+    duration_years: 2
+    access_mode: dossier
+    series: [C, D]
+    admission_notes: 'Bac C, D ou technique (bâtiment et innovation) obtenu en 2025, mention TB, B ou
+      AB. Âge maximal : 22 ans au 31/12/2025. Diplôme : technicien spécialisé. Proposé à Oujda.'
+- slug: ma-institut-des-mines
+  name: Institut des Mines
+  acronym: IM
+  type: public
+  country: Maroc
+  description: 'Établissements publics (répertoire indicatif AMCI 2025-2026 : conditions d''accès des
+    étudiants étrangers). Villes : Marrakech, Touissit.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Mines et carrières
+    level: autre
+    domain: Mines
+    duration_years: 2
+    access_mode: concours
+    series: [C, D]
+    admission_notes: 'Bac C, D, chimie ou génie chimique obtenu en 2025, mention TB, B ou AB ; moyenne
+      ≥ 13/20 ; aptitude physique et test d''admission. Âge maximal : 22 ans au 31/12/2025. Diplôme :
+      technicien spécialisé. Site de Marrakech.'
+  - name: Géologie appliquée
+    level: autre
+    domain: Géologie
+    duration_years: 2
+    access_mode: concours
+    series: [C, D]
+    admission_notes: 'Bac C, D, chimie ou génie chimique obtenu en 2025, mention TB, B ou AB ; moyenne
+      ≥ 13/20 ; aptitude physique et test d''admission. Âge maximal : 22 ans au 31/12/2025. Diplôme :
+      technicien spécialisé. Site de Marrakech.'
+  - name: Chimie industrielle
+    level: autre
+    domain: Chimie
+    duration_years: 2
+    access_mode: concours
+    series: [C, D]
+    admission_notes: 'Bac C, D, chimie ou génie chimique obtenu en 2025, mention TB, B ou AB ; moyenne
+      ≥ 13/20 ; aptitude physique et test d''admission. Âge maximal : 22 ans au 31/12/2025. Diplôme :
+      technicien spécialisé. Site de Marrakech.'
+  - name: Électromécanique
+    level: autre
+    domain: Électromécanique
+    duration_years: 2
+    access_mode: concours
+    series: [C, D]
+    admission_notes: 'Bac C, D, chimie ou génie chimique obtenu en 2025, mention TB, B ou AB ; moyenne
+      ≥ 13/20 ; aptitude physique et test d''admission. Âge maximal : 22 ans au 31/12/2025. Diplôme :
+      technicien spécialisé. Site de Marrakech.'
+  - name: Génie topographique
+    level: autre
+    domain: Topographie
+    duration_years: 2
+    access_mode: concours
+    series: [C]
+    admission_notes: 'Bac C, électrotechnique, sciences et techniques ou fabrication mécanique obtenu
+      en 2025, mention TB, B ou AB ; moyenne ≥ 13/20 ; aptitude physique et test d''admission. Âge maximal
+      : 22 ans au 31/12/2025. Diplôme : technicien spécialisé. Site de Touissit.'
+  - name: Génie électromécanique et systèmes automatisés
+    level: autre
+    domain: Électromécanique
+    duration_years: 2
+    access_mode: concours
+    series: [C]
+    admission_notes: 'Bac C, électrotechnique, sciences et techniques ou fabrication mécanique obtenu
+      en 2025, mention TB, B ou AB ; moyenne ≥ 13/20 ; aptitude physique et test d''admission. Âge maximal
+      : 22 ans au 31/12/2025. Diplôme : technicien spécialisé. Site de Touissit.'
+- slug: ma-inaso-tanger
+  name: Institut National de l'Action Sociale
+  acronym: INASo
+  type: public
+  country: Maroc
+  city: Tanger
+  description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
+    étrangers). Ville : Tanger.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Service social
+    level: licence
+    domain: Action sociale
+    duration_years: 2
+    access_mode: concours
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2025, mention TB, B ou AB ; maîtrise de l''arabe et
+      du français ; test d''entrée. Âge maximal : 22 ans au 31/12/2025. Licence professionnelle (durée
+      indiquée : 2 ans).'
+  - name: Animation sociale
+    level: licence
+    domain: Action sociale
+    duration_years: 2
+    access_mode: concours
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2025, mention TB, B ou AB ; maîtrise de l''arabe et
+      du français ; test d''entrée. Âge maximal : 22 ans au 31/12/2025. Licence professionnelle (durée
+      indiquée : 2 ans).'
+- slug: ma-inau-rabat
+  name: Institut National d'Aménagement et d'Urbanisme
+  acronym: INAU
+  type: public
+  country: Maroc
+  city: Rabat
+  description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
+    étrangers). Ville : Rabat.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Diplôme de l'INAU — aménagement et urbanisme
+    level: autre
+    domain: Urbanisme
+    duration_years: 5
+    access_mode: dossier
+    series: [C, D]
+    admission_notes: 'Bac C, D, techniques ou conception et bâtiment (ou diplôme reconnu équivalent) obtenu
+      en 2025, mention TB ou B ; moyenne des matières de base ≥ 15/20 ; bonne maîtrise du français. Âge
+      maximal : 20 ans au 31/12/2025. Diplôme équivalent à un master spécialisé. Un cycle de 2 ans (DESAU)
+      est aussi ouvert aux architectes, ingénieurs et diplômés bac+4 justifiant de 4 ans d''expérience,
+      sur concours.'
+    careers: [Urbanisme, Aménagement du territoire]
+- slug: ma-inba-tetouan
+  name: Institut National des Beaux-Arts
+  acronym: INBA
+  type: public
+  country: Maroc
+  city: Tétouan
+  description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
+    étrangers). Ville : Tétouan.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Arts
+    level: autre
+    domain: Arts
+    access_mode: concours
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2025, mention TB, B ou AB ; maîtrise de l''arabe et
+      du français ; dossier artistique et concours. Âge maximal : 21 ans au 31/12/2025. Diplôme de l''INBA,
+      2 à 4 ans.'
+  - name: Design publicitaire
+    level: autre
+    domain: Arts
+    access_mode: concours
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2025, mention TB, B ou AB ; maîtrise de l''arabe et
+      du français ; dossier artistique et concours. Âge maximal : 21 ans au 31/12/2025. Diplôme de l''INBA,
+      2 à 4 ans.'
+  - name: Bandes dessinées
+    level: autre
+    domain: Arts
+    access_mode: concours
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2025, mention TB, B ou AB ; maîtrise de l''arabe et
+      du français ; dossier artistique et concours. Âge maximal : 21 ans au 31/12/2025. Diplôme de l''INBA,
+      2 à 4 ans.'
+- slug: ma-insap-rabat
+  name: Institut National des Sciences de l'Archéologie et du Patrimoine
+  acronym: INSAP
+  type: public
+  country: Maroc
+  city: Rabat
+  description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
+    étrangers). Ville : Rabat.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Cycle fondamental de l'INSAP
+    level: autre
+    domain: Archéologie et patrimoine
+    duration_years: 3
+    access_mode: concours
+    series: []
+    admission_notes: 'Après une licence récente (ou diplôme équivalent) obtenue avec mention TB, B ou
+      AB ; sélection du dossier, maîtrise de l''arabe et du français, concours. Âge maximal : 21 ans au
+      31/12/2025. Tronc commun puis spécialisation : archéologie, anthropologie-muséologie, conservation-restauration,
+      patrimoine culturel immatériel. Ne s''adresse pas aux nouveaux bacheliers.'
+- slug: ma-irfc-sale
+  name: Institut Royal de la Formation des Cadres
+  acronym: IRFC
+  type: public
+  country: Maroc
+  city: Salé
+  description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
+    étrangers). Ville : Salé.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Éducation de la jeune enfance
+    level: licence
+    domain: Éducation
+    duration_years: 3
+    access_mode: concours
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2025 ; maîtrise de l''arabe et du français ; sélection
+      du dossier et concours. Âge maximal : 22 ans au 31/12/2025. Licence professionnelle.'
+  - name: Entraînement sportif
+    level: licence
+    domain: Sport
+    duration_years: 3
+    access_mode: concours
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2025 ; maîtrise de l''arabe et du français ; sélection
+      du dossier et concours. Âge maximal : 22 ans au 31/12/2025. Licence professionnelle.'
+  - name: Protection de l'enfance et soutien à la famille
+    level: licence
+    domain: Action sociale
+    duration_years: 3
+    access_mode: concours
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2025 ; maîtrise de l''arabe et du français ; sélection
+      du dossier et concours. Âge maximal : 22 ans au 31/12/2025. Licence professionnelle.'
+- slug: ma-isadac-rabat
+  name: Institut Supérieur d'Art Dramatique et d'Animation Culturelle
+  acronym: ISADAC
+  type: public
+  country: Maroc
+  city: Rabat
+  description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
+    étrangers). Ville : Rabat.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Cycle normal de l'ISADAC
+    level: autre
+    domain: Arts du spectacle
+    duration_years: 4
+    access_mode: concours
+    series: *id001
+    admission_notes: 'Bac toutes séries (ou diplôme reconnu équivalent) obtenu en 2025, mention TB, B
+      ou AB ; maîtrise de l''arabe et du français ; concours. Âge maximal : 22 ans au 31/12/2025. Tronc
+      commun puis spécialisation : interprétation, scénographie, animation culturelle.'
+- slug: ma-isic-rabat
+  name: Institut Supérieur de l'Information et de la Communication
+  acronym: ISIC
+  type: public
+  country: Maroc
+  city: Rabat
+  description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
+    étrangers). Ville : Rabat.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Presse écrite
+    level: licence
+    domain: Journalisme et communication
+    duration_years: 3
+    access_mode: concours
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2025, mention TB, B ou AB ; maîtrise de l''arabe, du
+      français et d''une troisième langue (anglais, espagnol ou allemand) ; concours. Âge maximal : 22
+      ans au 31/12/2025.'
+    careers: [Journalisme, Communication]
+  - name: Presse audiovisuelle
+    level: licence
+    domain: Journalisme et communication
+    duration_years: 3
+    access_mode: concours
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2025, mention TB, B ou AB ; maîtrise de l''arabe, du
+      français et d''une troisième langue (anglais, espagnol ou allemand) ; concours. Âge maximal : 22
+      ans au 31/12/2025.'
+    careers: [Journalisme, Communication]
+  - name: Communication
+    level: licence
+    domain: Journalisme et communication
+    duration_years: 3
+    access_mode: concours
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2025, mention TB, B ou AB ; maîtrise de l''arabe, du
+      français et d''une troisième langue (anglais, espagnol ou allemand) ; concours. Âge maximal : 22
+      ans au 31/12/2025.'
+    careers: [Journalisme, Communication]
+- slug: ma-isit-tanger
+  name: Institut Supérieur International du Tourisme
+  acronym: ISIT
+  type: public
+  country: Maroc
+  city: Tanger
+  description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
+    étrangers). Ville : Tanger. L''institut propose aussi des licences professionnelles (1 an, après un
+    BTS, DTS ou DUT du domaine) et un cycle supérieur (2 ans, après le cycle normal).'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Cycle normal — management touristique
+    level: autre
+    domain: Tourisme
+    duration_years: 3
+    access_mode: dossier
+    series: *id001
+    admission_notes: 'Bac toutes séries obtenu en 2025, mention TB, B ou AB ; maîtrise du français. Âge
+      maximal : 22 ans au 31/12/2025.'
+    careers: [Tourisme]
+  - name: Cycle normal — management opérationnel de l'hôtellerie et de la restauration
+    level: autre
+    domain: Hôtellerie et restauration
+    duration_years: 3
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac sciences économiques ou techniques de gestion obtenu en 2025, ou diplôme de
+      technicien en hôtellerie (DTH) ; maîtrise du français. Âge maximal : 22 ans au 31/12/2025.'
+    careers: [Hôtellerie, Restauration]
+- slug: ma-ispm-agadir
+  name: Institut Supérieur des Pêches Maritimes
+  acronym: ISPM
+  type: public
+  country: Maroc
+  city: Agadir
+  description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
+    étrangers). Ville : Agadir.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Mécanique marine
+    level: licence
+    domain: Pêche maritime
+    duration_years: 3
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac scientifique ou technique obtenu en 2025 ; formation en français. Âge maximal
+      : 21 ans au 31/12/2025. Licence professionnelle.'
+  - name: Pêche
+    level: licence
+    domain: Pêche maritime
+    duration_years: 3
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac scientifique ou technique obtenu en 2025 ; formation en français. Âge maximal
+      : 21 ans au 31/12/2025. Licence professionnelle.'
+  - name: Traitement et valorisation des produits de la pêche
+    level: licence
+    domain: Pêche maritime
+    duration_years: 3
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac scientifique ou technique obtenu en 2025 ; formation en français. Âge maximal
+      : 21 ans au 31/12/2025. Licence professionnelle.'
+- slug: ma-isat
+  name: Instituts Spécialisés des Arts Traditionnels
+  acronym: ISAT
+  type: public
+  country: Maroc
+  description: 'Établissements publics (répertoire indicatif AMCI 2025-2026 : conditions d''accès des
+    étudiants étrangers). Villes : Agadir, Meknès, Fès, Marrakech, Ouarzazate.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Gestionnaire d'unité de production en menuiserie d'art
+    level: autre
+    domain: Arts traditionnels
+    duration_years: 2
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac obtenu en 2024 ou 2025 (ou équivalent), ou diplôme de technicien ; formation
+      en français. Âge maximal : 22 ans au 31/12/2025. Diplôme : technicien spécialisé.'
+  - name: Gestionnaire d'unité de production en maroquinerie
+    level: autre
+    domain: Arts traditionnels
+    duration_years: 2
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac obtenu en 2024 ou 2025 (ou équivalent), ou diplôme de technicien ; formation
+      en français. Âge maximal : 22 ans au 31/12/2025. Diplôme : technicien spécialisé.'
+  - name: Tissage
+    level: autre
+    domain: Arts traditionnels
+    duration_years: 2
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac obtenu en 2024 ou 2025 (ou équivalent), ou diplôme de technicien ; formation
+      en français. Âge maximal : 22 ans au 31/12/2025. Diplôme : technicien spécialisé.'
+  - name: Bijouterie
+    level: autre
+    domain: Arts traditionnels
+    duration_years: 2
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac obtenu en 2024 ou 2025 (ou équivalent), ou diplôme de technicien ; formation
+      en français. Âge maximal : 22 ans au 31/12/2025. Diplôme : technicien spécialisé.'
+- slug: ma-ista
+  name: Instituts Spécialisés de Technologie Appliquée
+  acronym: ISTA
+  type: public
+  country: Maroc
+  description: 'Établissements publics (répertoire indicatif AMCI 2025-2026 : conditions d''accès des
+    étudiants étrangers). Villes : plusieurs villes du Royaume. Réseau de l''OFPPT (www.ofppt.ma).'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Technicien spécialisé (ISTA)
+    level: autre
+    domain: Formation professionnelle
+    duration_years: 2
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac scientifique, techniques industrielles, économique ou littéraire (selon la filière)
+      obtenu en 2023, 2024 ou 2025 ; maîtrise du français ; test d''évaluation et d''orientation. Âge
+      maximal : 23 ans au 31/12/2025. Les bacheliers scientifiques ou techniques industriels accèdent
+      à toutes les spécialités ; les bacheliers littéraires ou de gestion, commerce ou économie seulement
+      à : administration, gestion et commerce ; textile et habillement ; tourisme, hôtellerie et restauration
+      ; transport. Spécialités citées : électromécanique des systèmes automatisés, automatisation et instrumentation
+      industrielle, exploitation en transport, infographie, réseaux informatiques, audiovisuel, fabrication
+      mécanique, gros œuvres, gestion des entreprises, secrétariat de direction, commerce, développement
+      informatique, gestion hôtelière, animation touristique, géomètre topographe, assistant dentaire,
+      habillement, agent de voyage, etc.'
+- slug: ma-ipsm-mohammedia
+  name: Institut Prince Sidi Mohammed des Techniciens Spécialisés en Gestion et Commerce Agricole
+  acronym: IPSMTSGCA
+  type: public
+  country: Maroc
+  city: Mohammedia
+  description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
+    étrangers). Ville : Mohammedia.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Gestion des entreprises agricoles
+    level: autre
+    domain: Agriculture
+    duration_years: 2
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac série scientifique obtenu en 2025, mention TB, B ou AB ; sélection du dossier.
+      Âge maximal : 22 ans au 31/12/2025. Diplôme : technicien spécialisé.'
+  - name: Commercialisation des intrants agricoles
+    level: autre
+    domain: Agriculture
+    duration_years: 2
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac série scientifique obtenu en 2025, mention TB, B ou AB ; sélection du dossier.
+      Âge maximal : 22 ans au 31/12/2025. Diplôme : technicien spécialisé.'
+  - name: Horticulture ornementale et aménagement paysager
+    level: autre
+    domain: Agriculture
+    duration_years: 2
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac série scientifique obtenu en 2025, mention TB, B ou AB ; sélection du dossier.
+      Âge maximal : 22 ans au 31/12/2025. Diplôme : technicien spécialisé.'
+- slug: ma-irtse-kenitra
+  name: Institut Royal des Techniciens Spécialisés en Élevage
+  acronym: IRTSE
+  type: public
+  country: Maroc
+  city: Kenitra (Fouarat)
+  description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
+    étrangers). Ville : Kenitra (Fouarat).'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Aviculture
+    level: autre
+    domain: Élevage
+    duration_years: 2
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac série scientifique obtenu en 2025, mention TB, B ou AB ; sélection du dossier.
+      Âge maximal : 22 ans au 31/12/2025. Diplôme : technicien spécialisé.'
+- slug: ma-itref-sale
+  name: Institut Technique Royal des Eaux et Forêts
+  acronym: ITREF
+  type: public
+  country: Maroc
+  city: Salé
+  description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
+    étrangers). Ville : Salé.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Eaux et forêts
+    level: autre
+    domain: Eaux et forêts
+    duration_years: 2
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac sciences mathématiques, sciences expérimentales ou agricoles obtenu en 2025,
+      mention TB, B ou AB ; sélection du dossier. Âge maximal : 22 ans au 31/12/2025. Diplôme : technicien
+      spécialisé.'
+- slug: ma-itsgrt-meknes
+  name: Institut des Techniciens Spécialisés en Génie Rural et en Topographie
+  acronym: ITSGRT
+  type: public
+  country: Maroc
+  city: Meknès
+  description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
+    étrangers). Ville : Meknès.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Topographie
+    level: autre
+    domain: Topographie
+    duration_years: 2
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac série scientifique de l''année d''inscription, mention TB, B ou AB ; sélection
+      du dossier. Âge maximal : 22 ans au 31/12/2025. Diplôme : technicien spécialisé.'
+  - name: Gestion et maîtrise de l'eau
+    level: autre
+    domain: Hydraulique
+    duration_years: 2
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac série scientifique de l''année d''inscription, mention TB, B ou AB ; sélection
+      du dossier. Âge maximal : 22 ans au 31/12/2025. Diplôme : technicien spécialisé.'
+- slug: ma-itsh-meknes
+  name: Institut des Techniciens Spécialisés en Horticulture
+  acronym: ITSH
+  type: public
+  country: Maroc
+  city: Meknès
+  description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
+    étrangers). Ville : Meknès.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Commercialisation des intrants agricoles
+    level: autre
+    domain: Agriculture
+    duration_years: 2
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac série scientifique obtenu en 2025, mention TB, B ou AB ; sélection du dossier.
+      Âge maximal : 22 ans au 31/12/2025. Diplôme : technicien spécialisé.'
+- slug: ma-itsag-marrakech
+  name: Institut des Techniciens Spécialisés en Agriculture
+  acronym: ITSAg
+  type: public
+  country: Maroc
+  city: Marrakech
+  description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
+    étrangers). Ville : Marrakech.'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Commercialisation des intrants agricoles
+    level: autre
+    domain: Agriculture
+    duration_years: 2
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac scientifique ou technique obtenu en 2025, mention TB, B ou AB ; sélection du
+      dossier. Âge maximal : 22 ans au 31/12/2025. Diplôme : technicien spécialisé.'
+- slug: ma-itsmaer-sale
+  name: Institut des Techniciens Spécialisés en Mécanique Agricole et Équipement Rural
+  acronym: ITSMAER
+  type: public
+  country: Maroc
+  city: Salé (Bouknadel)
+  description: 'Établissement public (répertoire indicatif AMCI 2025-2026 : conditions d''accès des étudiants
+    étrangers). Ville : Salé (Bouknadel).'
+  source: amci-repertoire-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+  programs:
+  - name: Électromécanique
+    level: autre
+    domain: Électromécanique
+    duration_years: 2
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac série scientifique obtenu en 2025, mention TB, B ou AB ; sélection du dossier.
+      Âge maximal : 22 ans au 31/12/2025. Diplôme : technicien spécialisé.'
+  - name: Gestion de la maîtrise de l'eau
+    level: autre
+    domain: Hydraulique
+    duration_years: 2
+    access_mode: dossier
+    series: []
+    admission_notes: 'Bac série scientifique obtenu en 2025, mention TB, B ou AB ; sélection du dossier.
+      Âge maximal : 22 ans au 31/12/2025. Diplôme : technicien spécialisé.'

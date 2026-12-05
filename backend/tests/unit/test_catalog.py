@@ -60,6 +60,15 @@ DATASET = {
             ],
         },
         {
+            "slug": "ma-encg",
+            "name": "Écoles Nationales de Commerce et de Gestion",
+            "type": "public",
+            "country": "Maroc",
+            "description": "Villes : Tanger, Settat, Agadir.",
+            "source": "src-a",
+            "verified_on": RECENT,
+        },
+        {
             # Premier par ordre alphabétique, mais sans formation connue.
             "slug": "academie-alpha",
             "name": "Académie Alpha",
@@ -99,8 +108,19 @@ def test_real_dataset_is_valid_and_sourced() -> None:
     dataset = load_dataset(get_settings().catalog_dataset_dir)
     slugs = {i.slug for i in dataset.institutions}
     assert {"emig", "enam", "uam", "upen-niamey"} <= slugs
+    assert len(slugs) == len(dataset.institutions)
+    by_country = {
+        c: [i for i in dataset.institutions if i.country == c] for c in ("Niger", "Maroc")
+    }
     # Annuaire MESRI 2024-2025 : 216 établissements, dont 5 détaillés dans niger.yaml.
-    assert len(slugs) == len(dataset.institutions) == 219
+    assert len(by_country["Niger"]) == 219
+    # Maroc : 46 types d'établissements publics (AMCI), 12 universités, 123 établissements privés.
+    assert len(by_country["Maroc"]) == 181
+    public = [i for i in by_country["Maroc"] if i.type == "public"]
+    assert len(public) == 46 and all(i.source == "amci-repertoire-2025-2026" for i in public)
+    assert all(i.programs and i.valid_until == date(2026, 8, 31) for i in public)
+    medecine = next(p for i in public if i.slug == "ma-fmph" for p in i.programs)
+    assert medecine.duration_years == 7 and medecine.series == ["C", "D"]
     escep = next(i for i in dataset.institutions if i.slug == "escep-niger")
     assert escep.type == "public"
     emig = next(i for i in dataset.institutions if i.slug == "emig")
@@ -121,13 +141,21 @@ def test_dataset_rejects_unknown_source(tmp_path: Path) -> None:
 async def test_filter_institutions(client: AsyncClient, auth: dict[str, str]) -> None:
     all_ = await _get(client, auth, "institutions")
     # Les établissements dont les formations sont connues passent en tête.
-    assert [i["slug"] for i in all_] == ["ecole-ingenieurs", "institut-gestion", "academie-alpha"]
+    assert [i["slug"] for i in all_] == [
+        "ecole-ingenieurs",
+        "institut-gestion",
+        "academie-alpha",
+        "ma-encg",
+    ]
     assert all_[0]["program_count"] == 2
     assert [i["slug"] for i in await _get(client, auth, "institutions", with_programs="true")] == [
         "ecole-ingenieurs",
         "institut-gestion",
     ]
 
+    assert [i["slug"] for i in await _get(client, auth, "institutions", country="maroc")] == [
+        "ma-encg"
+    ]
     assert [i["slug"] for i in await _get(client, auth, "institutions", type="prive")] == [
         "institut-gestion",
         "academie-alpha",
@@ -162,6 +190,17 @@ async def test_search_treats_wildcards_literally(client: AsyncClient, auth: dict
         "institut-gestion"
     ]
     assert await _get(client, auth, "institutions", q="_") == []
+
+
+@pytest.mark.usefixtures("catalog")
+async def test_search_by_city_includes_grouped_institutions(
+    client: AsyncClient, auth: dict[str, str]
+) -> None:
+    # Une fiche regroupant plusieurs villes est trouvée par l'une d'elles.
+    assert [i["slug"] for i in await _get(client, auth, "institutions", q="agadir")] == ["ma-encg"]
+    assert [i["slug"] for i in await _get(client, auth, "institutions", q="maradi")] == [
+        "institut-gestion"
+    ]
 
 
 @pytest.mark.usefixtures("catalog")

@@ -1,0 +1,1782 @@
+# Catalogue — enseignement supérieur privé au Maroc (année universitaire 2025-2026).
+#
+# Sources : listes du ministère marocain de l'Enseignement supérieur (MESRSI), copiées dans
+# knowledge_base/pdf/ : universités privées autorisées, universités créées en partenariat avec
+# l'État, établissements privés autorisés, et situation des établissements reconnus par l'État.
+# Ces listes ne donnent pas les formations : chaque fiche indique l'autorisation et, quand la
+# liste l'indique, la reconnaissance par l'État (importante pour la valeur du diplôme).
+# Noms repris de la liste (fautes de frappe évidentes corrigées, mention « privé(e) » finale
+# retirée) ; établissements des universités regroupés dans la fiche de l'université.
+# La bourse AMCI concerne les établissements PUBLICS (voir knowledge_base/bourses/maroc_bourses.md).
+# Import : make seed-catalog (ou bouton « Importer les YAML » du back-office).
+
+sources:
+- key: mesrsi-universites-privees-2025-2026
+  title: Liste des universités privées autorisées — année universitaire 2025-2026 (et situation des établissements
+    reconnus par l'État)
+  publisher: Ministère de l'Enseignement Supérieur, de la Recherche Scientifique et de l'Innovation (Maroc)
+  consulted_on: 2026-12-05
+- key: mesrsi-universites-partenariat-2025-2026
+  title: Liste des universités créées dans le cadre du partenariat avec l'État — année universitaire 2025-2026
+    (et situation des établissements reconnus par l'État)
+  publisher: Ministère de l'Enseignement Supérieur, de la Recherche Scientifique et de l'Innovation (Maroc)
+  consulted_on: 2026-12-05
+- key: mesrsi-etablissements-prives-2025-2026
+  title: Liste des établissements d'enseignement supérieur privé autorisés — année universitaire 2025-2026
+    (et situation des établissements reconnus par l'État)
+  publisher: Ministère de l'Enseignement Supérieur, de la Recherche Scientifique et de l'Innovation (Maroc)
+  consulted_on: 2026-12-05
+institutions:
+- slug: ma-uic
+  name: Université Internationale de Casablanca
+  acronym: UIC
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: 'Université privée, autorisée par le ministère marocain de l''Enseignement supérieur pour
+    2025-2026. Reconnue par l''État. Établissements : Faculté privée de commerce et de gestion ; Faculté
+    privée des sciences de santé ; École privée d''ingénierie ; Faculté internationale de médecine dentaire
+    de Casablanca ; Faculté privée de médecine et de pharmacie de l''UIC ; École privée d''architecture
+    UIC.'
+  source: mesrsi-universites-privees-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-universiapolis
+  name: Université Internationale d'Agadir
+  acronym: Universiapolis
+  type: prive
+  country: Maroc
+  city: Agadir
+  description: 'Université privée, autorisée par le ministère marocain de l''Enseignement supérieur pour
+    2025-2026. Reconnue par l''État. Établissements : ISIAM Faculté des sciences de gestion ; École polytechnique
+    privée d''Agadir ; École supérieure de tourisme et de technologie hôtelière ; École privée de droit,
+    des sciences politiques et humaines ; Faculté des sciences de la rééducation et des techniques de
+    santé ; Faculté de pharmacie et d''industrie pharmaceutique ; annexes à Laâyoune (ISIAM, École polytechnique,
+    Faculté des sciences de la rééducation).'
+  source: mesrsi-universites-privees-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-upm
+  name: Université Privée Marrakech Tensift El Haouz
+  acronym: UPM
+  type: prive
+  country: Maroc
+  city: Marrakech
+  description: 'Université privée, autorisée par le ministère marocain de l''Enseignement supérieur pour
+    2025-2026. Reconnue par l''État. Établissements : Faculté privée de management et de gouvernance ;
+    École d''ingénierie et d''innovation (E2IM) ; École supérieure d''hôtellerie (Sup Hôtellerie) ; École
+    supérieure d''informatique appliquée à la gestion (ESIAG) ; Faculté privée de l''art, culture et média-audiovisuel
+    ; Faculté privée des métiers et technologies de la santé ; Faculté privée de médecine de Marrakech
+    ; Faculté privée de pharmacie de Marrakech ; Faculté privée de médecine dentaire de Marrakech ; SUP
+    de Co École supérieure de commerce (reconnue par l''État).'
+  source: mesrsi-universites-privees-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-mundiapolis
+  name: Université Privée Mundiapolis
+  acronym: Mundiapolis
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: 'Université privée, autorisée par le ministère marocain de l''Enseignement supérieur pour
+    2025-2026. Reconnue par l''État. Établissements : Faculté de management ; École d''ingénierie ; Institut
+    des sciences politiques, juridiques et sociales ; Faculté des sciences de la santé.'
+  source: mesrsi-universites-privees-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-upf
+  name: Université Privée de Fès
+  acronym: UPF
+  type: prive
+  country: Maroc
+  city: Fès
+  description: 'Université privée, autorisée par le ministère marocain de l''Enseignement supérieur pour
+    2025-2026. Reconnue par l''État. Établissements : Faculté privée des sciences de l''ingénieur de Fès
+    (FSI) ; Fès Business School (FBS) ; École supérieure des métiers de l''architecture et du bâtiment
+    (ESMAB) ; Faculté privée des sciences paramédicales et techniques de santé de Fès ; Faculté de médecine
+    dentaire ; Institut supérieur privé des sciences de l''ingénieur (Technologia), à Rabat.'
+  source: mesrsi-universites-privees-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-upssa
+  name: Université Privée de la Santé et des Sciences d'Agadir
+  acronym: UPSSA
+  type: prive
+  country: Maroc
+  city: Agadir
+  description: 'Université privée, autorisée par le ministère marocain de l''Enseignement supérieur pour
+    2025-2026. Absente de la liste des établissements reconnus par l''État. Établissements : Faculté privée
+    de médecine d''Agadir ; Faculté privée de pharmacie d''Agadir ; Faculté privée des sciences infirmières
+    et techniques de santé d''Agadir ; Faculté privée des sciences biomédicales appliquées d''Agadir ;
+    Faculté privée de médecine dentaire d''Agadir ; Faculté privée de droit et sciences politiques (ASLP).'
+  source: mesrsi-universites-privees-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-averroes
+  name: Université Internationale Privée Averroès
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: 'Université privée, autorisée par le ministère marocain de l''Enseignement supérieur pour
+    2025-2026. Absente de la liste des établissements reconnus par l''État. Établissements : Averroès
+    Business School (ex-ESIG) ; Averroès Engineering School.'
+  source: mesrsi-universites-privees-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-uir
+  name: Université Internationale de Rabat
+  acronym: UIR
+  type: prive
+  country: Maroc
+  city: Rabat
+  description: 'Université créée dans le cadre d''un partenariat avec l''État, autorisée par le ministère
+    marocain de l''Enseignement supérieur pour 2025-2026. Reconnue par l''État. Établissements : École
+    supérieure d''informatique et du numérique (ESIN) ; UIR Business School ; School of Aerospace Engineering
+    ; Institut des études politiques et juridiques — Sciences Po Rabat ; École supérieure de l''énergie,
+    de l''environnement et du génie civil (ESEEGC) ; École supérieure d''architecture de Rabat ; Faculté
+    internationale de médecine dentaire de Rabat ; École supérieure des sciences paramédicales de Rabat
+    ; Faculté internationale de médecine de Rabat ; Faculté de gouvernance, des sciences économiques et
+    sociales (FGSES).'
+  source: mesrsi-universites-partenariat-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-um6p
+  name: Université Mohammed VI Polytechnique
+  acronym: UM6P
+  type: prive
+  country: Maroc
+  city: Ben Guérir
+  description: 'Université créée dans le cadre d''un partenariat avec l''État, autorisée par le ministère
+    marocain de l''Enseignement supérieur pour 2025-2026. Reconnue par l''État. Établissements : Africa
+    Business School ; School of Computer Science (UM6P-CS) ; École des sciences de l''agriculture, de
+    la fertilisation et de l''environnement (ESAFE) ; School of Architecture, Planning and Design ; Institute
+    of Science, Technology and Innovation ; Green Tech Institute ; Faculty of Medical Sciences ; School
+    of Applied Sciences and Engineering ; École de management industriel (EMINE) ; annexes à Rabat (Africa
+    Business School, UM6P-CS).'
+  source: mesrsi-universites-partenariat-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-um6ss
+  name: Université Mohammed VI des Sciences et de la Santé
+  acronym: UM6SS
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: 'Université créée dans le cadre d''un partenariat avec l''État, autorisée par le ministère
+    marocain de l''Enseignement supérieur pour 2025-2026. Reconnue par l''État. Établissements : Faculté
+    Mohammed VI des sciences infirmières et des professions de la santé ; Faculté Mohammed VI de médecine
+    ; Faculté Mohammed VI de pharmacie ; Faculté Mohammed VI de médecine dentaire ; École supérieure Mohammed
+    VI des ingénieurs en sciences de la santé ; École internationale Mohammed VI de santé publique ; Institut
+    supérieur Mohammed VI de biosciences et biotechnologies (ISBB) ; International Digital Health Institute
+    (IDHI) ; École Mohammed VI de médecine vétérinaire ; annexes à Rabat, Dakhla, Agadir et Marrakech
+    (sciences infirmières, médecine, ingénieurs en sciences de la santé).'
+  source: mesrsi-universites-partenariat-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-uiass
+  name: Université Abulcasis Internationale des Sciences et de la Santé
+  acronym: UIASS
+  type: prive
+  country: Maroc
+  city: Rabat
+  description: 'Université créée dans le cadre d''un partenariat avec l''État, autorisée par le ministère
+    marocain de l''Enseignement supérieur pour 2025-2026. Reconnue par l''État. Établissements : Faculté
+    de médecine Abulcasis ; Faculté des sciences infirmières et du management hospitalier (FASIMH) ; Institut
+    supérieur d''ingénierie et des technologies de santé (ISITS) ; Faculté de médecine dentaire Abulcasis
+    ; Faculté de pharmacie Abulcasis ; École d''ingénieurs Abulcasis ; Institut vétérinaire Abulcasis
+    (IVA) ; Institut supérieur Abulcasis de psychologie et des sciences de l''éducation (ISAPSE).'
+  source: mesrsi-universites-partenariat-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-uemf
+  name: Université Euro-Méditerranéenne de Fès
+  acronym: UEMF
+  type: prive
+  country: Maroc
+  city: Fès
+  description: 'Université créée dans le cadre d''un partenariat avec l''État, autorisée par le ministère
+    marocain de l''Enseignement supérieur pour 2025-2026. Reconnue par l''État. Établissements : Faculté
+    euro-méditerranéenne des sciences humaines et sociales ; Institut euro-méditerranéen des technologies
+    (INSA Euro-Méditerranée) ; Euromed Business School ; Institut Euromed des sciences juridiques et politiques
+    ; École euro-méditerranéenne d''architecture, de design et d''urbanisme (EEMADU) ; École Euromed d''ingénierie
+    digitale et d''intelligence artificielle (EEIDIA) ; École d''ingénieur en biomédical et biotechnologie
+    (EIBB) ; Euromed Polytechnic School (EPS) ; Faculté Euromed de pharmacie ; Faculté Euromed de médecine
+    ; Faculté Euromed de médecine dentaire ; Faculté Euromed des sciences infirmières et techniques de
+    santé.'
+  source: mesrsi-universites-partenariat-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-iga-casablanca
+  name: Institut Supérieur du Génie Appliqué
+  acronym: IGA
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 6/84 du 31/07/1985) pour 2025-2026. Reconnu par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-heci-casablanca
+  name: École des Hautes Études Commerciales et Informatiques
+  acronym: HECI
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 17/86 du 10/01/1986) pour 2025-2026. Reconnu par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-emsi-casablanca
+  name: École Marocaine des Sciences de l'Ingénieur en Informatique de Gestion et en Informatique Industrielle
+  acronym: EMSI
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 19/86 du 15/10/1986) pour 2025-2026. Reconnu par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-high-tech-rabat
+  name: High Technology School in Morocco
+  acronym: HIGH-TECH
+  type: prive
+  country: Maroc
+  city: Rabat
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 16/86 du 30/10/1987) pour 2025-2026. Reconnaissance par l'État accordée,
+    décret en cours de publication.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-iihem-rabat
+  name: International Institute for Higher Education in Morocco
+  acronym: IIHEM
+  type: prive
+  country: Maroc
+  city: Rabat
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 33/88 du 18/10/1988) pour 2025-2026. Reconnu par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-hem-casablanca
+  name: Institut des Hautes Études de Management
+  acronym: HEM
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 28/88 du 12/04/1988) pour 2025-2026. Reconnu par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-heci-rabat
+  name: École des Hautes Études Commerciales et Informatiques
+  acronym: HECI
+  type: prive
+  country: Maroc
+  city: Rabat
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 54/91 du 25/10/1991) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-esca-casablanca
+  name: ESCA École de Management
+  acronym: ESCA
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 57/92 du 20/10/1992) pour 2025-2026. Reconnu par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-heci-fes
+  name: École des Hautes Études Commerciales et Informatiques
+  acronym: HECI
+  type: prive
+  country: Maroc
+  city: Fès
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 60/92 du 20/10/1992) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-heci-meknes
+  name: École des Hautes Études Commerciales et Informatiques
+  acronym: HECI
+  type: prive
+  country: Maroc
+  city: Meknès
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 61/92 du 20/10/1992) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-hec-rabat
+  name: École des Hautes Études de Commerce
+  acronym: HEC
+  type: prive
+  country: Maroc
+  city: Rabat
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 70/93 du 21/09/1993) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-hem-rabat
+  name: Institut des Hautes Études de Management
+  acronym: HEM
+  type: prive
+  country: Maroc
+  city: Rabat
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 73/94 du 18/01/1994) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-isfort-casablanca
+  name: ISFORT Institut Supérieur de Formation en Technologie Agroalimentaire et Génie Appliqué
+  acronym: ISFORT
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 77/94 du 05/02/1995) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-sup-management-fes
+  name: École Supérieure de Management, du Commerce et d'Informatique
+  acronym: Sup-Management
+  type: prive
+  country: Maroc
+  city: Fès
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 90/95 du 15/08/1995) pour 2025-2026. Reconnu par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-esol-fes
+  name: École Supérieure d'Optique et de Lunetterie
+  acronym: ESOL
+  type: prive
+  country: Maroc
+  city: Fès
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 98/96 du 18/10/1996) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-isga-rabat
+  name: Institut Supérieur d'Ingénierie et des Affaires
+  acronym: ISGA Rabat
+  type: prive
+  country: Maroc
+  city: Rabat
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 104/96 du 22/10/1996) pour 2025-2026. Reconnu par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-emsi-rabat
+  name: École Marocaine des Sciences de l'Ingénieur en Informatique de Gestion et en Informatique Industrielle
+  acronym: EMSI
+  type: prive
+  country: Maroc
+  city: Rabat
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 110/96 du 11/11/1996) pour 2025-2026. Reconnu par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-eheb-casablanca
+  name: École des Hautes Études de Biotechnologie et de Santé
+  acronym: EHEB
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 107/96 du 22/11/1996) pour 2025-2026. Reconnu par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-esma-marrakech
+  name: École Supérieure de Management et de Technologie Informatique Appliqués
+  acronym: ESMA
+  type: prive
+  country: Maroc
+  city: Marrakech
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 92/95 du 18/02/1997) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-esrim-settat
+  name: École Supérieure des Réseaux Informatiques et de Management
+  acronym: ESRIM
+  type: prive
+  country: Maroc
+  city: Settat
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 100/96 du 27/02/1997) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-ilcs-rabat
+  name: Institute for Leadership and communication Studies
+  acronym: ILCS
+  type: prive
+  country: Maroc
+  city: Rabat
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 99/95 du 04/08/1997) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-heci-kenitra
+  name: École des Hautes Études Commerciales et Informatiques
+  acronym: HECI
+  type: prive
+  country: Maroc
+  city: Kenitra
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 114/96 du 17/06/1997) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-heec-marrakech
+  name: École des Hautes Études Économiques, Commerciales et d'Ingénierie
+  acronym: HEEC
+  type: prive
+  country: Maroc
+  city: Marrakech
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 122/97 du 28/10/1997) pour 2025-2026. Reconnu par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-embci-rabat
+  name: École Marocaine de Banque et de Commerce International
+  acronym: EMBCI
+  type: prive
+  country: Maroc
+  city: Rabat
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 130/98 du 30/06/1998) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-eso-rabat
+  name: École Supérieure d'Optique Appliquée et du Paramédical
+  acronym: ESO
+  type: prive
+  country: Maroc
+  city: Rabat
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 128/97 du 10/09/1998) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-ismoo-casablanca
+  name: Institut Supérieur Maghrébin d'Optique et d'Optométrie
+  acronym: ISMOO
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 133/98 du 29/10/1998) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-esai-rabat
+  name: École Supérieure d'Architecture d'Intérieur
+  acronym: ESAI
+  type: prive
+  country: Maroc
+  city: Rabat
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 135/98 du 19/11/1998) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-esisa-fes
+  name: École Supérieure d'Ingénierie en Sciences Appliquées
+  acronym: ESISA
+  type: prive
+  country: Maroc
+  city: Fès
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 142/99 du 27/10/1999) pour 2025-2026. Reconnu par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-eskp-casablanca
+  name: École Supérieure de Kinésithérapie et du Paramédical
+  acronym: ESKP
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 152/99 du 18/01/2000) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-ehesicom-kenitra
+  name: École des Hautes Études des sciences de l'Ingénierie Commerciale et Management
+  acronym: EHESICOM
+  type: prive
+  country: Maroc
+  city: Kenitra
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 151/99 du 19/01/2000) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-hek-casablanca
+  name: Haute École de Kinésithérapie
+  acronym: HEK
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 148/99 du 03/05/2001) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-estem-casablanca
+  name: École Supérieure en Ingénierie, Management et Génie Civil
+  acronym: ESTEM
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 155/2000 du 17/07/2001) pour 2025-2026. Reconnu par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-suptem-tanger
+  name: École Supérieure des Sciences Techniques et de Management
+  acronym: SUPTEM
+  type: prive
+  country: Maroc
+  city: Tanger
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 163/2001 du 26/07/2001) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-ippc-casablanca
+  name: Institut Polytechnique Privé de Casablanca
+  acronym: IPPC
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 162/2001 du 15/08/2001) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-isjc-casablanca
+  name: Institut Supérieur du Journalisme et de Communication
+  acronym: ISJC
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 167/2001 du 25/09/2001) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-heci-oujda
+  name: École des Hautes Études Commerciales et Informatiques
+  acronym: HECI
+  type: prive
+  country: Maroc
+  city: Oujda
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 174/2001 du 24/06/2002) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-sist-casablanca
+  name: Institut Supérieur des sciences de Technologie
+  acronym: SIST
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 166/2001 du 10/02/2002) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-ifjsup-casablanca
+  name: Institut Supérieur du Journalisme et de l'Information
+  acronym: IFJSUP
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 202/2003 du 10/06/2003) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-esp-casablanca
+  name: École Supérieure de Psychologie
+  acronym: ESP
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 183/2002 du 06/08/2004) pour 2025-2026. Reconnu par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-hecf-fes
+  name: École des Hautes Études comptables et Financières
+  acronym: HECF
+  type: prive
+  country: Maroc
+  city: Fès
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 215/2004 du 28/07/2004) pour 2025-2026. Reconnu par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-espii-casablanca
+  name: École Supérieure Privée d'Ingénierie et de l'Innovation
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 216/2004 du 08/05/2004) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-eseje-mohammedia
+  name: École Supérieure des Études Juridiques et Économiques
+  acronym: ESEJE
+  type: prive
+  country: Maroc
+  city: Mohammedia
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 206/2003 du 11/08/2004) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-emsi-marrakech
+  name: École Marocaine des Sciences de l'Ingénieur en Informatique de Gestion et en Informatique Industrielle
+  acronym: EMSI
+  type: prive
+  country: Maroc
+  city: Marrakech
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 220/2004 du 06/07/2005) pour 2025-2026. Reconnu par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-isota-casablanca
+  name: Institut Supérieur d'Optique Théorique et Appliquée
+  acronym: ISOTA
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 224/2005 du 22/09/2005) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-art-com-sup-casablanca
+  name: École Supérieure de Design
+  acronym: Art'Com Sup
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 205/2003 du 30/09/2005) pour 2025-2026. Reconnaissance par l'État accordée,
+    décret en cours de publication.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-isga-marrakech
+  name: Institut Supérieur d'Ingénierie et des Affaires
+  acronym: ISGA Marrakech
+  type: prive
+  country: Maroc
+  city: Marrakech
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 229/2005 du 22/12/2005) pour 2025-2026. Reconnu par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-suptema-fes
+  name: École Supérieure de Télécommunication et de Management
+  acronym: SUPTEMA
+  type: prive
+  country: Maroc
+  city: Fès
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 235/2005 du 01/02/2006) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-eac-casablanca
+  name: École Supérieure d'Architecture de Casablanca
+  acronym: EAC
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement créé dans le cadre d'un partenariat avec l'État, autorisé par le ministère
+    marocain de l'Enseignement supérieur (autorisation N° 224/2004 du 01/10/2006) pour 2025-2026. Reconnu
+    par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-sup-technology-casablanca
+  name: École Supérieure des Hautes Études en Technologie de l'Information et de la Communication
+  acronym: Sup Technology
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 246/2006 du 08/07/2007) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-istl-casablanca
+  name: Institut Supérieur du Transport et de la Logistique
+  acronym: ISTL
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 270/2006 du 08/07/2007) pour 2025-2026. Reconnu par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-eigsica-casablanca
+  name: École d'Ingénierie en Génie des Systèmes Industriels de Casablanca
+  acronym: EIGSICA
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 260/2006 du 08/07/2007) pour 2025-2026. Reconnu par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-piimt-rabat
+  name: International School of Leadership for Business and Technology
+  acronym: PIIMT
+  type: prive
+  country: Maroc
+  city: Rabat
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 244/2006 du 08/07/2007) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-isps-casablanca
+  name: Institut Spécialisé Privé des Sciences de la Santé
+  acronym: ISPS
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 242/2006 du 08/08/2007) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-esmc-casablanca
+  name: École Supérieure de Management et de Communication
+  acronym: ESMC
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 272/2006 du 08/08/2007) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-esdav-casablanca
+  name: École Supérieure de Design et des Arts Visuels
+  acronym: ESDAV
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 287/2007 du 08/08/2007) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-art-com-sup-rabat
+  name: École Supérieure de Design
+  acronym: Art'Com Sup
+  type: prive
+  country: Maroc
+  city: Rabat
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 282/2007 du 08/08/2007) pour 2025-2026. Reconnaissance par l'État accordée,
+    décret en cours de publication.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-supmti-rabat
+  name: École Supérieure Privée en Management, Technologie d'Information et Ingénierie
+  acronym: SUPMTI Rabat
+  type: prive
+  country: Maroc
+  city: Rabat
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 251/2006 du 10/10/2007) pour 2025-2026. Reconnu par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-iheps-marrakech
+  name: Institut des Hautes Études en Paramédical du Sud
+  acronym: IHEPS
+  type: prive
+  country: Maroc
+  city: Marrakech
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 281/2008 du 19/12/2007) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-hestim-casablanca
+  name: École des Hautes Études des Sciences et Techniques de l'Ingénierie et du Management
+  acronym: HESTIM
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 245/2006 du 05/06/2008) pour 2025-2026. Reconnu par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-emaa-agadir
+  name: École de Management et d'Administration des Affaires
+  acronym: EMAA
+  type: prive
+  country: Maroc
+  city: Agadir
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 294 du 08/12/2008) pour 2025-2026. Reconnu par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-escga-tanger
+  name: École Supérieure de Commerce et de Gestion des Affaires
+  acronym: ESCGA
+  type: prive
+  country: Maroc
+  city: Tanger
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 299/2009 du 08/12/2008) pour 2025-2026. Reconnu par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-emcgi-tanger
+  name: École des Métiers, de Commerce, de Gestion et d'Informatique
+  acronym: EMCGI
+  type: prive
+  country: Maroc
+  city: Tanger
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 308 du 08/12/2008) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-innov-info-casablanca
+  name: INNOV INFO - École Supérieure Privée de l'Innovation Informatique et Technologique
+  acronym: INNOV INFO
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 291/2009 du 27/11/2008) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-sup-rh-casablanca
+  name: École Supérieure de Management et de Gestion des Ressources Humaines
+  acronym: SUP'RH
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 296/2009 du 12/12/2008) pour 2025-2026. Reconnu par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-medsup-management-tanger
+  name: École Supérieure du Management des Entreprises du Détroit
+  acronym: MEDSUP Management
+  type: prive
+  country: Maroc
+  city: Tanger
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 303/2009 du 01/02/2009) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-esav-marrakech
+  name: École Supérieure des Arts Visuels
+  acronym: ESAV
+  type: prive
+  country: Maroc
+  city: Marrakech
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 240/2005 du 19/02/2008) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-esjc-casablanca
+  name: École Supérieure de Journalisme et de Communication
+  acronym: ESJC
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 295/2009 du 04/10/2009) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-sup-isi-tetouan
+  name: Institut Supérieur Privé de Génie Informatique
+  acronym: SUP ISI
+  type: prive
+  country: Maroc
+  city: Tétouan
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 326/2010 du 31/07/2009) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-hecf-meknes
+  name: École des Hautes Études Comptables et Financières
+  acronym: HECF
+  type: prive
+  country: Maroc
+  city: Meknès
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 332/2010 du 15/09/2009) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-emg-rabat
+  name: École Marocaine d'Ingénierie
+  acronym: EMG
+  type: prive
+  country: Maroc
+  city: Rabat
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 338/2010 du 03/11/2010) pour 2025-2026. Reconnu par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-icacsup-kenitra
+  name: Institut Supérieur de Comptabilité, d'Administration et de Commerce
+  acronym: ICACSUP
+  type: prive
+  country: Maroc
+  city: Kenitra
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 351/2011 du 28/07/2010) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-hecgi-kenitra
+  name: Hautes Études de Commerce, de Gestion et d'Informatique
+  acronym: HECGI
+  type: prive
+  country: Maroc
+  city: Kenitra
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 365/2011 du 09/03/2010) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-ensit-tanger
+  name: École des Nouvelles Sciences et Ingénierie
+  acronym: ENSIT
+  type: prive
+  country: Maroc
+  city: Tanger
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 335/2010 du 20/10/2010) pour 2025-2026. Reconnu par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-orient-sup-de-management-taza
+  name: École Supérieure de Management et d'Ingénierie de l'Orient
+  acronym: Orient Sup de Management
+  type: prive
+  country: Maroc
+  city: Taza
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 361/2011 du 11/02/2010) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-isga-fes
+  name: Institut Supérieur d'Ingénierie et des Affaires
+  acronym: ISGA Fès
+  type: prive
+  country: Maroc
+  city: Fès
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 309/2009 du 19/07/2011) pour 2025-2026. Reconnu par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-supmti-oujda
+  name: École Supérieure de Management, Informatique et Télécommunications d'Oujda
+  acronym: SUPMTI Oujda
+  type: prive
+  country: Maroc
+  city: Oujda
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 379/2012 du 22/07/2011) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-sist-rabat
+  name: Superior Institutions Of Sciences And Technology
+  acronym: SIST
+  type: prive
+  country: Maroc
+  city: Rabat
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 383/2012 du 19/09/2011) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-eheio-oujda
+  name: École des Hautes Études d'Ingénierie
+  acronym: EHEIO
+  type: prive
+  country: Maroc
+  city: Oujda
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 344/2011 du 11/11/2011) pour 2025-2026. Reconnu par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-esismp-casablanca
+  name: École Supérieure d'Ingénierie de la Santé et de Management de Projets
+  acronym: ESISMP
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 378/2012 du 28/11/2011) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-esrmi-rabat
+  name: École Supérieure de Rabat en Management et Ingénierie
+  acronym: ESRMI
+  type: prive
+  country: Maroc
+  city: Rabat
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 349/2011 du 21/12/2011) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-esms-agadir
+  name: École Supérieure de Management du Sud
+  acronym: ESMS
+  type: prive
+  country: Maroc
+  city: Agadir
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 394/2013 du 07/05/2012) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-supmti-beni-mellal
+  name: École Supérieure de Management, Informatique et Télécommunication de Beni Mellal
+  acronym: SUPMTI Beni Mellal
+  type: prive
+  country: Maroc
+  city: Beni Mellal
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 396/2013 du 07/05/2012) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-es2im-casablanca
+  name: École Supérieure d'Ingénierie Informatique et Multimédia
+  acronym: ES2IM
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 360/2011 du 11/01/2012) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-emsig-meknes
+  name: École Marocaine Supérieure d'Informatique et de Gestion
+  acronym: EMSIG
+  type: prive
+  country: Maroc
+  city: Meknès
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 398/2013 du 02/05/2013) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-gecm-marrakech
+  name: Grande École de Commerce de Marrakech
+  acronym: GECM
+  type: prive
+  country: Maroc
+  city: Marrakech
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 415/2014 du 31/07/2013) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-sup-mm-tanger
+  name: Institut Supérieur de Management et des Médias
+  acronym: SUP'MM
+  type: prive
+  country: Maroc
+  city: Tanger
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 413/2014 du 08/08/2013) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-sist-tanger
+  name: Superior Institutions of Sciences and Technology
+  acronym: SIST
+  type: prive
+  country: Maroc
+  city: Tanger
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 430/2014 du 10/09/2013) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-esi2a-fes
+  name: École Supérieure d'Ingénierie Automobile et Aéronautique
+  acronym: ESI2A
+  type: prive
+  country: Maroc
+  city: Fès
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 424/2014 du 24/10/2013) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-ismagi-rabat
+  name: Institut Supérieur de Management, d'Administration et de Génie Informatique
+  acronym: ISMAGI
+  type: prive
+  country: Maroc
+  city: Rabat
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 412/2014 du 22/11/2013) pour 2025-2026. Reconnu par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-esgcnt-meknes
+  name: École Supérieure de Génie Civil et des Nouvelles Technologies
+  acronym: ESGCNT
+  type: prive
+  country: Maroc
+  city: Meknès
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 433/2014 du 26/11/2013) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-aero-sup-casablanca
+  name: École Supérieure de l'Aéronautique et de la Haute Technologie
+  acronym: AERO'SUP
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 416/2014 du 12/11/2013) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-essem-casablanca
+  name: École Supérieure des Sciences Économiques et de Management
+  acronym: ESSEM
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 441/2015 du 06/06/2014) pour 2025-2026. Reconnu par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-esss-casablanca
+  name: École Supérieure des Sciences de la Santé
+  acronym: ESSS
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 334/2015 du 24/06/2014) pour 2025-2026. Reconnu par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-esscg-tanger
+  name: École Supérieure des Sciences Commerciales et de Gestion
+  acronym: ESSCG
+  type: prive
+  country: Maroc
+  city: Tanger
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 435/2015 du 31/07/2014) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-supmti-meknes
+  name: École Supérieure de Management, Informatique et Télécommunication
+  acronym: SUPMTI
+  type: prive
+  country: Maroc
+  city: Meknès
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 420/2014 du 17/10/2014) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-ecc-casablanca
+  name: École Centrale de Casablanca
+  acronym: ECC
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement créé dans le cadre d'un partenariat avec l'État, autorisé par le ministère
+    marocain de l'Enseignement supérieur (autorisation N° 445/2015 du 20/03/2015) pour 2025-2026. Reconnu
+    par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-ifjsup-marrakech
+  name: Institut Supérieur du Journalisme et de l'Information
+  acronym: IFJSUP
+  type: prive
+  country: Maroc
+  city: Marrakech
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 446/2016 du 08/05/2015) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-essec-sale
+  name: École des Sciences Économiques et Commerciales
+  acronym: ESSEC
+  type: prive
+  country: Maroc
+  city: Salé
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 456/2016 du 28/04/2017) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-junia-maroc-rabat
+  name: JUNIA Maroc École d'Ingénierie
+  acronym: JUNIA Maroc
+  type: prive
+  country: Maroc
+  city: Rabat
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 457/2016 du 25/05/2017) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-iheps-casablanca
+  name: Institut des Hautes Études en Paramédicales et Sociales
+  acronym: IHEPS Casablanca
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 460/2016 du 10/06/2017) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-tbs-casablanca
+  name: TBS Casablanca Business School
+  acronym: TBS
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 461/2017 du 16/04/2018) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-isga-casablanca
+  name: Institut Supérieur d'Ingénierie et des Affaires
+  acronym: ISGA Casablanca
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 462/2017 du 18/07/2018) pour 2025-2026. Reconnu par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-esiai-oujda
+  name: École Supérieure d'Ingénierie Appliquée et Innovation
+  acronym: ESIAI
+  type: prive
+  country: Maroc
+  city: Oujda
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 463/2018 du 19/11/2018) pour 2025-2026. Reconnaissance par l'État accordée,
+    décret en cours de publication.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-edge-casablanca
+  name: EDGE Private Business School
+  acronym: EDGE
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 471/2019 du 15/08/2019) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-emsi-tanger
+  name: École Marocaine des Sciences de l'Ingénieur en Informatique de Gestion et en Informatique Industrielle
+  acronym: EMSI Tanger
+  type: prive
+  country: Maroc
+  city: Tanger
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 475/2019 du 17/03/2020) pour 2025-2026. Reconnu par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-eslsca-rabat
+  name: ESLSCA Business School
+  acronym: ESLSCA
+  type: prive
+  country: Maroc
+  city: Rabat
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 472/2019 du 17/03/2020) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-hem-engineering-school-casablanca
+  name: Institut Privé des Hautes Études Marocaines d'Ingénierie
+  acronym: HEM Engineering School
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 476/2019 du 27/05/2020) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-esac-casablanca
+  name: École Supérieure des Affaires de Casablanca
+  acronym: ESAC
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 481/2020 du 09/04/2020) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-isep-casablanca
+  name: Institut Supérieur des Études Paramédicales de Casablanca
+  acronym: ISEP Casablanca
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 483/2021 du 27/07/2021) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-iheps-agadir
+  name: Institut des Hautes Études Paramédicales Souss
+  acronym: IHEPS Agadir
+  type: prive
+  country: Maroc
+  city: Agadir
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 485/2021 du 11/05/2021) pour 2025-2026. Reconnaissance par l'État accordée,
+    décret en cours de publication.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-ispep-casablanca
+  name: Institut Supérieur Privé des Études Paramédicales
+  acronym: ISPEP
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 486/22 du 08/03/2022) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-iimc-bouskoura
+  name: International Institute of Management Casablanca
+  acronym: IIMC
+  type: prive
+  country: Maroc
+  city: Bouskoura
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 489/2022 du 14/12/2022) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-iiec-bouskoura
+  name: International Institute of Engineering Casablanca
+  acronym: IIEC
+  type: prive
+  country: Maroc
+  city: Bouskoura
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 490/2022 du 03/07/2023) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-eamr-sale
+  name: École Arts et Métiers Campus de Rabat
+  acronym: EAMR
+  type: prive
+  country: Maroc
+  city: Salé
+  description: Établissement créé dans le cadre d'un partenariat avec l'État, autorisé par le ministère
+    marocain de l'Enseignement supérieur (autorisation N° 491/2023 du 18/07/2023) pour 2025-2026. Reconnu
+    par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-suptech-sante-mohammedia
+  name: École Supérieure en Génie Biomédical et Techniques de Santé
+  acronym: SUPTECH SANTÉ
+  type: prive
+  country: Maroc
+  city: Mohammedia
+  description: Établissement créé dans le cadre d'un partenariat avec l'État, autorisé par le ministère
+    marocain de l'Enseignement supérieur (autorisation N° 494/2023 du 21/09/2023) pour 2025-2026. Reconnu
+    par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-edumed-rabat
+  name: EDUMED École Supérieure Privée du Paramédical et de la Rééducation
+  acronym: EDUMED
+  type: prive
+  country: Maroc
+  city: Rabat
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 495/2023 du 13/10/2023) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-emsi-fes
+  name: École Marocaine des Sciences de l'Ingénieur en Informatique de Gestion et en Informatique Industrielle
+  acronym: EMSI Fès
+  type: prive
+  country: Maroc
+  city: Fès
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 496/2023 du 03/11/2023) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-suptech-sante-essaouira
+  name: École Supérieure en Génie Biomédical et Techniques de Santé d'Essaouira
+  acronym: SUPTECH SANTÉ Essaouira
+  type: prive
+  country: Maroc
+  city: Essaouira
+  description: Établissement créé dans le cadre d'un partenariat avec l'État, autorisé par le ministère
+    marocain de l'Enseignement supérieur (autorisation N° 500/2024 du 08/06/2024) pour 2025-2026. Reconnaissance
+    par l'État accordée, décret en cours de publication.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-suptech-environnement-mohammedia
+  name: École Supérieure des Technologies de l'Eau, de l'Énergie et du Développement Durable
+  acronym: SUPTECH ENVIRONNEMENT
+  type: prive
+  country: Maroc
+  city: Mohammedia
+  description: Établissement créé dans le cadre d'un partenariat avec l'État, autorisé par le ministère
+    marocain de l'Enseignement supérieur (autorisation N° 501/2024 du 11/11/2024) pour 2025-2026. Reconnaissance
+    par l'État accordée, décret en cours de publication.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-private-business-digital-school-casablanca
+  name: Private Business and Digital School
+  type: prive
+  country: Maroc
+  city: Casablanca
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 503/2024 du 04/04/2025) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-dar-dmana-ouazzane
+  name: Institut Supérieur Privé des Techniques de la Santé Ouazzane Dar Dmana
+  type: prive
+  country: Maroc
+  city: Ouazzane
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 506/2025 du 17/11/2025) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-ispsni-tetouan
+  name: Institut Supérieur Privé des Sciences du Numérique et de l'Information
+  acronym: ISPSNI
+  type: prive
+  country: Maroc
+  city: Tétouan
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 507/2025 du 22/04/2026) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31
+- slug: ma-iim-agadir
+  name: International Institute Of Management Agadir
+  type: prive
+  country: Maroc
+  city: Agadir
+  description: Établissement d'enseignement supérieur privé, autorisé par le ministère marocain de l'Enseignement
+    supérieur (autorisation N° 508/2025 du 22/04/2026) pour 2025-2026. Absent de la liste des établissements
+    reconnus par l'État.
+  source: mesrsi-etablissements-prives-2025-2026
+  verified_on: 2026-12-05
+  valid_from: 2025-09-01
+  valid_until: 2026-08-31

@@ -66,7 +66,16 @@ class CatalogRepository:
         if type_:
             query = query.where(Institution.type == type_)
         if q:
-            query = query.where(_search(q, Institution.name, Institution.acronym))
+            # La ville peut figurer dans la description (fiche regroupant plusieurs villes).
+            query = query.where(
+                _search(
+                    q,
+                    Institution.name,
+                    Institution.acronym,
+                    Institution.city,
+                    Institution.description,
+                )
+            )
         if serie:
             query = query.where(
                 Institution.id.in_(select(Program.institution_id).where(_series_contains(serie)))
