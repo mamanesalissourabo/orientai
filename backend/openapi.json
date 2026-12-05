@@ -1845,6 +1845,244 @@
      }
     ]
    }
+  },
+  "/api/v1/admin/overview": {
+   "get": {
+    "tags": [
+     "admin"
+    ],
+    "summary": "Overview",
+    "operationId": "overview_api_v1_admin_overview_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Overview"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/v1/admin/freshness": {
+   "get": {
+    "tags": [
+     "admin"
+    ],
+    "summary": "Freshness",
+    "operationId": "freshness_api_v1_admin_freshness_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "kind",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "$ref": "#/components/schemas/ItemKind"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Kind"
+      }
+     },
+     {
+      "name": "status",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "$ref": "#/components/schemas/FreshnessStatus"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 500,
+       "minimum": 1,
+       "default": 200,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/FreshnessItemRead"
+         },
+         "title": "Response Freshness Api V1 Admin Freshness Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/admin/imports/{kind}": {
+   "post": {
+    "tags": [
+     "admin"
+    ],
+    "summary": "Run Import",
+    "operationId": "run_import_api_v1_admin_imports__kind__post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "kind",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "$ref": "#/components/schemas/RunKind"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RunRead"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/admin/ingestion": {
+   "post": {
+    "tags": [
+     "admin"
+    ],
+    "summary": "Start Ingestion",
+    "operationId": "start_ingestion_api_v1_admin_ingestion_post",
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RunRead"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/v1/admin/runs": {
+   "get": {
+    "tags": [
+     "admin"
+    ],
+    "summary": "Runs",
+    "operationId": "runs_api_v1_admin_runs_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 100,
+       "minimum": 1,
+       "default": 20,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/RunRead"
+         },
+         "title": "Response Runs Api V1 Admin Runs Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
   }
  },
  "components": {
@@ -2066,6 +2304,44 @@
     ],
     "title": "Criteria"
    },
+   "DatasetState": {
+    "properties": {
+     "kind": {
+      "$ref": "#/components/schemas/RunKind"
+     },
+     "last_run": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/RunRead"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "changed": {
+      "type": "boolean",
+      "title": "Changed"
+     },
+     "progress": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/IngestionProgressRead"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "type": "object",
+    "required": [
+     "kind",
+     "last_run",
+     "changed"
+    ],
+    "title": "DatasetState"
+   },
    "Eligibility": {
     "properties": {
      "status": {
@@ -2134,6 +2410,96 @@
     ],
     "title": "Freshness"
    },
+   "FreshnessCount": {
+    "properties": {
+     "kind": {
+      "$ref": "#/components/schemas/ItemKind"
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     },
+     "a_verifier": {
+      "type": "integer",
+      "title": "A Verifier"
+     },
+     "bientot": {
+      "type": "integer",
+      "title": "Bientot"
+     }
+    },
+    "type": "object",
+    "required": [
+     "kind",
+     "total",
+     "a_verifier",
+     "bientot"
+    ],
+    "title": "FreshnessCount"
+   },
+   "FreshnessItemRead": {
+    "properties": {
+     "kind": {
+      "$ref": "#/components/schemas/ItemKind"
+     },
+     "key": {
+      "type": "string",
+      "title": "Key"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "verified_on": {
+      "type": "string",
+      "format": "date",
+      "title": "Verified On"
+     },
+     "age_days": {
+      "type": "integer",
+      "title": "Age Days"
+     },
+     "status": {
+      "$ref": "#/components/schemas/FreshnessStatus"
+     },
+     "file": {
+      "type": "string",
+      "title": "File"
+     },
+     "url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Url"
+     }
+    },
+    "type": "object",
+    "required": [
+     "kind",
+     "key",
+     "name",
+     "verified_on",
+     "age_days",
+     "status",
+     "file",
+     "url"
+    ],
+    "title": "FreshnessItemRead"
+   },
+   "FreshnessStatus": {
+    "type": "string",
+    "enum": [
+     "a_verifier",
+     "bientot",
+     "ok"
+    ],
+    "title": "FreshnessStatus"
+   },
    "HTTPValidationError": {
     "properties": {
      "detail": {
@@ -2169,6 +2535,24 @@
      "environment"
     ],
     "title": "HealthResponse"
+   },
+   "IngestionProgressRead": {
+    "properties": {
+     "embedded": {
+      "type": "integer",
+      "title": "Embedded"
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     }
+    },
+    "type": "object",
+    "required": [
+     "embedded",
+     "total"
+    ],
+    "title": "IngestionProgressRead"
    },
    "InstitutionDetail": {
     "properties": {
@@ -2383,6 +2767,16 @@
      "prive"
     ],
     "title": "InstitutionType"
+   },
+   "ItemKind": {
+    "type": "string",
+    "enum": [
+     "etablissement",
+     "opportunite",
+     "source",
+     "document"
+    ],
+    "title": "ItemKind"
    },
    "KeyDate": {
     "properties": {
@@ -2997,6 +3391,51 @@
     ],
     "title": "OpportunitySummary"
    },
+   "Overview": {
+    "properties": {
+     "stats": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "type": "object",
+      "title": "Stats"
+     },
+     "datasets": {
+      "items": {
+       "$ref": "#/components/schemas/DatasetState"
+      },
+      "type": "array",
+      "title": "Datasets"
+     },
+     "freshness": {
+      "items": {
+       "$ref": "#/components/schemas/FreshnessCount"
+      },
+      "type": "array",
+      "title": "Freshness"
+     },
+     "stale_after_days": {
+      "type": "integer",
+      "title": "Stale After Days"
+     },
+     "errors": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Errors"
+     }
+    },
+    "type": "object",
+    "required": [
+     "stats",
+     "datasets",
+     "freshness",
+     "stale_after_days",
+     "errors"
+    ],
+    "title": "Overview"
+   },
    "ParentProfileRead": {
     "properties": {
      "lien": {
@@ -3218,6 +3657,83 @@
      "admin"
     ],
     "title": "Role"
+   },
+   "RunKind": {
+    "type": "string",
+    "enum": [
+     "catalogue",
+     "opportunites",
+     "ingestion"
+    ],
+    "title": "RunKind"
+   },
+   "RunRead": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "kind": {
+      "$ref": "#/components/schemas/RunKind"
+     },
+     "status": {
+      "$ref": "#/components/schemas/RunStatus"
+     },
+     "started_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Started At"
+     },
+     "finished_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Finished At"
+     },
+     "summary": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Summary"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "kind",
+     "status",
+     "started_at",
+     "finished_at",
+     "summary",
+     "error"
+    ],
+    "title": "RunRead"
+   },
+   "RunStatus": {
+    "type": "string",
+    "enum": [
+     "en_cours",
+     "reussi",
+     "echec"
+    ],
+    "title": "RunStatus"
    },
    "SaveRequest": {
     "properties": {
