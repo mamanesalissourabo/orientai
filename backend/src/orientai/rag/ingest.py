@@ -1,6 +1,7 @@
 """Ingestion : sources déclarées -> segments -> embeddings -> Qdrant."""
 
 import asyncio
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -45,6 +46,7 @@ async def ingest_knowledge_base(
     chunk_size: int,
     chunk_overlap: int,
     batch_size: int = 32,
+    on_progress: Callable[[int, int], None] | None = None,
 ) -> IngestReport:
     sources = load_sources(knowledge_base_dir)
     chunks, empty = await asyncio.to_thread(
@@ -66,6 +68,8 @@ async def ingest_knowledge_base(
             for (_, meta), vector in zip(batch, vectors, strict=True)
         )
         logger.info("ingest.progress", embedded=len(stored), total=len(chunks))
+        if on_progress:
+            on_progress(len(stored), len(chunks))
 
     collection = await store.rebuild(stored, dimension=embedder.dimension)
     report = IngestReport(collection, len(sources) - len(empty), len(stored), empty)

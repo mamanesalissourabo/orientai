@@ -11,6 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from orientai import __version__
 from orientai.api.routers import (
+    admin,
     auth,
     catalog,
     chat,
@@ -43,7 +44,16 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
             runtime = await stack.enter_async_context(open_runtime(settings))
             app.state.agent = runtime.agent
+            app.state.runtime = runtime  # embeddings + index : ingestion lancée du back-office
             logger.info("agent.ready", model=settings.llm_model)
+        if settings.database_url:
+            from orientai.db.session import get_sessionmaker
+            from orientai.domain.admin.service import IngestionManager
+
+            ingestion = IngestionManager(get_sessionmaker(), settings)
+            await ingestion.close_interrupted()
+            app.state.ingestion = ingestion
+            stack.push_async_callback(ingestion.cancel)
         if settings.scheduler_enabled:
             from orientai.db.session import get_sessionmaker
             from orientai.scheduler import build_scheduler
@@ -108,6 +118,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         catalog,
         opportunities,
         notifications,
+        admin,
     ):
         app.include_router(router_module.router, prefix="/api/v1")
     return app

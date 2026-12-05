@@ -19,6 +19,7 @@ from orientai.core.errors import (
     ServiceUnavailableError,
 )
 from orientai.db.session import get_session, get_sessionmaker
+from orientai.domain.admin.service import AdminService, IngestionManager
 from orientai.domain.catalog import CatalogService
 from orientai.domain.conversations import ChatAgent, ConversationService
 from orientai.domain.family import FamilyService
@@ -123,3 +124,20 @@ def get_notification_service(session: SessionDep) -> NotificationService:
 
 
 NotificationServiceDep = Annotated[NotificationService, Depends(get_notification_service)]
+
+
+def get_admin_service(session: SessionDep, settings: SettingsDep) -> AdminService:
+    return AdminService(session, settings)
+
+
+AdminServiceDep = Annotated[AdminService, Depends(get_admin_service)]
+
+
+def get_ingestion(request: Request) -> IngestionManager:
+    manager: IngestionManager | None = getattr(request.app.state, "ingestion", None)
+    if manager is None:
+        raise ServiceUnavailableError("Ingestion indisponible sur ce serveur")
+    return manager
+
+
+IngestionDep = Annotated[IngestionManager, Depends(get_ingestion)]

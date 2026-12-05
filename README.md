@@ -56,6 +56,21 @@ make jobs job=reminders   # crée tout de suite les rappels d'échéance
 make jobs job=emails      # envoie tout de suite les notifications en attente
 ```
 
+## Back-office
+
+Les YAML de `knowledge_base/` restent la référence : le back-office (`/admin`, réservé aux
+administrateurs) signale les fiches à revérifier (fichier et entrée à mettre à jour), détecte
+les YAML modifiés depuis le dernier import, relance les imports et l'indexation, et garde
+l'historique des opérations. L'indexation tourne en arrière-plan dans l'API ; l'assistant
+continue d'utiliser l'ancien index jusqu'à la bascule finale.
+
+```bash
+cd backend && uv run orientai create-admin admin@exemple.org   # mot de passe demandé
+```
+
+Les imports lancés en ligne de commande (`make seed-catalog`, `make seed-opportunities`)
+sont eux aussi journalisés.
+
 ## Agent IA en ligne de commande
 
 ```bash

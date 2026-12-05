@@ -97,6 +97,7 @@ class Settings(BaseSettings):
     catalog_dataset_path: str = "knowledge_base/datasets/catalog"
     opportunities_dataset_path: str = "knowledge_base/datasets/opportunities"
     catalog_stale_after_days: PositiveInt = 365  # au-delà : fiche signalée « à vérifier »
+    freshness_warning_days: PositiveInt = 60  # back-office : « bientôt à vérifier »
 
     # --- E-mails ---
     # Sans hôte SMTP, les e-mails sont seulement écrits dans le journal.

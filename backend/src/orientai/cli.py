@@ -5,6 +5,8 @@ orientai seed-catalog    importe le catalogue des établissements
 orientai seed-opportunities  importe bourses et concours (après seed-catalog)
 orientai chat            converse avec l'agent (vrai LLM + vraie base)
 orientai eval [--only X] rejoue le jeu d'évaluation (tests/eval/cases.yaml)
+orientai create-admin E-MAIL  crée un administrateur (mot de passe demandé ou
+                         ORIENTAI_ADMIN_PASSWORD) ou promeut un compte existant
 orientai jobs reminders  crée les rappels d'échéance (tâche quotidienne du planificateur)
 orientai jobs emails     envoie les notifications en attente par e-mail
 """
@@ -45,30 +47,64 @@ async def _ingest() -> int:
     return 0
 
 
-async def _seed_catalog() -> int:
+async def _seed(kind: str) -> int:
+    """Importe un jeu de données YAML (journalisé comme depuis le back-office)."""
     from orientai.db.session import get_sessionmaker
-    from orientai.domain.catalog import CatalogService, load_dataset
+    from orientai.domain.admin.models import RunKind
+    from orientai.domain.admin.service import AdminService
 
-    settings = get_settings()
-    dataset = load_dataset(settings.catalog_dataset_dir)
+    run_kind = RunKind.CATALOGUE if kind == "seed-catalog" else RunKind.OPPORTUNITES
     async with get_sessionmaker()() as session:
-        report = await CatalogService(session).import_dataset(dataset)
-    print(
-        f"Catalogue importé : {report.sources} sources, {report.institutions} établissements, "
-        f"{report.programs} formations."
-    )
+        run = await AdminService(session, get_settings()).run_import(run_kind)
+    details = ", ".join(f"{name} : {value}" for name, value in run.summary.items())
+    print(f"Import {run_kind.value} réussi ({details}).")
     return 0
 
 
-async def _seed_opportunities() -> int:
-    from orientai.db.session import get_sessionmaker
-    from orientai.domain.opportunities import OpportunityService, load_dataset
+async def _create_admin(email: str, name: str | None) -> int:
+    """Crée un compte administrateur, ou ajoute le rôle à un compte existant."""
+    import getpass
+    import os
 
-    settings = get_settings()
-    dataset = load_dataset(settings.opportunities_dataset_dir)
+    from pydantic import TypeAdapter, ValidationError
+
+    from orientai.core.security import hash_password
+    from orientai.db.session import get_sessionmaker
+    from orientai.domain.users.models import Role, User, UserRole
+    from orientai.domain.users.repository import UserRepository
+    from orientai.domain.users.schemas import Email
+
+    try:  # même validation que l'API : sinon le compte ne pourrait pas se connecter
+        email = TypeAdapter(Email).validate_python(email)
+    except ValidationError:
+        print(f"Adresse e-mail invalide : {email}", file=sys.stderr)
+        return 1
     async with get_sessionmaker()() as session:
-        report = await OpportunityService(session).import_dataset(dataset)
-    print(f"Opportunités importées : {report.sources} sources, {report.opportunities} fiches.")
+        user = await UserRepository(session).get_by_email(email)
+        if user is not None:
+            if user.has_role(Role.ADMIN):
+                print(f"{email} est déjà administrateur.")
+                return 0
+            user.role_links.append(UserRole(role=Role.ADMIN))
+            await session.commit()
+            print(f"Rôle administrateur ajouté à {email}.")
+            return 0
+        password = os.environ.get("ORIENTAI_ADMIN_PASSWORD") or getpass.getpass(
+            "Mot de passe (8 caractères minimum) : "
+        )
+        if len(password) < 8:
+            print("Mot de passe trop court.", file=sys.stderr)
+            return 1
+        session.add(
+            User(
+                email=email,
+                password_hash=hash_password(password),
+                full_name=name or "Administrateur",
+                role_links=[UserRole(role=Role.ADMIN)],
+            )
+        )
+        await session.commit()
+    print(f"Compte administrateur créé : {email}.")
     return 0
 
 
@@ -156,6 +192,9 @@ def main(argv: list[str] | None = None) -> int:
     eval_parser.add_argument(
         "--smoke", action="store_true", help="Sous-ensemble rapide (≈ 8 cas) pour le développement"
     )
+    admin_parser = sub.add_parser("create-admin", help="Crée (ou promeut) un administrateur")
+    admin_parser.add_argument("email")
+    admin_parser.add_argument("--name", help="Nom affiché (nouveau compte)")
     jobs_parser = sub.add_parser("jobs", help="Exécute une tâche planifiée immédiatement")
     jobs_parser.add_argument("job", choices=["reminders", "emails"])
     args = parser.parse_args(argv)
@@ -165,12 +204,12 @@ def main(argv: list[str] | None = None) -> int:
         return asyncio.run(_ingest())
     if args.command == "chat":
         return asyncio.run(_chat())
-    if args.command == "seed-catalog":
-        return asyncio.run(_seed_catalog())
+    if args.command in ("seed-catalog", "seed-opportunities"):
+        return asyncio.run(_seed(args.command))
+    if args.command == "create-admin":
+        return asyncio.run(_create_admin(args.email, args.name))
     if args.command == "openapi":
         return _openapi(args.output)
-    if args.command == "seed-opportunities":
-        return asyncio.run(_seed_opportunities())
     if args.command == "jobs":
         return asyncio.run(_jobs(args.job))
     from orientai.evaluation import run_evaluation

@@ -1,5 +1,6 @@
 """Registre de tous les modèles : importé par Alembic et par les tests (create_all)."""
 
+from orientai.domain.admin.models import MaintenanceRun
 from orientai.domain.catalog.models import Institution, Program, Source
 from orientai.domain.conversations.models import Conversation, Message
 from orientai.domain.family.models import ParentStudentLink
@@ -11,6 +12,7 @@ from orientai.domain.users.models import RefreshToken, User, UserRole
 __all__ = [
     "Conversation",
     "Institution",
+    "MaintenanceRun",
     "Message",
     "Notification",
     "Opportunity",
