@@ -23,8 +23,8 @@ export const INSTITUTION_TYPES: { value: InstitutionType; label: string }[] = [
   { value: 'prive', label: 'Privé' },
 ];
 export const typeLabel = (type: InstitutionType) => INSTITUTION_TYPES.find((t) => t.value === type)?.label ?? type;
-/** Pastille colorée du statut : bleu pour le public, violet pour le privé. */
-export const typeBadge = (type: InstitutionType) => (type === 'public' ? 'badge-light-primary' : 'badge-light-info');
+/** Pastille colorée du statut : bleu pour le public, orange pour le privé (classe de app.css). */
+export const typeBadge = (type: InstitutionType) => (type === 'public' ? 'badge-light-primary' : 'kt-badge-prive');
 
 /**
  * Ville(s) d'une fiche : sa ville, ou les premières villes du réseau d'écoles suivies de « +N ».

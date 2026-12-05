@@ -420,3 +420,7 @@ button.kt-ai-persona { cursor: pointer; }
 	line-height: 17px;
 	text-align: center;
 }
+
+/* ---------- Catalogue : statut « privé » (orange, bien visible à côté du bleu du public) ---------- */
+.kt-badge-prive { background-color: #ffe8d6; color: #c2410c; }
+[data-bs-theme="dark"] .kt-badge-prive { background-color: rgba(249, 115, 22, 0.18); color: #fb923c; }
