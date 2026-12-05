@@ -20,6 +20,8 @@ export const router = createBrowserRouter([
       { path: 'bourses/:slug', lazy: () => import('@/features/opportunities/OpportunityDetailPage').then((m) => ({ Component: m.OpportunityDetailPage })) },
       { path: 'catalogue', lazy: () => import('@/features/catalog/CatalogPage').then((m) => ({ Component: m.CatalogPage })) },
       { path: 'catalogue/:slug', lazy: () => import('@/features/catalog/InstitutionPage').then((m) => ({ Component: m.InstitutionPage })) },
+      { path: 'famille', lazy: () => import('@/features/family/FamilyPage').then((m) => ({ Component: m.FamilyPage })) },
+      { path: 'famille/:studentId', lazy: () => import('@/features/family/ChildProfilePage').then((m) => ({ Component: m.ChildProfilePage })) },
       { path: 'profil', lazy: () => import('@/features/profile/ProfilePage').then((m) => ({ Component: m.ProfilePage })) },
       { path: 'bienvenue', lazy: () => import('@/features/profile/OnboardingPage').then((m) => ({ Component: m.OnboardingPage })) },
       { path: '*', element: <Navigate to="/chat" replace /> },

@@ -1,9 +1,10 @@
-import { Building2, History, LogOut, MessageSquare, Moon, PanelLeft, PanelRight, Sparkles, Sun, Trash2, Trophy, UserRound, X } from 'lucide-react';
+import { Building2, History, HeartHandshake, LogOut, MessageSquare, Moon, PanelLeft, PanelRight, Sparkles, Sun, Trash2, Trophy, UserRound, X } from 'lucide-react';
 import { useRef, useState, type RefObject } from 'react';
 import { Link, NavLink, useNavigate, useParams } from 'react-router';
 
 import { useAuth, useCurrentUser } from '@/features/auth/AuthProvider';
 import { useConversations, useDeleteConversation } from '@/features/chat/api';
+import { useParents } from '@/features/family/api';
 import { useStudentProfile } from '@/features/profile/api';
 import { ApiError } from '@/shared/api/client';
 import { useTheme } from '@/shared/hooks/useTheme';
@@ -77,8 +78,28 @@ function MainNav({ onNavigate }: { onNavigate: () => void }) {
         <Building2 size={18} strokeWidth={1.8} />
         <span className="flex-grow-1 fw-semibold">Établissements</span>
       </NavLink>
+      <FamilyLink onNavigate={onNavigate} />
       <ProfileLink onNavigate={onNavigate} />
     </nav>
+  );
+}
+
+/** Espace famille : « Mon enfant » pour un parent, accès parents (et demandes à traiter) pour un bachelier. */
+function FamilyLink({ onNavigate }: { onNavigate: () => void }) {
+  const user = useCurrentUser();
+  const isStudent = user.roles.includes('bachelier');
+  const parents = useParents(isStudent);
+  const pending = parents.data?.filter((l) => l.status === 'en_attente').length ?? 0;
+  if (!isStudent && !user.roles.includes('parent')) return null;
+
+  return (
+    <NavLink to="/famille" className={({ isActive }) => `kt-ai-history-item mb-1 ${isActive ? 'active' : ''}`} onClick={onNavigate}>
+      <HeartHandshake size={18} strokeWidth={1.8} />
+      <span className="flex-grow-1 fw-semibold">{isStudent ? 'Accès parents' : 'Mon enfant'}</span>
+      {pending > 0 && (
+        <span className="badge badge-warning" title="Demandes en attente">{pending}</span>
+      )}
+    </NavLink>
   );
 }
 
@@ -228,6 +249,9 @@ export function Rail({ onExpand }: { onExpand: () => void }) {
         </NavLink>
         <NavLink to="/catalogue" className={iconBtn} title="Établissements & formations" aria-label="Établissements & formations">
           <Building2 size={20} strokeWidth={1.8} />
+        </NavLink>
+        <NavLink to="/famille" className={iconBtn} title="Famille" aria-label="Famille">
+          <HeartHandshake size={20} strokeWidth={1.8} />
         </NavLink>
         <NavLink to="/profil" className={iconBtn} title="Mon profil" aria-label="Mon profil">
           <UserRound size={20} strokeWidth={1.8} />

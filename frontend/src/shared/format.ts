@@ -20,3 +20,6 @@ export function daysUntil(iso: string, today = new Date()): number {
   const start = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
   return Math.round((Date.UTC(y!, m! - 1, d!) - start) / 86_400_000);
 }
+
+/** Horodatage ISO (« 2026-12-05T01:19:19Z ») → jour local, « 5 décembre 2026 ». */
+export const formatDay = (isoDateTime: string): string => DATE_FORMAT.format(new Date(isoDateTime));

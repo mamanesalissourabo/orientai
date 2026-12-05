@@ -90,7 +90,8 @@ function ParentForm() {
     <>
       <ChoiceGroup label="Ton lien avec le bachelier" value={profile.data.lien ?? ''} options={LIENS} onChange={change} />
       <div className="text-gray-600 fs-6">
-        Tu pourras bientôt demander l'accès au profil de ton enfant depuis l'espace parent ; il devra l'accepter.
+        Pour suivre l'orientation de ton enfant, demande l'accès à son profil depuis l'espace{' '}
+        <Link to="/famille" className="fw-semibold">Mon enfant</Link> ; il devra l'accepter.
       </div>
     </>
   );
